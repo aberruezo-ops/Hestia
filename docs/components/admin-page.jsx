@@ -3814,6 +3814,443 @@ const CasasTab = ({ token }) => {
   );
 };
 
+// ================================================================
+// ContactosTab: personas y empresas para mailing, WhatsApp y seguimiento comercial.
+// Vive en el repositorio privado (contactos.json): lleva datos personales y nunca va a docs/.
+// El envío de publicidad solo sale para quien tiene base legal y mailing activo.
+// ================================================================
+const CONTACTOS_PATH = 'contactos.json';
+const CT_SEGMENTOS = [
+  ['huesped_directo', 'Huésped (reserva directa)'], ['huesped_plataforma', 'Huésped (plataforma)'],
+  ['consulta', 'Consulta'], ['prospecto', 'Empresa o equipo'], ['evento', 'Evento u organizador'],
+  ['prescriptor', 'Prescriptor (bodas, clubes, náutica…)'], ['proyecto', 'Proyecto u obra'],
+  ['institucion', 'Institución'], ['proveedor', 'Proveedor'], ['otro', 'Otro'],
+];
+const CT_ESTADOS = [
+  ['nuevo', 'Nuevo'], ['investigado', 'Investigado'], ['contactado', 'Contactado'], ['respondio', 'Respondió'],
+  ['reunion', 'Reunión'], ['propuesta', 'Propuesta'], ['cliente', 'Cliente'], ['perdido', 'Perdido'], ['no_contactar', 'No contactar'],
+];
+const CT_BASES = [
+  ['cliente_reserva_directa', 'Cliente de reserva directa (LSSI 21.2)'], ['consentimiento', 'Consentimiento expreso'],
+  ['interes_legitimo', 'Interés legítimo (solo trato 1 a 1)'], ['ninguna', 'Ninguna: no enviar publicidad'],
+];
+const CT_MAILING = [['activo', 'Activo'], ['pendiente', 'Pendiente'], ['baja', 'Baja'], ['rebotado', 'Rebotado'], ['excluido', 'Excluido']];
+const CT_CANALES = [['email', 'Correo'], ['whatsapp', 'WhatsApp'], ['telefono', 'Teléfono'], ['linkedin', 'LinkedIn'], ['presencial', 'Visita o reunión'], ['formulario', 'Formulario web']];
+const CT_PRODUCTOS = [['mar', 'Mar'], ['thalassa', 'Thalassa'], ['salinas', 'Salinas'], ['estancias_largas', 'Estancias largas'], ['empresas', 'Empresas y equipos'], ['grupos', 'Grupos y eventos']];
+const CT_IDIOMAS = [['es', 'Español'], ['en', 'Inglés'], ['nl', 'Neerlandés'], ['de', 'Alemán'], ['fr', 'Francés'], ['it', 'Italiano'], ['pt', 'Portugués'], ['otro', 'Otro']];
+const CT_ORIGENES = [
+  ['reserva_directa', 'Reserva directa'], ['plataforma', 'Plataforma'], ['formulario_web', 'Formulario web'], ['buzon', 'Correo'],
+  ['prospeccion_web', 'Prospección'], ['referido', 'Referido'], ['evento', 'Evento'], ['otro', 'Otro'],
+];
+const CT_RESPONSABLES = ['Alex', 'Fran', 'Leila'];
+const CT_FECHAS = ['ultimo_contacto', 'proximo_contacto', 'consentimiento_fecha', 'baja_fecha', 'ultima_estancia', 'conservar_hasta'];
+
+const ctLabel = (lista, v) => (lista.find(x => x[0] === v) || [v, v || ''])[1];
+const ctHoy = () => new Date().toISOString().slice(0, 10);
+const ctId = () => 'c_' + ((typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID().replace(/-/g, '').slice(0, 12) : Math.random().toString(36).slice(2, 14));
+const ctVacio = () => ({
+  id: ctId(), tipo: 'fisica', nombre: '', apellidos: '', razon_social: '', nombre_comercial: '', nif: '', persona_contacto: '', cargo: '',
+  sector: '', municipio: '', direccion: '', pais: '', email: '', telefono: '', whatsapp: false, web: '', linkedin: '', instagram: '',
+  idioma: '', canal_preferido: '', mejor_momento: '', segmento: 'otro', origen: 'otro', fuente_url: '', fecha_alta: ctHoy(),
+  prioridad: 'C', productos: [], ocasion: '', propuesta: '', etiquetas: '', estado: 'nuevo', responsable: '', ultimo_contacto: '',
+  proximo_contacto: '', proxima_accion: '', historial: [], notas: '', estancias: 0, ultima_estancia: '', valor_total: 0,
+  base_legal: 'ninguna', consentimiento_fecha: '', consentimiento_medio: '', mailing: 'excluido', whatsapp_optin: false,
+  baja_fecha: '', no_contactar: false, conservar_hasta: '',
+});
+const ctNombre = (c) => c.tipo === 'juridica'
+  ? (c.nombre_comercial || c.razon_social || 'Sin nombre')
+  : ([c.nombre, c.apellidos].filter(Boolean).join(' ') || 'Sin nombre');
+const ctMailingMotivo = (c) => {
+  if (c.no_contactar || c.estado === 'no_contactar') return { ok: false, motivo: 'Marcado como «no contactar».' };
+  if (!c.email) return { ok: false, motivo: 'No tiene correo.' };
+  if (c.mailing === 'baja') return { ok: false, motivo: 'Se ha dado de baja.' };
+  if (c.mailing === 'rebotado') return { ok: false, motivo: 'El correo rebota.' };
+  if (c.base_legal === 'ninguna') return { ok: false, motivo: 'No hay base legal para enviarle publicidad.' };
+  if (c.mailing !== 'activo') return { ok: false, motivo: 'El mailing no está activo (' + ctLabel(CT_MAILING, c.mailing).toLowerCase() + ').' };
+  return { ok: true, motivo: 'Tiene base legal y mailing activo.' };
+};
+const ctVencido = (c, hoy) => !!c.proximo_contacto && c.proximo_contacto <= hoy && !['perdido', 'no_contactar', 'cliente'].includes(c.estado);
+const ctErrores = (c) => {
+  const e = [];
+  if (!String(c.tipo === 'juridica' ? (c.razon_social || c.nombre_comercial) : (c.nombre || c.apellidos)).trim()) e.push(c.tipo === 'juridica' ? 'Falta la razón social o el nombre comercial.' : 'Falta el nombre.');
+  if (c.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.email)) e.push('El correo no es válido.');
+  if (c.telefono && !/^\+?[\d\s().-]{7,20}$/.test(c.telefono)) e.push('El teléfono no es válido.');
+  if (c.web && !/^https?:\/\//i.test(c.web)) e.push('La web debe empezar por http:// o https://.');
+  CT_FECHAS.forEach(k => { if (c[k] && !/^\d{4}-\d{2}-\d{2}$/.test(c[k])) e.push('Una fecha no es válida (usa AAAA-MM-DD).'); });
+  if (c.mailing === 'activo' && c.base_legal === 'ninguna') e.push('Para el mailing activo hace falta una base legal.');
+  if (c.mailing === 'activo' && !c.email) e.push('El mailing activo necesita un correo.');
+  if (c.base_legal === 'consentimiento' && !c.consentimiento_fecha) e.push('Con consentimiento hay que anotar la fecha.');
+  if ((c.no_contactar || c.estado === 'no_contactar') && c.mailing === 'activo') e.push('Un contacto «no contactar» no puede tener el mailing activo.');
+  if (c.whatsapp_optin && !c.telefono) e.push('El permiso de WhatsApp necesita un teléfono.');
+  return [...new Set(e)];
+};
+const ctCsv = (filas, cols) => {
+  const q = (v) => { const s = String(v == null ? '' : v); return /[";\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  return '﻿' + [cols.map(c => q(c[0])).join(';'), ...filas.map(f => cols.map(c => q(c[1](f))).join(';'))].join('\r\n');
+};
+const ctDescarga = (nombre, texto) => {
+  const url = URL.createObjectURL(new Blob([texto], { type: 'text/csv;charset=utf-8' }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: nombre });
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+
+const CtCtx = React.createContext(null);
+const Campo = ({ k, label, tipo = 'text', hint, ancho }) => {
+  const { edit, set } = React.useContext(CtCtx);
+  return (
+    <div className={`pe-field${ancho ? ' cx-ancho' : ''}`}>
+      <label htmlFor={`cx-${k}`}>{label}</label>
+      <input id={`cx-${k}`} className="pe-input" type={tipo} value={edit[k] == null ? '' : edit[k]} onChange={e => set(k, tipo === 'number' ? Number(e.target.value) : e.target.value)} />
+      {hint && <small className="pe-hint">{hint}</small>}
+    </div>
+  );
+};
+const Lista = ({ k, label, opciones, vacio }) => {
+  const { edit, set } = React.useContext(CtCtx);
+  return (
+    <div className="pe-field">
+      <label htmlFor={`cx-${k}`}>{label}</label>
+      <select id={`cx-${k}`} className="pe-input" value={edit[k] || ''} onChange={e => set(k, e.target.value)}>
+        {vacio && <option value="">{vacio}</option>}
+        {opciones.map(o => Array.isArray(o) ? <option key={o[0]} value={o[0]}>{o[1]}</option> : <option key={o} value={o}>{o}</option>)}
+      </select>
+    </div>
+  );
+};
+const Area = ({ k, label, hint }) => {
+  const { edit, set } = React.useContext(CtCtx);
+  return (
+    <div className="pe-field cx-ancho">
+      <label htmlFor={`cx-${k}`}>{label}</label>
+      <textarea id={`cx-${k}`} className="pe-textarea" rows={2} value={edit[k] || ''} onChange={e => set(k, e.target.value)} />
+      {hint && <small className="pe-hint">{hint}</small>}
+    </div>
+  );
+};
+
+const ContactosTab = ({ token }) => {
+  const [doc, setDoc] = React.useState(null);
+  const [sha, setSha] = React.useState(null);
+  const [err, setErr] = React.useState(null);
+  const [msg, setMsg] = React.useState(null);
+  const [busy, setBusy] = React.useState(false);
+  const [f, setF] = React.useState({ q: '', seg: '', estado: '', prio: '', mun: '', mailing: false, vencido: false, orden: 'proximo' });
+  const [limite, setLimite] = React.useState(60);
+  const [edit, setEdit] = React.useState(null);
+  const [errs, setErrs] = React.useState([]);
+  const [nuevaInt, setNuevaInt] = React.useState({ fecha: ctHoy(), canal: 'email', texto: '' });
+  const hoy = ctHoy();
+
+  React.useEffect(() => {
+    fetch(`${API}/repos/${PRIVATE_REPO}/contents/${CONTACTOS_PATH}?ref=${BRANCH}`, { headers: apiHeaders(token), cache: 'no-store' })
+      .then(r => r.json())
+      .then(j => {
+        if (j.message === 'Not Found') { setDoc({ contactos: [] }); setSha(null); return; }
+        if (j.message) throw new Error(j.message);
+        setSha(j.sha); setDoc(JSON.parse(b64ToUtf8(j.content)));
+      })
+      .catch(e => setErr('No se pudieron cargar los contactos: ' + e.message));
+  }, [token]);
+
+  const guardar = async (lista, texto) => {
+    setBusy(true); setMsg(null);
+    try {
+      const next = { ...doc, updatedAt: new Date().toISOString(), count: lista.length, contactos: lista };
+      const body = { message: 'chore(contactos): actualizar desde /p-edit', content: utf8ToB64(JSON.stringify(next, null, 2) + '\n'), branch: BRANCH };
+      if (sha) body.sha = sha;
+      const res = await fetch(`${API}/repos/${PRIVATE_REPO}/contents/${CONTACTOS_PATH}`, { method: 'PUT', headers: { ...apiHeaders(token), 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const j = await res.json();
+      if (!j.content) throw new Error(j.message || 'Error al guardar');
+      setSha(j.content.sha); setDoc(next); setMsg(texto);
+      return true;
+    } catch (e) { setMsg('Error al guardar: ' + e.message + '. Si dice que el fichero cambió, recarga la pestaña.'); return false; }
+    finally { setBusy(false); }
+  };
+
+  if (err) return <div className="pe-error">{err}</div>;
+  if (!doc) return <div className="pe-card"><p>Cargando…</p></div>;
+  const todos = doc.contactos || [];
+
+  const municipios = [...new Set(todos.map(c => (c.municipio || '').split(' (')[0]).filter(Boolean))].sort();
+  const q = f.q.trim().toLowerCase();
+  const visibles = todos.filter(c => {
+    if (f.seg && c.segmento !== f.seg) return false;
+    if (f.estado && c.estado !== f.estado) return false;
+    if (f.prio && c.prioridad !== f.prio) return false;
+    if (f.mun && !(c.municipio || '').startsWith(f.mun)) return false;
+    if (f.mailing && !ctMailingMotivo(c).ok) return false;
+    if (f.vencido && !ctVencido(c, hoy)) return false;
+    if (q) {
+      const t = [ctNombre(c), c.email, c.telefono, c.sector, c.municipio, c.etiquetas, c.persona_contacto, c.notas].join(' ').toLowerCase();
+      if (!t.includes(q)) return false;
+    }
+    return true;
+  }).sort((a, b) => {
+    if (f.orden === 'nombre') return ctNombre(a).localeCompare(ctNombre(b), 'es');
+    if (f.orden === 'prioridad') return (a.prioridad || 'C').localeCompare(b.prioridad || 'C') || ctNombre(a).localeCompare(ctNombre(b), 'es');
+    if (f.orden === 'alta') return (b.fecha_alta || '').localeCompare(a.fecha_alta || '');
+    const pa = a.proximo_contacto || '9999', pb = b.proximo_contacto || '9999';
+    return pa.localeCompare(pb) || (a.prioridad || 'C').localeCompare(b.prioridad || 'C');
+  });
+
+  const nMail = todos.filter(c => ctMailingMotivo(c).ok).length;
+  const nVenc = todos.filter(c => ctVencido(c, hoy)).length;
+  const nSin = todos.filter(c => !c.email && !c.telefono).length;
+  const nA = todos.filter(c => c.prioridad === 'A' && !['cliente', 'perdido', 'no_contactar'].includes(c.estado)).length;
+
+  const exportarMailing = () => {
+    const filas = visibles.filter(c => ctMailingMotivo(c).ok);
+    ctDescarga('mailing-hestia.csv', ctCsv(filas, [
+      ['EMAIL', c => c.email], ['FIRSTNAME', c => c.nombre || c.persona_contacto || ''], ['LASTNAME', c => c.apellidos || c.razon_social || ''],
+      ['IDIOMA', c => c.idioma], ['SEGMENTO', c => ctLabel(CT_SEGMENTOS, c.segmento)],
+    ]));
+    setMsg(`Exportados ${filas.length} contactos con base legal y mailing activo (solo los de la vista actual).`);
+  };
+  const exportarWhatsapp = () => {
+    const filas = visibles.filter(c => c.whatsapp_optin && c.telefono && !c.no_contactar && c.estado !== 'no_contactar');
+    ctDescarga('whatsapp-hestia.csv', ctCsv(filas, [
+      ['Nombre', c => c.nombre || c.persona_contacto || ''], ['Apellidos', c => c.apellidos || c.razon_social || ''],
+      ['Teléfono', c => c.telefono], ['Idioma', c => c.idioma], ['Segmento', c => ctLabel(CT_SEGMENTOS, c.segmento)],
+    ]));
+    setMsg(`Exportados ${filas.length} contactos con permiso de WhatsApp (solo los de la vista actual).`);
+  };
+  const exportarVista = () => {
+    ctDescarga('contactos-hestia.csv', ctCsv(visibles, [
+      ['Nombre', ctNombre], ['Tipo', c => c.tipo === 'juridica' ? 'Empresa' : 'Persona'], ['Segmento', c => ctLabel(CT_SEGMENTOS, c.segmento)],
+      ['Correo', c => c.email], ['Teléfono', c => c.telefono], ['Municipio', c => c.municipio], ['Sector', c => c.sector],
+      ['Prioridad', c => c.prioridad], ['Estado', c => ctLabel(CT_ESTADOS, c.estado)], ['Próximo contacto', c => c.proximo_contacto],
+      ['Ocasión', c => c.ocasion], ['Propuesta', c => c.propuesta], ['Fuente', c => c.fuente_url], ['Mailing', c => ctMailingMotivo(c).ok ? 'Sí' : 'No'],
+    ]));
+    setMsg(`Exportados ${visibles.length} contactos de la vista actual.`);
+  };
+
+  const abrir = (c) => { setEdit(JSON.parse(JSON.stringify({ ...ctVacio(), ...c }))); setErrs([]); setNuevaInt({ fecha: hoy, canal: c.canal_preferido || 'email', texto: '' }); setMsg(null); };
+  const set = (k, v) => setEdit(e => ({ ...e, [k]: v }));
+  const marcarProducto = (p) => setEdit(e => ({ ...e, productos: e.productos.includes(p) ? e.productos.filter(x => x !== p) : [...e.productos, p] }));
+  const anadirInteraccion = () => {
+    if (!nuevaInt.texto.trim()) return;
+    setEdit(e => ({
+      ...e, historial: [...e.historial, { fecha: nuevaInt.fecha || hoy, canal: nuevaInt.canal, resumen: nuevaInt.texto.trim().slice(0, 500) }],
+      ultimo_contacto: (nuevaInt.fecha || hoy) > (e.ultimo_contacto || '') ? (nuevaInt.fecha || hoy) : e.ultimo_contacto,
+      estado: ['nuevo', 'investigado'].includes(e.estado) ? 'contactado' : e.estado,
+    }));
+    setNuevaInt(n => ({ ...n, texto: '' }));
+  };
+  const guardarContacto = async () => {
+    const lim = { ...edit };
+    if (lim.no_contactar) { lim.estado = 'no_contactar'; if (lim.mailing === 'activo') lim.mailing = 'excluido'; }
+    const e = ctErrores(lim);
+    setErrs(e);
+    if (e.length) return;
+    const i = todos.findIndex(c => c.id === lim.id);
+    const lista = i < 0 ? [lim, ...todos] : todos.map(c => c.id === lim.id ? lim : c);
+    if (await guardar(lista, 'Contacto guardado.')) setEdit(null);
+  };
+  const borrar = async () => {
+    if (!window.confirm('¿Borrar este contacto? No se puede deshacer desde aquí.')) return;
+    if (await guardar(todos.filter(c => c.id !== edit.id), 'Contacto borrado.')) setEdit(null);
+  };
+
+  if (edit) {
+    const jur = edit.tipo === 'juridica';
+    const mm = ctMailingMotivo(edit);
+    return (
+      <div className="pe-card cx-editor">
+        <h2 className="pe-section-title">{todos.some(c => c.id === edit.id) ? ctNombre(edit) : 'Nuevo contacto'}</h2>
+        <CtCtx.Provider value={{ edit, set }}>
+        <div className="ct-form">
+          <fieldset>
+            <legend>Quién es</legend>
+            <div className="cx-tipo" role="radiogroup" aria-label="Tipo de persona">
+              {[['fisica', 'Persona física'], ['juridica', 'Persona jurídica (empresa o institución)']].map(([v, l]) => (
+                <label key={v} className={`ct-radio ${edit.tipo === v ? 'is-active' : ''}`}>
+                  <input type="radio" name="cx-tipo" value={v} checked={edit.tipo === v} onChange={() => set('tipo', v)} />
+                  <span className="ct-radio-name">{l}</span>
+                </label>
+              ))}
+            </div>
+            <div className="pe-grid">
+              {jur ? <>
+                <Campo k="razon_social" label="Razón social" />
+                <Campo k="nombre_comercial" label="Nombre comercial" />
+                <Campo k="nif" label="CIF" hint="Opcional." />
+                <Campo k="persona_contacto" label="Persona de contacto" />
+                <Campo k="cargo" label="Cargo" />
+                <Campo k="sector" label="Sector o actividad" />
+              </> : <>
+                <Campo k="nombre" label="Nombre" />
+                <Campo k="apellidos" label="Apellidos" />
+                <Campo k="nif" label="NIF o pasaporte" hint="Opcional." />
+              </>}
+              <Campo k="municipio" label="Municipio" />
+              <Campo k="direccion" label="Dirección" />
+              <Campo k="pais" label="País" />
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Cómo contactar</legend>
+            <div className="pe-grid">
+              <Campo k="email" label="Correo" tipo="email" />
+              <Campo k="telefono" label="Teléfono" hint="Con prefijo internacional, por ejemplo +34600000000." />
+              <Campo k="web" label="Web" tipo="url" />
+              <Campo k="linkedin" label="LinkedIn" />
+              <Campo k="instagram" label="Instagram" />
+              <Lista k="idioma" label="Idioma" opciones={CT_IDIOMAS} vacio="Sin indicar" />
+              <Lista k="canal_preferido" label="Canal que mejor funciona" opciones={CT_CANALES} vacio="Sin indicar" />
+              <Campo k="mejor_momento" label="Mejor momento" hint="Por ejemplo, mañanas o antes de la temporada." />
+            </div>
+            <label className="cx-check"><input type="checkbox" checked={!!edit.whatsapp} onChange={e => set('whatsapp', e.target.checked)} /> El teléfono tiene WhatsApp</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Marketing</legend>
+            <div className="pe-grid">
+              <Lista k="segmento" label="Segmento" opciones={CT_SEGMENTOS} />
+              <Lista k="origen" label="Origen" opciones={CT_ORIGENES} />
+              <Lista k="prioridad" label="Prioridad" opciones={['A', 'B', 'C']} />
+              <Campo k="etiquetas" label="Etiquetas" hint="Separadas por comas." />
+              <Campo k="fuente_url" label="Fuente" tipo="url" hint="Enlace donde apareció." />
+              {!jur && <Campo k="estancias" label="Estancias" tipo="number" />}
+              {!jur && <Campo k="ultima_estancia" label="Última estancia" hint="AAAA-MM-DD" />}
+              {!jur && <Campo k="valor_total" label="Valor total (€)" tipo="number" />}
+            </div>
+            <div className="cx-prod" role="group" aria-label="Producto de interés">
+              <span className="cx-prod-t">Le puede interesar</span>
+              {CT_PRODUCTOS.map(([v, l]) => (
+                <label key={v} className="cx-check"><input type="checkbox" checked={edit.productos.includes(v)} onChange={() => marcarProducto(v)} /> {l}</label>
+              ))}
+            </div>
+            <div className="pe-grid">
+              <Area k="ocasion" label="Ocasión" hint="Evento, proyecto o temporada con fecha que da motivo para escribir." />
+              <Area k="propuesta" label="Qué le ofrecemos" hint="Una frase con el beneficio para ellos." />
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Seguimiento</legend>
+            <div className="pe-grid">
+              <Lista k="estado" label="Estado" opciones={CT_ESTADOS} />
+              <Lista k="responsable" label="Responsable" opciones={CT_RESPONSABLES} vacio="Sin asignar" />
+              <Campo k="ultimo_contacto" label="Último contacto" hint="AAAA-MM-DD" />
+              <Campo k="proximo_contacto" label="Próximo contacto" hint="AAAA-MM-DD" />
+              <Campo k="proxima_accion" label="Próxima acción" ancho />
+            </div>
+            <ul className="cx-hist">
+              {edit.historial.length === 0 && <li className="cx-hist-vacio">Sin interacciones anotadas.</li>}
+              {[...edit.historial].reverse().map((h, i) => (
+                <li key={i}><strong>{h.fecha}</strong> · {ctLabel(CT_CANALES, h.canal)}: {h.resumen}</li>
+              ))}
+            </ul>
+            <div className="cx-int">
+              <input className="pe-input" aria-label="Fecha" value={nuevaInt.fecha} onChange={e => setNuevaInt(n => ({ ...n, fecha: e.target.value }))} />
+              <select className="pe-input" aria-label="Canal" value={nuevaInt.canal} onChange={e => setNuevaInt(n => ({ ...n, canal: e.target.value }))}>
+                {CT_CANALES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+              </select>
+              <input className="pe-input cx-int-t" aria-label="Qué pasó" placeholder="Qué se habló o se envió" value={nuevaInt.texto} onChange={e => setNuevaInt(n => ({ ...n, texto: e.target.value }))} />
+              <button type="button" className="pe-btn pe-btn-ghost" onClick={anadirInteraccion}>Añadir</button>
+            </div>
+            <div className="pe-grid"><Area k="notas" label="Notas" /></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Permisos y cumplimiento</legend>
+            <div className="pe-grid">
+              <Lista k="base_legal" label="Base legal para publicidad" opciones={CT_BASES} />
+              <Lista k="mailing" label="Estado del mailing" opciones={CT_MAILING} />
+              <Campo k="consentimiento_fecha" label="Fecha del consentimiento" hint="AAAA-MM-DD" />
+              <Campo k="consentimiento_medio" label="Cómo lo dio" hint="Casilla web, correo, en persona…" />
+              <Campo k="baja_fecha" label="Fecha de baja" hint="AAAA-MM-DD" />
+              <Campo k="conservar_hasta" label="Conservar hasta" hint="AAAA-MM-DD" />
+            </div>
+            <label className="cx-check"><input type="checkbox" checked={!!edit.whatsapp_optin} onChange={e => set('whatsapp_optin', e.target.checked)} /> Ha aceptado recibir WhatsApp comerciales</label>
+            <label className="cx-check"><input type="checkbox" checked={!!edit.no_contactar} onChange={e => set('no_contactar', e.target.checked)} /> No contactar (oposición, baja o supresión)</label>
+            <p className={`cx-regla ${mm.ok ? 'is-ok' : ''}`} role="status">{mm.ok ? 'Entra en las exportaciones de mailing: ' : 'No entra en el mailing: '}{mm.motivo}</p>
+          </fieldset>
+        </div>
+        </CtCtx.Provider>
+
+        {errs.length > 0 && <ul className="pe-error cx-errs">{errs.map(x => <li key={x}>{x}</li>)}</ul>}
+        {msg && <p className="blk-desc" role="status">{msg}</p>}
+        <div className="pe-actions">
+          <button type="button" className="pe-btn pe-btn-primary" disabled={busy} onClick={guardarContacto}>{busy ? 'Guardando…' : 'Guardar'}</button>
+          <button type="button" className="pe-btn pe-btn-ghost" disabled={busy} onClick={() => setEdit(null)}>Cancelar</button>
+          {todos.some(c => c.id === edit.id) && <button type="button" className="pe-btn pe-btn-ghost" disabled={busy} onClick={borrar}>Borrar</button>}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="pe-card">
+      <h2 className="pe-section-title">Contactos y marketing</h2>
+      <p className="blk-desc">
+        Personas y empresas para seguimiento, mailing y WhatsApp. El fichero vive en el repositorio privado. Las exportaciones de
+        mailing solo incluyen a quien tiene base legal y mailing activo.
+      </p>
+      <div className="cx-sum">
+        <span className="cx-chip"><strong>{todos.length}</strong> contactos</span>
+        <span className="cx-chip"><strong>{nMail}</strong> listos para mailing</span>
+        <span className="cx-chip"><strong>{nVenc}</strong> seguimientos vencidos</span>
+        <span className="cx-chip"><strong>{nA}</strong> prioridad A abiertos</span>
+        <span className="cx-chip"><strong>{nSin}</strong> sin correo ni teléfono</span>
+      </div>
+      <div className="cx-filters">
+        <input className="pe-input" aria-label="Buscar" placeholder="Buscar por nombre, correo, sector…" value={f.q} onChange={e => { setF({ ...f, q: e.target.value }); setLimite(60); }} />
+        <select className="pe-input" aria-label="Segmento" value={f.seg} onChange={e => { setF({ ...f, seg: e.target.value }); setLimite(60); }}><option value="">Todos los segmentos</option>{CT_SEGMENTOS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
+        <select className="pe-input" aria-label="Estado" value={f.estado} onChange={e => { setF({ ...f, estado: e.target.value }); setLimite(60); }}><option value="">Todos los estados</option>{CT_ESTADOS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
+        <select className="pe-input" aria-label="Prioridad" value={f.prio} onChange={e => { setF({ ...f, prio: e.target.value }); setLimite(60); }}><option value="">Toda prioridad</option>{['A', 'B', 'C'].map(p => <option key={p} value={p}>{p}</option>)}</select>
+        <select className="pe-input" aria-label="Municipio" value={f.mun} onChange={e => { setF({ ...f, mun: e.target.value }); setLimite(60); }}><option value="">Todos los municipios</option>{municipios.map(m => <option key={m} value={m}>{m}</option>)}</select>
+        <select className="pe-input" aria-label="Orden" value={f.orden} onChange={e => setF({ ...f, orden: e.target.value })}>
+          <option value="proximo">Por próximo contacto</option><option value="prioridad">Por prioridad</option><option value="nombre">Por nombre</option><option value="alta">Más recientes</option>
+        </select>
+      </div>
+      <div className="cx-checks">
+        <label className="cx-check"><input type="checkbox" checked={f.mailing} onChange={e => { setF({ ...f, mailing: e.target.checked }); setLimite(60); }} /> Solo con mailing permitido</label>
+        <label className="cx-check"><input type="checkbox" checked={f.vencido} onChange={e => { setF({ ...f, vencido: e.target.checked }); setLimite(60); }} /> Solo seguimientos vencidos</label>
+      </div>
+      <div className="pe-actions">
+        <button type="button" className="pe-btn pe-btn-primary" onClick={() => abrir(ctVacio())}>Nuevo contacto</button>
+        <button type="button" className="pe-btn pe-btn-ghost" onClick={exportarMailing}>Exportar mailing</button>
+        <button type="button" className="pe-btn pe-btn-ghost" onClick={exportarWhatsapp}>Exportar WhatsApp</button>
+        <button type="button" className="pe-btn pe-btn-ghost" onClick={exportarVista}>Exportar vista</button>
+      </div>
+      {msg && <p className="blk-desc" role="status">{msg}</p>}
+      <p className="blk-desc">{visibles.length} de {todos.length} contactos.</p>
+      <div className="cx-list" role="list">
+        {visibles.slice(0, limite).map(c => {
+          const mm = ctMailingMotivo(c);
+          return (
+            <div className="cx-row" role="listitem" key={c.id}>
+              <div className="cx-main"><strong>{ctNombre(c)}</strong><span className="cx-sub">{ctLabel(CT_SEGMENTOS, c.segmento)}{c.municipio ? ' · ' + c.municipio : ''}</span></div>
+              <span className={`cx-st cx-st-${c.estado}`}>{ctLabel(CT_ESTADOS, c.estado)}</span>
+              <span className={`cx-prio cx-prio-${c.prioridad}`} title="Prioridad">{c.prioridad}</span>
+              <span className={`cx-next${ctVencido(c, hoy) ? ' is-vencido' : ''}`}>{c.proximo_contacto || 'Sin fecha'}</span>
+              <span className="cx-ch">{[c.email && 'Correo', c.telefono && (c.whatsapp ? 'WhatsApp' : 'Teléfono'), c.linkedin && 'LinkedIn'].filter(Boolean).join(' · ') || 'Sin contacto'}</span>
+              <span className={`cx-mail${mm.ok ? ' is-ok' : ''}`} title={mm.motivo}>{mm.ok ? 'Mailing sí' : 'Sin mailing'}</span>
+              <button type="button" className="pe-btn pe-btn-ghost pe-btn-sm" onClick={() => abrir(c)}>Abrir</button>
+            </div>
+          );
+        })}
+        {visibles.length === 0 && <p className="cx-vacio">No hay contactos con estos filtros.</p>}
+      </div>
+      {visibles.length > limite && <div className="pe-actions"><button type="button" className="pe-btn pe-btn-ghost" onClick={() => setLimite(l => l + 100)}>Ver más</button></div>}
+      <details className="pe-help cx-guia">
+        <summary>Cómo sacarle partido</summary>
+        <ul>
+          <li><strong>Segmenta antes de escribir.</strong> Huéspedes directos: ofertas y reserva de repetición. Prescriptores (bodas, clubes, náutica): alojamiento para invitados y alumnos, sin comisiones. Proyectos y empresas: estancias largas de septiembre a junio. Instituciones: que nos incluyan en sus directorios.</li>
+          <li><strong>Escribe con motivo.</strong> Cada ficha tiene una ocasión con fecha y una propuesta: úsalas como gancho de la primera frase.</li>
+          <li><strong>Prospectos nuevos:</strong> primera toma de contacto por teléfono, LinkedIn o visita, y a una persona concreta. Sin base legal no se envía publicidad por correo ni WhatsApp.</li>
+          <li><strong>Cadencia:</strong> como máximo un correo informativo por trimestre a clientes. A prospectos, seguimiento a los 7 y a los 21 días, y se anota todo en el historial.</li>
+          <li><strong>Bajas:</strong> si alguien se opone, marca «No contactar» y vuelve a exportar. Anota siempre de dónde salió cada contacto y cuándo dio permiso.</li>
+          <li><strong>Mide:</strong> pregunta a cada reserva nueva cómo nos conoció y apúntalo en el origen.</li>
+        </ul>
+      </details>
+    </div>
+  );
+};
+
 const BloquesTab = ({ token }) => {
   const [pData,   setPData]   = React.useState(null);
   const [sha,     setSha]     = React.useState(null);
@@ -9155,6 +9592,11 @@ const AdminApp = () => {
           })()}
         </button>
         <button type="button"
+          className={`pe-tab${mode === 'contactos' ? ' is-active' : ''}`}
+          onClick={() => { setMode('contactos'); setError(null); setSuccess(null); }}>
+          <HiIcon name="handshake" size={18} className="pe-tab-ic" /><span className="pe-tab-label"> Contactos</span>
+        </button>
+        <button type="button"
           className={`pe-tab${mode === 'casas' ? ' is-active' : ''}`}
           onClick={() => { setMode('casas'); setError(null); setSuccess(null); }}>
           <HiIcon name="home" size={18} className="pe-tab-ic" /><span className="pe-tab-label"> Casas</span>
@@ -9179,7 +9621,7 @@ const AdminApp = () => {
       {success && <div className="pe-success">{success}</div>}
       {error   && <div className="pe-error">{error}</div>}
 
-      {mode === 'registro' ? <TravelerRegistryTab /> : mode === 'social' ? <SocialTab token={token} /> : mode === 'casas' ? <CasasTab token={token} /> : mode === 'mapa' ? <PinsTab /> : mode === 'huecos' ? <HuecosTab token={token} pricesData={data} onPricesUpdated={(d, s) => { setData(d); setSha(s); }} /> : mode === 'inteligencia' ? <IntelligenciaTab token={token} onNavigate={tab => { setMode(tab); setError(null); setSuccess(null); }} /> : mode === 'contract' ? <ContractTab pricesData={data} prefill={contractPrefill} token={token} /> : mode === 'prereservas' ? <PrereservasTab token={token} refreshKey={refreshKey} /> : mode === 'reservas' ? <ReservasTab token={token} refreshKey={refreshKey} onOpenContract={r => { setContractPrefill(r); setMode('contract'); }} /> : mode === 'bloqueos' ? <BloquesTab token={token} /> : mode === 'leila' ? <LeilaTab token={token} /> : mode === 'facturas' ? <FacturasTab token={token} /> : mode === 'reviews' ? renderReviewsTab() : (
+      {mode === 'registro' ? <TravelerRegistryTab /> : mode === 'social' ? <SocialTab token={token} /> : mode === 'casas' ? <CasasTab token={token} /> : mode === 'contactos' ? <ContactosTab token={token} /> : mode === 'mapa' ? <PinsTab /> : mode === 'huecos' ? <HuecosTab token={token} pricesData={data} onPricesUpdated={(d, s) => { setData(d); setSha(s); }} /> : mode === 'inteligencia' ? <IntelligenciaTab token={token} onNavigate={tab => { setMode(tab); setError(null); setSuccess(null); }} /> : mode === 'contract' ? <ContractTab pricesData={data} prefill={contractPrefill} token={token} /> : mode === 'prereservas' ? <PrereservasTab token={token} refreshKey={refreshKey} /> : mode === 'reservas' ? <ReservasTab token={token} refreshKey={refreshKey} onOpenContract={r => { setContractPrefill(r); setMode('contract'); }} /> : mode === 'bloqueos' ? <BloquesTab token={token} /> : mode === 'leila' ? <LeilaTab token={token} /> : mode === 'facturas' ? <FacturasTab token={token} /> : mode === 'reviews' ? renderReviewsTab() : (
       <>
       <div className="pe-card">
         <h2>Precios base por noche · 2 huéspedes · temporada baja</h2>

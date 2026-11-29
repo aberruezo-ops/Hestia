@@ -26167,3 +26167,50 @@ padding-left: 8px;
 .ag-salida-cierre { margin: 14px 0 0; color: var(--ink); line-height: 1.6; }
 .ag-salida-btns { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
 @media (max-width: 640px) { .ag-hoy-list > div { grid-template-columns: 1fr; gap: 2px; } }
+
+/* ── p-edit · Contactos y marketing ─────────────────────────── */
+.cx-sum { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 16px; }
+.cx-chip { border: 1px solid rgba(42,15,46,.16); border-radius: 8px 0 8px 0; padding: 8px 12px; font-size: 13px; background: #fff; color: var(--ink); }
+.cx-chip strong { font-size: 16px; margin-right: 4px; }
+.cx-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 0 0 12px; }
+.cx-checks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 8px; }
+.cx-check { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink); cursor: pointer; margin: 4px 14px 4px 0; }
+.cx-list { border: 1px solid rgba(42,15,46,.14); border-radius: 10px 0 10px 0; overflow: hidden; background: #fff; margin: 8px 0 14px; }
+.cx-row { display: grid; grid-template-columns: minmax(0, 2.3fr) 104px 34px 92px minmax(0, 1.3fr) 92px 74px; gap: 10px; align-items: center; padding: 10px 14px; border-top: 1px solid rgba(42,15,46,.08); font-size: 13px; color: var(--ink); }
+.cx-row:first-child { border-top: 0; }
+.cx-main { display: flex; flex-direction: column; min-width: 0; }
+.cx-main strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-sub { font-size: 12px; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-st { display: inline-block; padding: 2px 8px; border-radius: 6px 0 6px 0; background: var(--arena); color: var(--ink); font-size: 12px; text-align: center; }
+.cx-st-cliente { background: color-mix(in srgb, var(--vm) 18%, #fff); color: var(--vm-dk); }
+.cx-st-propuesta, .cx-st-reunion { background: color-mix(in srgb, var(--vs) 24%, #fff); color: var(--vs-dk); }
+.cx-st-no_contactar, .cx-st-perdido { background: #F3E6EB; color: #8A1B52; }
+.cx-prio { display: inline-block; text-align: center; font-weight: 700; border-radius: 6px 0 6px 0; padding: 2px 0; background: var(--arena); color: var(--ink); }
+.cx-prio-A { background: color-mix(in srgb, var(--vt) 22%, #fff); color: var(--vt-dk); }
+.cx-prio-B { background: color-mix(in srgb, var(--vs) 24%, #fff); color: var(--vs-dk); }
+.cx-next.is-vencido { color: #8A1B52; font-weight: 700; }
+.cx-ch { font-size: 12px; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-mail { font-size: 12px; color: var(--ink-soft); }
+.cx-mail.is-ok { color: var(--vm-dk); font-weight: 600; }
+.cx-vacio { padding: 18px; margin: 0; color: var(--ink-soft); }
+.cx-tipo { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; }
+.cx-ancho { grid-column: 1 / -1; }
+.cx-prod { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 12px 0; }
+.cx-prod-t { font-size: 13px; font-weight: 600; color: var(--ink); margin-right: 8px; }
+.cx-hist { list-style: none; margin: 12px 0; padding: 0; font-size: 13px; color: var(--ink); }
+.cx-hist li { padding: 6px 0; border-top: 1px solid rgba(42,15,46,.08); }
+.cx-hist li:first-child { border-top: 0; }
+.cx-hist-vacio { color: var(--ink-soft); }
+.cx-int { display: grid; grid-template-columns: 120px 150px minmax(0, 1fr) auto; gap: 8px; margin: 0 0 12px; }
+.cx-regla { margin: 12px 0 0; padding: 10px 12px; border-radius: 8px 0 8px 0; background: #F3E6EB; color: #8A1B52; font-size: 13px; }
+.cx-regla.is-ok { background: color-mix(in srgb, var(--vm) 14%, #fff); color: var(--vm-dk); }
+.cx-errs { margin: 14px 0 0; padding-left: 28px; }
+.cx-guia { margin-top: 18px; }
+.cx-guia ul { margin: 10px 0 0 18px; padding: 0; color: var(--ink); font-size: 13px; line-height: 1.6; }
+@media (max-width: 860px) {
+  .cx-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 4px; }
+  .cx-row .cx-ch, .cx-row .cx-mail, .cx-row .cx-prio { display: none; }
+  .cx-int { grid-template-columns: 1fr 1fr; }
+  .cx-int-t { grid-column: 1 / -1; }
+}
+.cx-editor .pe-textarea { min-height: 64px; height: 76px; resize: vertical; }
