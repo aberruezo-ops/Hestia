@@ -140,17 +140,22 @@ const LsHero = ({
 }) => {
   const t = LS_COPY[lang];
   const prefersReducedMotion = React.useMemo(() => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches), []);
+  const narrow = React.useMemo(() => !!(window.matchMedia && window.matchMedia('(max-width: 768px)').matches || navigator.connection && navigator.connection.saveData), []);
   return /*#__PURE__*/React.createElement("section", {
     className: "lsl-hero on-dark"
   }, /*#__PURE__*/React.createElement("video", {
     className: "lsl-hero-video",
-    src: "assets/Videoshome/hero-rompeolas.mp4",
     autoPlay: !prefersReducedMotion,
     muted: true,
     loop: !prefersReducedMotion,
     playsInline: true,
+    preload: "metadata",
+    poster: "assets/Videoshome/hero-rompeolas-poster.jpg",
     "aria-hidden": "true"
-  }), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("source", {
+    src: narrow ? 'assets/Videoshome/hero-rompeolas-m.mp4' : 'assets/Videoshome/hero-rompeolas.mp4',
+    type: "video/mp4"
+  })), /*#__PURE__*/React.createElement("div", {
     className: "lsl-hero-wash"
   }), /*#__PURE__*/React.createElement("div", {
     className: "lsl-hero-inner"

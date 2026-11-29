@@ -110,14 +110,18 @@ const LsHero = ({ lang }) => {
   const t = LS_COPY[lang];
   const prefersReducedMotion = React.useMemo(
     () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches), []);
+  const narrow = React.useMemo(
+    () => !!((window.matchMedia && window.matchMedia('(max-width: 768px)').matches) || (navigator.connection && navigator.connection.saveData)), []);
   return (
     <section className="lsl-hero on-dark">
       <video
         className="lsl-hero-video"
-        src="assets/Videoshome/hero-rompeolas.mp4"
         autoPlay={!prefersReducedMotion} muted loop={!prefersReducedMotion} playsInline
+        preload="metadata" poster="assets/Videoshome/hero-rompeolas-poster.jpg"
         aria-hidden="true"
-      />
+      >
+        <source src={narrow ? 'assets/Videoshome/hero-rompeolas-m.mp4' : 'assets/Videoshome/hero-rompeolas.mp4'} type="video/mp4"/>
+      </video>
       <div className="lsl-hero-wash"/>
       <div className="lsl-hero-inner">
         <p className="eyebrow lsl-eyebrow">
