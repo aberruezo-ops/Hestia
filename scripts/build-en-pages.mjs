@@ -55,7 +55,7 @@ const PAGES = {
   },
   mar: {
     title: 'Hestía Mar · Apartment in Vera Playa, Almería',
-    desc: 'Hestía Mar, holiday apartment in Vera Playa with a corner terrace and partial sea views. Pets welcome. Almería. Run directly by Alex and Fran.',
+    desc: 'Apartment in Vera Playa, 300–400 m from the beach, with a corner terrace and partial sea views. Pets welcome. Book direct with Alex and Fran.',
     ogTitle: 'Hestía Mar · Apartment in Vera Playa with terrace and partial sea views',
     fb: `<h1>Hestía Mar · Apartment in Vera Playa, Almería</h1>
   <p>Hestía Mar is a holiday apartment in Vera Playa (Almería), 300 metres from the beach, the closest to the sea of the three Hestías. You can walk there, no car needed.</p>
@@ -67,7 +67,7 @@ const PAGES = {
   },
   thalassa: {
     title: 'Hestía Thalassa · Apartment in Vera Playa, Almería',
-    desc: 'Hestía Thalassa, penthouse with a panoramic sea-view terrace and shared spa. Holiday rental in the Al Andalus Thalassa complex, Vera Playa, Almería. Run directly by Alex and Fran.',
+    desc: 'Penthouse in Vera Playa with a panoramic sea-view terrace and a shared spa with heated pool. Book direct with Alex and Fran, no commission.',
     ogTitle: 'Hestía Thalassa · Penthouse with sea views and spa · Vera Playa',
     fb: `<h1>Hestía Thalassa · Apartment in Vera Playa, Almería</h1>
   <p>Hestía Thalassa is the penthouse of the Al Andalus Thalassa complex, in Vera Playa (Almería). From its 18 m² panoramic terrace you see the Mediterranean on one side and the Salar de los Canos on the other.</p>
@@ -79,7 +79,7 @@ const PAGES = {
   },
   salinas: {
     title: 'Hestía Salinas · Apartment in Vera Playa, Almería',
-    desc: 'Hestía Salinas, the largest of the three, near the Salinas de Puerto Rey, with large gardens and streams. Pueblo Salinas complex, Vera Playa, Almería. Run directly by Alex and Fran.',
+    desc: 'The largest of the three, 87 m², with a pool, padel and tennis courts and large gardens with streams, in Vera Playa. Book direct with Alex and Fran.',
     ogTitle: 'Hestía Salinas · The largest apartment, near the Salinas de Puerto Rey',
     fb: `<h1>Hestía Salinas · Apartment in Vera Playa, Almería</h1>
   <p>Hestía Salinas is the largest of the three apartments, in Vera Playa (Almería). It has two terraces: an 18 m² one for sun and moonlight, and a 14 m² one facing the sunset.</p>

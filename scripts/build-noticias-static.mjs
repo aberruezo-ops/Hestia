@@ -150,6 +150,14 @@ for (const ed of EDITIONS) {
 }
 EDITIONS.splice(0, EDITIONS.length, ...EDITIONS.filter(e => e.items.length));
 
+// El mismo artículo (mismo título) puede repetirse en varias ediciones con el texto
+// retocado: la edición más reciente es la canónica y las copias anteriores apuntan a
+// ella y no entran en el sitemap.
+const ultima = new Map();
+for (const ed of [...EDITIONS].sort((a, b) => a.key.localeCompare(b.key)))
+  for (const it of ed.items) ultima.set(it.slug, ed.key);
+for (const ed of EDITIONS) for (const it of ed.items) it.canonKey = ultima.get(it.slug);
+
 // ── plantilla ────────────────────────────────────────────────────────────
 const urlOf = (lang, key, slug) => `${BASE}${prefix(lang)}/${key ? key + '/' : ''}${slug ? slug + '/' : ''}`;
 
@@ -240,7 +248,7 @@ for (const lang of ['es', 'en']) {
       const html = cabecera({ lang, title: t.edTitle(m, y), desc: clip(t.edDesc(m, y, titles), 158), canonical: url, altHref: alt,
         jsonld: [migas(lang, trail), {
           '@context': 'https://schema.org', '@type': 'ItemList', name: t.edH1(m, y), numberOfItems: ed.items.length,
-          itemListElement: ed.items.map((i, k) => ({ '@type': 'ListItem', position: k + 1, url: urlOf(lang, key, i.slug), name: i.a.titulo[lang] })) }] })
+          itemListElement: ed.items.map((i, k) => ({ '@type': 'ListItem', position: k + 1, url: urlOf(lang, i.canonKey, i.slug), name: i.a.titulo[lang] })) }] })
         + hero(lang, t.edH1(m, y), t.edIntro(m, y))
         + `\n<div class="wrap libro">\n${migasHtml(trail.map(([a, b]) => [a, b.replace(BASE, '')]))}
 <section class="grupo"><div class="grupo-head"><span class="grupo-n">00</span><h2>${esc(t.fromHestia)}</h2></div>${voz}</section>
@@ -253,7 +261,7 @@ ${porCat}
     // Artículos
     for (const it of ed.items) {
       const { a, cat, slug } = it;
-      const url2 = urlOf(lang, key, slug), alt2 = urlOf(other, key, slug);
+      const ck = it.canonKey, url2 = urlOf(lang, ck, slug), alt2 = urlOf(other, ck, slug);
       const trail = [[t.inicio, `${BASE}/`], [t.blog, urlOf(lang)], [mes, url], [a.titulo[lang], url2]];
       const title = a.titulo[lang].length > 56 ? a.titulo[lang] : `${a.titulo[lang]} · Hestía`;
       const otros = ed.items.filter(o => o !== it).map(o => `<article class="ficha">
@@ -275,7 +283,7 @@ ${clim ? `<div class="datos"><b>${esc(t.monthFigures)}.</b> ${esc(t.climate(m, c
 ${otros ? `<section class="grupo"><div class="grupo-head"><h2>${esc(t.moreThisMonth)}</h2></div><div class="rejilla">${otros}</div></section>` : ''}
 <div class="pager"><a href="${prefix(lang)}/${key}/">← ${esc(t.thisEdition)} ${esc(mes)}</a><a href="${prefix(lang)}/">${esc(t.allEditions)}</a></div>${cta(lang)}${pie(lang)}`;
       escribe(rel(`${key}/${slug}`), html);
-      entries.push({ lang, loc: url2, alt: alt2, last: `${key}-01`, prio: '0.5' });
+      if (ck === key) entries.push({ lang, loc: url2, alt: alt2, last: `${key}-01`, prio: '0.5' });
     }
   }
 }
