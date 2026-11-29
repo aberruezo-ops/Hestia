@@ -35,7 +35,7 @@
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" as="style"/>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="/assets/color-scroll.js"></script>
-<link rel="stylesheet" href="assets/styles.css?v=1285"/>          <!-- GA4: cuando tengas el Measurement ID, descomenta y reemplaza G-XXXXXXXXXX
+<link rel="stylesheet" href="assets/styles.css?v=1287"/>          <!-- GA4: cuando tengas el Measurement ID, descomenta y reemplaza G-XXXXXXXXXX
        Google Analytics → Admin → Propiedad → Flujos de datos → tu dominio → Measurement ID
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
   <script>
@@ -51,13 +51,20 @@
   <h1>Política de Privacidad · Hestía Your Home</h1>
   <p>Responsable del tratamiento: Alex Berruezo y Francisco Moral, propietarios de Hestía Your Home. Dirección: Calle Islas Canarias 7, 04621 Vera Playa, Almería. Email: info@hestiayourhome.com.</p>
   <h2>Datos que recogemos</h2>
-  <p>Recogemos los datos que tú nos proporcionas voluntariamente a través de: el formulario de reservas (nombre y teléfono o email, enviados a nuestro WhatsApp o correo y, como copia, mediante Web3Forms a nuestro email); el formulario de opiniones (nombre de firma, email y texto de tu experiencia, enviados mediante Web3Forms); y la comunicación directa por WhatsApp, teléfono o email.</p>
-  <h2>Encargados del tratamiento</h2>
-  <p>El formulario de opiniones utiliza Web3Forms (Singular Bits LLC, api.web3forms.com), que recibe y reenvía el mensaje a nuestro email sin almacenarlo de forma permanente. Las analíticas del sitio son procesadas por Cloudflare Web Analytics, que no recoge IPs ni datos personales identificables.</p>
+  <p>Los que nos das voluntariamente en el formulario de reservas, el de opiniones y por WhatsApp, teléfono o correo: nombre, apellidos, teléfono y correo. Si reservas, también los datos del contrato y de las personas que se alojan, que exige la normativa de registro de viajeros.</p>
   <h2>Finalidad y base legal</h2>
-  <p>Gestionamos los datos de contacto exclusivamente para responder a tu consulta, gestionar tu reserva o publicar tu opinión previa revisión, nunca para otro fin. El tratamiento se basa en tu consentimiento explícito al contactarnos y en la ejecución del contrato de arrendamiento.</p>
+  <ul>
+    <li>Responder a tu consulta y gestionar tu reserva (art. 6.1.b RGPD).</li>
+    <li>Cumplir obligaciones legales: registro de viajeros y fiscalidad del alquiler turístico (art. 6.1.c RGPD).</li>
+    <li>Publicar tu opinión, previa revisión, con tu consentimiento (art. 6.1.a RGPD).</li>
+    <li>Si has reservado directamente con Hestía, enviarte por correo o WhatsApp información y ofertas de alojamientos parecidos, por interés legítimo (art. 6.1.f RGPD y art. 21.2 LSSI). Puedes darte de baja en cada mensaje o escribiendo a info@hestiayourhome.com.</li>
+    <li>Enviarte novedades si nos lo pides, con tu consentimiento (art. 6.1.a RGPD), que puedes retirar cuando quieras.</li>
+  </ul>
+  <p>No usamos para publicidad los datos de huéspedes que llegan por plataformas de reservas (Airbnb, Booking y similares), salvo autorización. No vendemos ni cedemos tus datos.</p>
+  <h2>Encargados del tratamiento</h2>
+  <p>Web3Forms (formularios), Brevo (correos informativos), Google Gmail (buzón), Cloudflare (reenvío de correo y analíticas sin datos identificables) y WhatsApp (Meta Platforms Ireland Limited). Algunos pueden tratar datos fuera del EEE con las garantías del RGPD.</p>
   <h2>Conservación y tus derechos</h2>
-  <p>Conservamos los datos el tiempo necesario para gestionar la relación contigo y cumplir las obligaciones fiscales del alquiler turístico, hasta 5 años. Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a info@hestiayourhome.com, o presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es).</p>
+  <p>Hasta 5 años para la relación contigo y las obligaciones fiscales y de registro; los datos de información comercial, hasta tu baja u oposición y como máximo 3 años desde tu última estancia. Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad en info@hestiayourhome.com, o reclamar ante la AEPD (www.aepd.es).</p>
   <nav aria-label="Hestía"><a href="/">Inicio</a> · <a href="/nosotros.html">Nosotros</a> · <a href="/contacto.html">Contacto</a> · <a href="/reservas.html">Reservas</a> · <a href="/cookies.html">Cookies</a> · <a href="/normas.html">Normas</a></nav>
 </div></div>
 
@@ -99,7 +106,7 @@
     } catch (e) { console.warn('prices.json fetch failed; using fallback', e); }
 
     for (const file of COMPONENT_FILES) {
-      const res = await fetch(file + '?cv=b18ccd887c');
+      const res = await fetch(file + '?cv=1b08b47bb2');
       if (!res.ok) throw new Error(`Failed to load ${file}: ${res.status}`);
       const code = await res.text();
       // eslint-disable-next-line no-eval
