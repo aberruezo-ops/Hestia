@@ -107,25 +107,27 @@ const LEGAL_COPY = {
         p: 'Alex Berruezo y Francisco Moral, propietarios de Hestía Your Home. Dirección: Calle Islas Canarias 7, 04621 Vera Playa, Almería. Email: info@hestiayourhome.com.'
       }, {
         h: 'Datos que recogemos',
-        p: 'Recogemos los datos que tú nos proporcionas voluntariamente a través de: (1) el formulario de reservas: nombre y teléfono o email, enviados a nuestro WhatsApp o correo y, como copia, mediante Web3Forms (api.web3forms.com) a nuestro email; (2) el formulario de opiniones: nombre de firma, email y texto de tu experiencia, enviados mediante Web3Forms (api.web3forms.com); (3) comunicación directa por WhatsApp, teléfono o email.'
+        p: 'Recogemos los datos que tú nos proporcionas voluntariamente a través del formulario de reservas, el formulario de opiniones y la comunicación directa por WhatsApp, teléfono o correo electrónico: nombre, apellidos, teléfono y correo. Si reservas con nosotros, guardamos además los datos del contrato (documento de identidad y dirección) y los de las personas que se alojan, que la normativa de registro de viajeros nos obliga a recoger y comunicar.'
+      }, {
+        h: 'Finalidad y base legal',
+        p: 'Usamos tus datos para estas finalidades:',
+        ul: ['Responder a tu consulta y gestionar tu reserva. Base legal: la aplicación de medidas precontractuales y la ejecución del contrato de arrendamiento (art. 6.1.b RGPD).', 'Cumplir obligaciones legales, como el registro de viajeros y las obligaciones fiscales del alquiler turístico (art. 6.1.c RGPD).', 'Publicar tu opinión, previa revisión. Base legal: tu consentimiento (art. 6.1.a RGPD).', 'Enviarte información sobre nuestros apartamentos si ya te has alojado con nosotros. Si has reservado directamente con Hestía, podremos escribirte por correo electrónico o WhatsApp con información y ofertas de alojamientos parecidos al que contrataste. Base legal: nuestro interés legítimo en mantener la relación con nuestros clientes (art. 6.1.f RGPD) y el artículo 21.2 de la Ley 34/2002 (LSSI). En cada mensaje encontrarás una forma sencilla y gratuita de darte de baja, y puedes oponerte en cualquier momento escribiendo a info@hestiayourhome.com.', 'Enviarte novedades si nos lo pides. Si nos indicas que quieres recibirlas (por ejemplo, marcando la casilla de un formulario), te escribiremos con novedades y ofertas. Base legal: tu consentimiento (art. 6.1.a RGPD), que puedes retirar cuando quieras sin que afecte a lo anterior.']
+      }, {
+        h: 'Datos de plataformas de reservas',
+        p: 'No usamos para publicidad los datos de huéspedes que nos llegan a través de plataformas de reservas (Airbnb, Booking y similares), salvo que nos lo autoricen. No vendemos ni cedemos tus datos a terceros para sus propios fines.'
       }, {
         h: 'Encargados del tratamiento',
-        p: 'El formulario de opiniones utiliza Web3Forms (Singular Bits LLC, api.web3forms.com) que recibe y reenvía el mensaje a nuestro email sin almacenarlo de forma permanente. Las analíticas del sitio son procesadas por Cloudflare Web Analytics (Cloudflare, Inc., cloudflare.com), que no recoge IPs ni datos personales identificables. Ambos proveedores tienen sede en EE.UU.; el tratamiento se realiza con las garantías adecuadas conforme al art. 46 RGPD.'
+        p: 'Para prestar el servicio nos apoyamos en estos proveedores:',
+        ul: ['Web3Forms (Singular Bits LLC): recibe y reenvía los mensajes de los formularios a nuestro correo sin almacenarlos de forma permanente.', 'Brevo (Brevo SAS, Francia): envío de correos electrónicos informativos. Brevo puede registrar si abres el mensaje o haces clic en un enlace.', 'Google (Gmail): buzón de correo de Hestía.', 'Cloudflare: reenvío del correo del dominio y analíticas del sitio sin recoger IPs ni datos personales identificables.', 'WhatsApp (Meta Platforms Ireland Limited): comunicaciones por WhatsApp.']
       }, {
-        h: 'Finalidad del tratamiento',
-        p: 'Gestionamos los datos de contacto exclusivamente para responder a tu consulta, gestionar tu reserva o publicar tu opinión (previa revisión). No usamos los datos para ningún otro fin.'
-      }, {
-        h: 'Base legal',
-        p: 'El tratamiento se basa en tu consentimiento explícito al ponerte en contacto con nosotros (art. 6.1.a RGPD) y en la ejecución del contrato de arrendamiento (art. 6.1.b RGPD).'
+        h: 'Transferencias internacionales',
+        p: 'Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo, con las garantías que exige el RGPD (art. 46).'
       }, {
         h: 'Conservación',
-        p: 'Conservamos los datos durante el tiempo necesario para gestionar la relación contigo y cumplir con las obligaciones legales derivadas del alquiler turístico (hasta 5 años según normativa fiscal).'
+        p: 'Conservamos los datos el tiempo necesario para gestionar la relación contigo y cumplir las obligaciones fiscales y de registro, hasta 5 años. Los datos que usamos para información comercial los conservamos hasta que te des de baja o te opongas y, como máximo, 3 años desde tu última estancia.'
       }, {
         h: 'Tus derechos',
-        p: 'Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiéndonos a info@hestiayourhome.com. No tomamos decisiones automatizadas sobre tu persona. También puedes presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es).'
-      }, {
-        h: 'Seguridad',
-        p: 'Esta web no almacena datos personales en servidores propios. Las comunicaciones a través de WhatsApp se rigen por la política de privacidad de Meta Platforms, Inc. Las comunicaciones por email se rigen por la política de tu proveedor de correo.'
+        p: 'Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a info@hestiayourhome.com. No tomamos decisiones automatizadas sobre tu persona. También puedes presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es).'
       }]
     },
     en: {
@@ -136,25 +138,27 @@ const LEGAL_COPY = {
         p: 'Alex Berruezo and Francisco Moral, owners of Hestía Your Home. Address: Calle Islas Canarias 7, 04621 Vera Playa, Almería, Spain. Email: info@hestiayourhome.com.'
       }, {
         h: 'Data we collect',
-        p: 'We collect data you voluntarily provide through: (1) the booking form: name and phone or email, sent to our WhatsApp or inbox and, as a copy, via Web3Forms (api.web3forms.com) to our email; (2) the review form: display name, email and your experience text, sent via Web3Forms (api.web3forms.com); (3) direct contact via WhatsApp, phone or email.'
+        p: 'We collect the data you give us voluntarily through the booking form, the review form and direct communication by WhatsApp, phone or email: first name, surname, phone number and email. If you book with us, we also keep the contract details (ID document and address) and the details of the people staying, which traveller-registration rules require us to collect and report.'
+      }, {
+        h: 'Purpose and legal basis',
+        p: 'We use your data for the following purposes:',
+        ul: ['Answering your enquiry and managing your booking. Legal basis: pre-contractual measures and performance of the rental contract (Art. 6.1.b GDPR).', 'Complying with legal obligations, such as traveller registration and the tax obligations of holiday rentals (Art. 6.1.c GDPR).', 'Publishing your review, after checking it. Legal basis: your consent (Art. 6.1.a GDPR).', 'Sending you information about our apartments if you have already stayed with us. If you booked directly with Hestía, we may contact you by email or WhatsApp with information and offers for accommodation similar to the one you booked. Legal basis: our legitimate interest in keeping in touch with our customers (Art. 6.1.f GDPR) and article 21.2 of Spanish Law 34/2002 (LSSI). Every message includes a simple, free way to unsubscribe, and you can object at any time by writing to info@hestiayourhome.com.', 'Sending you news if you ask us to. If you tell us you want to receive it (for example, by ticking the box in a form), we will write to you with news and offers. Legal basis: your consent (Art. 6.1.a GDPR), which you can withdraw at any time without affecting what came before.']
+      }, {
+        h: 'Data from booking platforms',
+        p: 'We do not use for advertising the details of guests who reach us through booking platforms (Airbnb, Booking and similar), unless they authorise it. We do not sell or share your data with third parties for their own purposes.'
       }, {
         h: 'Data processors',
-        p: 'The review form uses Web3Forms (Singular Bits LLC, api.web3forms.com), which receives and forwards the message to our email without permanent storage. Site analytics are handled by Cloudflare Web Analytics (Cloudflare, Inc., cloudflare.com), which does not collect IPs or personally identifiable data. Both providers are based in the US; processing is carried out with appropriate safeguards under Art. 46 GDPR.'
+        p: 'To provide the service we rely on these providers:',
+        ul: ['Web3Forms (Singular Bits LLC): receives and forwards form messages to our email without storing them permanently.', 'Brevo (Brevo SAS, France): sending of informational emails. Brevo may record whether you open a message or click a link.', 'Google (Gmail): Hestía\'s mailbox.', 'Cloudflare: email forwarding for the domain and site analytics that do not collect IP addresses or identifiable personal data.', 'WhatsApp (Meta Platforms Ireland Limited): WhatsApp communications.']
       }, {
-        h: 'Purpose of processing',
-        p: 'We use contact data exclusively to respond to your enquiry, manage your booking, or publish your review (subject to approval). We do not use the data for any other purpose.'
-      }, {
-        h: 'Legal basis',
-        p: 'Processing is based on your explicit consent when contacting us (Art. 6.1.a GDPR) and on the performance of the rental contract (Art. 6.1.b GDPR).'
+        h: 'International transfers',
+        p: 'Some of these providers may process data outside the European Economic Area, with the safeguards required by the GDPR (Art. 46).'
       }, {
         h: 'Retention',
-        p: 'We retain data for the time necessary to manage the relationship and comply with legal obligations arising from holiday rentals (up to 5 years under tax regulations).'
+        p: 'We keep the data for as long as needed to manage our relationship with you and to meet tax and registration obligations, up to 5 years. The data we use for commercial information is kept until you unsubscribe or object and, at most, 3 years after your last stay.'
       }, {
         h: 'Your rights',
         p: 'You can exercise your rights of access, rectification, erasure, objection, restriction and portability by writing to info@hestiayourhome.com. We do not make automated decisions about you. You may also lodge a complaint with the Spanish Data Protection Agency (www.aepd.es).'
-      }, {
-        h: 'Security',
-        p: 'This website does not store personal data on its own servers. WhatsApp communications are governed by Meta Platforms, Inc. privacy policy. Email communications are governed by your email provider\'s policy.'
       }]
     }
   }
@@ -207,7 +211,11 @@ const LegalContent = ({
 }, copy.sections.map((s, i) => /*#__PURE__*/React.createElement("div", {
   key: i,
   className: "legal-section"
-}, /*#__PURE__*/React.createElement("h3", null, s.h), s.p && /*#__PURE__*/React.createElement("p", null, s.p), s.items && /*#__PURE__*/React.createElement(CookieTable, {
+}, /*#__PURE__*/React.createElement("h3", null, s.h), s.p && /*#__PURE__*/React.createElement("p", null, s.p), s.ul && /*#__PURE__*/React.createElement("ul", {
+  className: "legal-ul"
+}, s.ul.map((t, j) => /*#__PURE__*/React.createElement("li", {
+  key: j
+}, t))), s.items && /*#__PURE__*/React.createElement(CookieTable, {
   items: s.items,
   lang: lang
 }))), window.__LEGAL__ === 'cookies' && /*#__PURE__*/React.createElement("div", {
