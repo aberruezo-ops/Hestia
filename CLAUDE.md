@@ -13,6 +13,8 @@ Hestía es un sitio estático (GitHub Pages, sirviendo desde `docs/`) con:
 - **PDFs**: generados con `node scripts/build-pdf.mjs` desde el mismo árbol de componentes.
 - **Backend**: 8 Cloudflare Workers en `workers/` (`agent-content`, `analytics-proxy`, `guide-access`, `pago`, `reviews-submit`, `sheets-sync`, `social-publish`, `traveler-registry`), cada uno con su `wrangler.toml`. El resto es estático.
 
+- **Dominio y correo**: `hestiayourhome.com` registrado y con DNS en Cloudflare; correo entrante por Cloudflare Email Routing, envío por Brevo. One.com ya no se usa.
+
 **No hay backend con base de datos propia** (los Workers que guardan datos usan KV de Cloudflare). Los Workers son los únicos endpoints. No hay autenticación de usuarios finales. Las reglas de seguridad clásicas de apps fullstack se aplican parcialmente.
 
 ---
