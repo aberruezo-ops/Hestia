@@ -174,7 +174,7 @@ Antes de tocar estilos, componentes, iconos, logos o cualquier recurso gráfico,
 - **Inglés con URL propia**: el HTML en español es la fuente y `node scripts/build-en-pages.mjs` genera `docs/en/*.html`. Si cambias el `<head>` de una página en español, regenera. Detalle en la referencia.
 - **Hooks** (`.claude/settings.json`): bloquean secretos antes de editar y, después, compilan el JSX, suben `styles.css?v=` y avisan del guion largo. Solo ven ediciones con Edit/Write: si cambias JSX o CSS por script, compila y sube la versión del CSS a mano.
 - **Verificación**: Playwright para ver el cambio en el navegador antes de publicar.
-- **Correos a huéspedes** (decisión del propietario, nov 2026): se envían como HTML, con todo el cuerpo en Verdana, color azul turquesa oscuro `#176E80`, y al final la firma con el logo de la H de `strategy/redes/firma-correo.html` («Alex y Fran» en español, «Alex and Fran» en inglés). Se responde desde `info@hestiayourhome.com` (Gmail de Hestía, envío por Brevo). Los mensajes de Airbnb y WhatsApp no admiten formato: van en texto plano.
+- **Correos a huéspedes** (decisión del propietario, nov 2026): se envían como HTML, con todo el cuerpo en Verdana, color azul turquesa oscuro `#176E80`, y al final siempre la firma de `strategy/redes/firma-correo.html`: logo de la H, «Alex y Fran» con el teléfono de Alex en español, «Alex and Fran» con el de Fran en inglés, correo, web, Instagram y Facebook con sus iconos (`docs/assets/email/`, color #176E80). No hay cuenta de X. La versión bilingüe es la firma por defecto de info@ en Gmail. Se responde desde `info@hestiayourhome.com` (Gmail de Hestía, envío por Brevo). Los mensajes de Airbnb y WhatsApp no admiten formato: van en texto plano.
 
 ---
 
