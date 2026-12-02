@@ -1818,10 +1818,11 @@ function renderCheckin(shared, aptData, aptGuide, lang) {
 
     <h3 class="checkin-h3">${esc(c.modalitiesTitle)}</h3>
     <div class="checkin-modes">
-      ${c.modalities.map(m => `
+      ${c.modalities.map((m, i) => `
         <div class="checkin-mode">
           <div class="checkin-mode-tag">${esc(m.tag)}</div>
           <p class="checkin-mode-body">${esc(m.body)}</p>
+          ${i === 0 && aptGuide && aptGuide.selfCheckinVideo ? `<p class="checkin-mode-body"><a href="${esc(aptGuide.selfCheckinVideo)}"><strong>${lang === 'es' ? 'Vídeo de la llegada autónoma, paso a paso' : 'Self check-in video, step by step'}</strong></a>: ${esc(aptGuide.selfCheckinVideo.replace(/^https:\/\/www\./, ''))}</p>` : ''}
         </div>`).join('')}
     </div>
 

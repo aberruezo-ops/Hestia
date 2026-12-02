@@ -5599,6 +5599,7 @@ const GUIDE_BY_APT = {
   vm: {
     pdf: 'downloads/Hestia-Mar-Guia.pdf',
     garageSpot: '160',
+    selfCheckinVideo: 'https://www.hestiayourhome.com/assets/llegada-autonoma-mar.mp4',
     es: {
       cover_tagline: 'El campo de olivos llega al mar. Donde el descanso encuentra su raíz.',
       rooms: [{
@@ -12249,7 +12250,12 @@ const AptGuideView = ({
     className: "ag-checkin-mode-tag"
   }, m.tag), /*#__PURE__*/React.createElement("p", {
     className: "ag-checkin-mode-body"
-  }, m.body)))), /*#__PURE__*/React.createElement("h3", {
+  }, m.body), i === 0 && aptInfo.selfCheckinVideo && /*#__PURE__*/React.createElement("a", {
+    className: "ag-checkin-video",
+    href: aptInfo.selfCheckinVideo,
+    target: "_blank",
+    rel: "noopener"
+  }, lang === 'es' ? 'Ver el vídeo de la llegada autónoma, paso a paso →' : 'Watch the self check-in video, step by step →')))), /*#__PURE__*/React.createElement("h3", {
     className: "ag-h3"
   }, s.checkin.garageTitle), /*#__PURE__*/React.createElement("p", {
     className: "ag-para"

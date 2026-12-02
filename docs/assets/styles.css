@@ -13837,6 +13837,16 @@ footer,
   line-height: 1.55;
   color: var(--ink);
 }
+.ag-checkin-video {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--sol-text, #176E80);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ag-checkin-video:hover, .ag-checkin-video:focus-visible { color: var(--ink); }
 .ag-checkin-garage {
   display: inline-flex;
   align-items: baseline;
