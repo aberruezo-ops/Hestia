@@ -90,7 +90,7 @@
 <div id="root"><div class="container seo-fallback">
   <h1>News & Blog · Hestía Your Home · Vera Playa, Almería</h1>
   <p>What is on in Vera, Mojácar, Garrucha, Almería and Murcia: festivals, plans and hidden corners of the area, with what we recommend from each Hestía. We publish one edition every month.</p>
-  <p><a href="/noticias/en/2026-11/">This month's edition</a> · <a href="/noticias/en/">Edition archive</a> · <a href="/noticias/">Archivo en español</a></p>
+  <p><a href="/noticias/en/2026-12/">This month's edition</a> · <a href="/noticias/en/">Edition archive</a> · <a href="/noticias/">Archivo en español</a></p>
   <p>Written by Alex and Fran, who know the area first-hand and do not copy information from other websites.</p>
   <nav aria-label="Hestía"><a href="/en/">Home</a> · <a href="/en/mar.html">Hestía Mar</a> · <a href="/en/thalassa.html">Hestía Thalassa</a> · <a href="/en/salinas.html">Hestía Salinas</a> · <a href="/en/reservas.html">Book</a> · <a href="/en/estancias-largas.html">Long stays</a> · <a href="/en/opiniones.html">Reviews</a> · <a href="/en/nosotros.html">About us</a> · <a href="/en/contacto.html">Contact</a> · <a href="/guia-vera/en/">Guide extract</a></nav>
 </div></div>
@@ -133,7 +133,7 @@
     } catch (e) { console.warn('prices.json fetch failed; using fallback', e); }
 
     for (const file of COMPONENT_FILES) {
-      const res = await fetch(file + '?cv=1b08b47bb2');
+      const res = await fetch(file + '?cv=850eb6211d');
       if (!res.ok) throw new Error(`Failed to load ${file}: ${res.status}`);
       const code = await res.text();
       // eslint-disable-next-line no-eval
