@@ -326,6 +326,7 @@ llevar sin cobertura. Incluye:
     ctaFloatBtn: 'Reservar →',
     ctaMid: '¿Te está gustando lo que ves? La guía completa, con el consejo de cada sitio, es para quien reserva directo.',
     ctaMidBtn: 'Ver los tres Hestía',
+    ctaMidReserva: 'Comprobar disponibilidad',
   },
   en: {
     htmlLang: 'en', ogLocale: 'en_GB',
@@ -378,6 +379,7 @@ can use without signal. It includes:
     ctaFloatBtn: 'Book →',
     ctaMid: 'Liking what you see? The full guide, with a tip for every place, is for guests who book direct.',
     ctaMidBtn: 'See the three Hestías',
+    ctaMidReserva: 'Check availability',
   },
 };
 
@@ -480,7 +482,7 @@ const avisoExtracto = lang => `
 const bloqueCta = lang => {
   const t = T[lang];
   return `
-<div class="cta reveal">
+<div class="cta reveal" id="apartamentos">
   <span class="cta-ribbon">${esc(t.ctaRibbon)}</span>
   <h2>${esc(t.ctaH2)}</h2>
   ${RATING ? `<div class="cta-rating">
@@ -510,7 +512,10 @@ const ctaMid = lang => {
   return `
 <div class="cta-mid reveal">
   <p>${esc(t.ctaMid)}</p>
-  <a href="/mar.html">${esc(t.ctaMidBtn)} →</a>
+  <div class="cta-mid-btns">
+    <a href="/reservas.html">${esc(t.ctaMidReserva)} →</a>
+    <a class="cta-mid-alt" href="#apartamentos">${esc(t.ctaMidBtn)}</a>
+  </div>
 </div>`;
 };
 
@@ -676,15 +681,15 @@ for (const lang of ['es', 'en']) {
     const grupos = Object.keys(porCat).map(cat => ({ id: 'g-' + cat, nombre: NOMBRE_CAT[lang][cat] || cat }));
     const totalCat = {};
     for (const p of PLACES) if (hub.cats.includes(p.cat)) totalCat[p.cat] = (totalCat[p.cat] || 0) + 1;
-    // En hubs con 3+ categorías se cuela una CTA compacta a mitad de lista:
-    // quien no llega hasta el bloque final (donde-comer tiene 57 sitios en
-    // 4 categorías) también ve la llamada a reservar.
+    // CTA compacta a mitad de lista (tras el primer bloque si hay dos): quien
+    // no llega hasta el final también ve la llamada a reservar. Pueblos, con
+    // dos categorías, es la página que más visitas trae desde Google.
     const catEntries = Object.entries(porCat);
-    const medio = Math.floor(catEntries.length / 2);
+    const medio = Math.max(0, Math.floor(catEntries.length / 2) - (catEntries.length === 2 ? 1 : 0));
     const cuerpo = catEntries.map(([cat, lista], i) =>
       seccion(i + 1, 'g-' + cat, NOMBRE_CAT[lang][cat] || cat, lista.length,
               lista.map(p => ficha(p, lang)).join(''), totalCat[cat], lang)
-      + (catEntries.length >= 3 && i === medio ? ctaMid(lang) : '')).join('');
+      + (catEntries.length >= 2 && i === medio ? ctaMid(lang) : '')).join('');
     const masCerca = items[0] ? distTxt(items[0].km, lang) : null;
     const cifras = [[String(items.length), T[lang].sitios], [String(grupos.length), T[lang].categorias]];
     if (masCerca) cifras.push([masCerca, T[lang].elMasCercano]);

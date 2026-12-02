@@ -306,6 +306,9 @@ html.js .reveal.is-in{opacity:1;transform:none;}
   padding:13px 24px;border-radius:var(--r);text-decoration:none;
   transition:transform .25s var(--ease),background .25s var(--ease);}
 .cta-mid a:hover{background:var(--sol);transform:translateY(-2px);}
+.cta-mid-btns{display:flex;gap:10px;flex-wrap:wrap;}
+.cta-mid a.cta-mid-alt{color:var(--ber-dk);background:transparent;border:1px solid var(--ber-dk);padding:12px 23px;}
+.cta-mid a.cta-mid-alt:hover{color:var(--crema);background:var(--sol);border-color:var(--sol);}
 
 /* ---- botón flotante "Reservar" ---- */
 .cta-float{position:fixed;right:24px;bottom:24px;z-index:9;
@@ -1375,7 +1378,10 @@ llevar sin cobertura. Incluye:
 </section>
 <div class="cta-mid reveal">
   <p>¿Te está gustando lo que ves? La guía completa, con el consejo de cada sitio, es para quien reserva directo.</p>
-  <a href="/mar.html">Ver los tres Hestía →</a>
+  <div class="cta-mid-btns">
+    <a href="/reservas.html">Comprobar disponibilidad →</a>
+    <a class="cta-mid-alt" href="#apartamentos">Ver los tres Hestía</a>
+  </div>
 </div>
 <section class="grupo" id="g-michelin">
   <div class="grupo-head reveal">
@@ -1505,7 +1511,7 @@ llevar sin cobertura. Incluye:
   <span class="dist">206 km<small>desde casa</small></span>
 </article></div>
 </section>
-<div class="cta reveal">
+<div class="cta reveal" id="apartamentos">
   <span class="cta-ribbon">Reserva directa</span>
   <h2>Esto es solo una muestra de la guía</h2>
   <div class="cta-rating">

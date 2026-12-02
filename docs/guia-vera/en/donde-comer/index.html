@@ -306,6 +306,9 @@ html.js .reveal.is-in{opacity:1;transform:none;}
   padding:13px 24px;border-radius:var(--r);text-decoration:none;
   transition:transform .25s var(--ease),background .25s var(--ease);}
 .cta-mid a:hover{background:var(--sol);transform:translateY(-2px);}
+.cta-mid-btns{display:flex;gap:10px;flex-wrap:wrap;}
+.cta-mid a.cta-mid-alt{color:var(--ber-dk);background:transparent;border:1px solid var(--ber-dk);padding:12px 23px;}
+.cta-mid a.cta-mid-alt:hover{color:var(--crema);background:var(--sol);border-color:var(--sol);}
 
 /* ---- botón flotante "Reservar" ---- */
 .cta-float{position:fixed;right:24px;bottom:24px;z-index:9;
@@ -1375,7 +1378,10 @@ can use without signal. It includes:
 </section>
 <div class="cta-mid reveal">
   <p>Liking what you see? The full guide, with a tip for every place, is for guests who book direct.</p>
-  <a href="/mar.html">See the three Hestías →</a>
+  <div class="cta-mid-btns">
+    <a href="/reservas.html">Check availability →</a>
+    <a class="cta-mid-alt" href="#apartamentos">See the three Hestías</a>
+  </div>
 </div>
 <section class="grupo" id="g-michelin">
   <div class="grupo-head reveal">
@@ -1505,7 +1511,7 @@ can use without signal. It includes:
   <span class="dist">206 km<small>from home</small></span>
 </article></div>
 </section>
-<div class="cta reveal">
+<div class="cta reveal" id="apartamentos">
   <span class="cta-ribbon">Direct booking</span>
   <h2>This is just a sample of the guide</h2>
   <div class="cta-rating">
