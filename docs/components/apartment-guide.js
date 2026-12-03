@@ -5687,6 +5687,7 @@ const GUIDE_BY_APT = {
   vt: {
     pdf: 'downloads/Hestia-Thalassa-Guia.pdf',
     garageSpot: '163',
+    selfCheckinVideo: 'https://www.hestiayourhome.com/assets/llegada-autonoma-thalassa.mp4',
     es: {
       cover_tagline: 'Ático sobre el mar y el Salar de los Canos. Donde el horizonte se ensancha.',
       rooms: [{
@@ -5782,6 +5783,7 @@ const GUIDE_BY_APT = {
   vs: {
     pdf: 'downloads/Hestia-Salinas-Guia.pdf',
     garageSpot: '290',
+    selfCheckinVideo: 'https://www.hestiayourhome.com/assets/llegada-autonoma-salinas.mp4',
     es: {
       cover_tagline: 'Cerca de las salinas. Donde la luz se queda más tiempo.',
       rooms: [{
