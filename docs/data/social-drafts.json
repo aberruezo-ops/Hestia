@@ -1,6 +1,51 @@
 {
   "drafts": [
     {
+      "id": "voz-2026-12",
+      "createdAt": "2026-12-03T09:48:40.041Z",
+      "status": "pending",
+      "source": "voz",
+      "format": "image",
+      "apt": "vs",
+      "image": "assets/apt-vs-gallery-1.jpg",
+      "networks": [
+        "ig",
+        "fb"
+      ],
+      "caption": "Hestía Salinas, diciembre 2026\n\nSalinas es el más grande de los tres, con 87 m² y dos terrazas, y en diciembre se nota: espacio para pasar las fiestas sin agobios, cocina equipada y grandes jardines con riachuelos. A un paseo corto queda la reserva de aves de las Salinas de Puerto Rey.\n\nSal temprano con prismáticos hacia la reserva de aves y vuelve por los jardines cuando el sol ya templa. Las mascotas son bienvenidas con petición previa, así que el perro también puede venir de paseo.\n\nSalinas is the largest of the three, at 87 m² with two terraces, and in December you notice it: room to spend the holidays without feeling cramped, a fully equipped kitchen and large gardens with streams.\n\nReserva directa con nosotros: 0% comisiones, respuesta humana en minutos y mascotas bienvenidas.\n📍 Vera Playa, Almería\n🔗 https://www.hestiayourhome.com/salinas.html?utm_source=redes&utm_medium=social&utm_campaign=voz-2026-12\n\n#VeraPlaya #Almeria #CaboDeGata #HestiaYourHome",
+      "link": "https://www.hestiayourhome.com/salinas.html?utm_source=redes&utm_medium=social&utm_campaign=voz-2026-12"
+    },
+    {
+      "id": "agenda-2026-12",
+      "createdAt": "2026-12-03T09:48:40.041Z",
+      "status": "pending",
+      "source": "agenda",
+      "format": "image",
+      "apt": "vs",
+      "image": "assets/hero-terrace-night.jpg",
+      "networks": [
+        "ig",
+        "fb"
+      ],
+      "caption": "Belén Monumental de Vera, del 3 de diciembre al 10 de enero\n\nEl Convento de la Victoria acoge el Belén Monumental de Vera, este año con la obra «Una parada en el camino», de Antonio de Haro Márquez. Se inaugura el jueves 3 de diciembre y se puede visitar hasta el 10 de enero, con horario de mañana y tarde que cambia en festivos. Confirma el programa en el Ayuntamiento.\n\nVera's Belén Monumental, from 3 December to 10 January\n\nToda la agenda de diciembre en el blog de Hestía, con lo que pasa en Vera Playa, Almería y Murcia.\n🔗 https://www.hestiayourhome.com/noticias.html?utm_source=redes&utm_medium=social&utm_campaign=agenda-2026-12\n\n#VeraPlaya #Almeria #CaboDeGata #HestiaYourHome #VeraPlayaalrededores",
+      "link": "https://www.hestiayourhome.com/noticias.html?utm_source=redes&utm_medium=social&utm_campaign=agenda-2026-12"
+    },
+    {
+      "id": "guion-2026-12",
+      "createdAt": "2026-12-03T09:48:40.041Z",
+      "status": "pending",
+      "source": "guion",
+      "format": "guion",
+      "apt": "vs",
+      "image": "assets/apt-vs-gallery-1.jpg",
+      "networks": [
+        "ig",
+        "fb"
+      ],
+      "caption": "GUION · reel de 30 segundos · Hestía Salinas · diciembre 2026\n\nDónde: Hestía Salinas, luz natural, móvil en vertical, sin música alta (las redes ya la ponen).\n\n0-5 s · Gancho, a cámara, en la terraza:\n\"Salinas es el más grande de los tres, con 87 m² y dos terrazas, y en diciembre se nota: espacio para pasar las fiestas sin agobios, cocina equipada y grandes jardines con riachuelos.\"\n\n5-15 s · Plano del apartamento o de la vista mientras dices, en tus palabras:\n\"Sal temprano con prismáticos hacia la reserva de aves y vuelve por los jardines cuando el sol ya templa. Las mascotas son bienvenidas con petición previa, así que el perro también puede venir de paseo.\"\n\n15-25 s · Un plano del sitio que recomiendas o del mar, con esta idea:\n\"Belén Monumental de Vera, del 3 de diciembre al 10 de enero\"\n\n25-30 s · Cierre, a cámara:\n\"Reserva directo con nosotros y te lo enseñamos en persona. Hestía Your Home, Vera Playa.\"\n\nTexto del post al publicar el reel: usa el borrador \"voz-2026-12\" tal cual.\nNo hace falta que salga perfecto. Hace falta que salgas tú.",
+      "link": "https://www.hestiayourhome.com/salinas.html?utm_source=redes&utm_medium=social&utm_campaign=voz-2026-12"
+    },
+    {
       "id": "reel-vs-dormitorio2-antes-despues-2026-10",
       "createdAt": "2026-10-07T00:00:00.000Z",
       "status": "pending",
@@ -736,5 +781,5 @@
       "link": "https://www.hestiayourhome.com/noticias.html"
     }
   ],
-  "updatedAt": "2026-10-03T00:00:00.000Z"
+  "updatedAt": "2026-12-03T09:48:40.041Z"
 }
