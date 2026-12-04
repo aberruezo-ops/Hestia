@@ -33,6 +33,8 @@ const ALLOWED_ORIGINS = [
 const KEY_PREFIX = 'reg:';
 const MAX_TRAVELERS = 12;
 const MAX_FIELD_LEN = 200;
+const PREFILL_DAYS = 60;                // el prefill solo hace falta hasta que el huésped envía su ficha
+const PF_PREFIX = 'pf:';
 const RETENTION_DAYS = 3 * 365 + 30;   // ~3 años (RD 933/2021) + margen; luego expira solo.
 
 // Rate limiting por IP.
@@ -119,6 +121,7 @@ export default {
 
       let body;
       try { body = await req.json(); } catch (_) { return json({ error: 'bad_json' }, 400, cors); }
+      if (!body || typeof body !== 'object') return json({ error: 'bad_json' }, 400, cors);
       const token = String(body.token || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 80);
       if (!token) return json({ error: 'bad_token' }, 400, cors);
       if (!Array.isArray(body.travelers) || body.travelers.length === 0 || body.travelers.length > MAX_TRAVELERS) {
@@ -143,6 +146,9 @@ export default {
       await env.REG_KV.put(`${KEY_PREFIX}${token}`, JSON.stringify(enc), {
         expirationTtl: RETENTION_DAYS * 24 * 3600,
       });
+      // Minimización: con la ficha enviada, el prefill (documento, dirección,
+      // teléfono) ya no hace falta.
+      await env.REG_KV.delete(`${PF_PREFIX}${token}`);
       return json({ ok: true }, 200, cors);
     }
 
@@ -185,21 +191,26 @@ export default {
     if ((req.method === 'POST' || req.method === 'DELETE') && url.pathname === '/delete') {
       let body;
       try { body = await req.json(); } catch (_) { return json({ error: 'bad_json' }, 400, cors); }
+      if (!body || typeof body !== 'object') return json({ error: 'bad_json' }, 400, cors);
       if (!env.READ_SECRET || !safeEqual(String(body.key || ''), env.READ_SECRET)) {
         return json({ error: 'unauthorized' }, 401, cors);
       }
       if (body.all === true) {
-        let deleted = 0, cursor;
-        do {
-          const list = await env.REG_KV.list({ prefix: KEY_PREFIX, cursor });
-          for (const k of list.keys) { await env.REG_KV.delete(k.name); deleted++; }
-          cursor = list.list_complete ? null : list.cursor;
-        } while (cursor);
+        let deleted = 0;
+        for (const prefix of [KEY_PREFIX, PF_PREFIX]) {
+          let cursor;
+          do {
+            const list = await env.REG_KV.list({ prefix, cursor });
+            for (const k of list.keys) { await env.REG_KV.delete(k.name); deleted++; }
+            cursor = list.list_complete ? null : list.cursor;
+          } while (cursor);
+        }
         return json({ ok: true, deleted }, 200, cors);
       }
       const token = String(body.token || '').replace(/[^A-Za-z0-9_-]/g, '');
       if (!token) return json({ error: 'bad_token' }, 400, cors);
       await env.REG_KV.delete(`${KEY_PREFIX}${token}`);
+      await env.REG_KV.delete(`${PF_PREFIX}${token}`);
       return json({ ok: true, deleted: 1 }, 200, cors);
     }
 
@@ -212,6 +223,7 @@ export default {
     if (req.method === 'POST' && url.pathname === '/prefill') {
       let body;
       try { body = await req.json(); } catch (_) { return json({ error: 'bad_json' }, 400, cors); }
+      if (!body || typeof body !== 'object') return json({ error: 'bad_json' }, 400, cors);
       if (!env.READ_SECRET || !safeEqual(String(body.key || ''), env.READ_SECRET)) {
         return json({ error: 'unauthorized' }, 401, cors);
       }
@@ -223,7 +235,7 @@ export default {
         prefill[f] = String(p[f] || '').slice(0, MAX_FIELD_LEN);
       }
       const enc = await encryptJson(prefill, env.ENCRYPT_KEY);
-      await env.REG_KV.put(`pf:${token}`, JSON.stringify(enc), { expirationTtl: 200 * 24 * 3600 });
+      await env.REG_KV.put(`${PF_PREFIX}${token}`, JSON.stringify(enc), { expirationTtl: PREFILL_DAYS * 24 * 3600 });
       return json({ ok: true }, 200, cors);
     }
 
@@ -238,7 +250,7 @@ export default {
 
       const token = String(url.searchParams.get('token') || '').replace(/[^A-Za-z0-9_-]/g, '');
       if (token.length < 16) return json({ error: 'not_found' }, 404, cors);
-      const raw = await env.REG_KV.get(`pf:${token}`, 'json');
+      const raw = await env.REG_KV.get(`${PF_PREFIX}${token}`, 'json');
       if (!raw || !raw.ct) return json({ error: 'not_found' }, 404, cors);
       try { return json({ prefill: await decryptJson(raw, env.ENCRYPT_KEY) }, 200, cors); }
       catch (_) { return json({ error: 'decrypt_failed' }, 500, cors); }

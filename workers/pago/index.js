@@ -34,6 +34,9 @@ const RATE_WINDOW = 60 * 60; // 1 hora en segundos
 const SIGN_RATE_LIMIT  = 10;
 const SIGN_RATE_WINDOW = 15 * 60;
 
+const ORDER_TTL = 24 * 60 * 60; // una orden de PayPal sin capturar caduca en un día
+const WEBHOOK_TOLERANCE = 5 * 60; // marca de tiempo máxima aceptada en el webhook de Stripe
+
 const LINK_SIG_TTL = 90 * 24 * 60 * 60; // validez de la firma del link de pago (90 días)
 const MAX_SIGNABLE_TOTAL = 50000; // tope de cordura: ninguna reserva real de Hestía llega a esto
 
@@ -251,6 +254,15 @@ async function handleStripeWebhook(req, env) {
   try { event = JSON.parse(body); }
   catch { return new Response('Invalid JSON', { status: 400 }); }
 
+  // Stripe reintenta (al menos una vez): sin esto cada reintento añade otra fila.
+  if (env.RATE_KV && event.id) {
+    const seen = `ev:${event.id}`;
+    if (await env.RATE_KV.get(seen)) {
+      return new Response(JSON.stringify({ received: true, duplicate: true }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    }
+    await env.RATE_KV.put(seen, '1', { expirationTtl: 3 * 24 * 60 * 60 });
+  }
+
   if (event.type === 'payment_intent.succeeded') {
     const pi = event.data.object;
     const meta = pi.metadata || {};
@@ -291,12 +303,21 @@ async function handlePaypalOrder(body, env, corsHeaders) {
   if (!env.PAYPAL_CLIENT_ID || !env.PAYPAL_CLIENT_SECRET) {
     return json({ error: 'PayPal no configurado' }, 500, corsHeaders);
   }
+  if (!env.RATE_KV) {
+    return json({ error: 'Almacén no configurado' }, 500, corsHeaders);
+  }
 
   try {
     const base  = paypalBase(env);
     const token = await getPaypalToken(base, env.PAYPAL_CLIENT_ID, env.PAYPAL_CLIENT_SECRET);
     const order = await createPaypalOrder(base, token, amount, apt, checkin, name);
     if (!order.id) return json({ error: order.message || 'Error PayPal' }, 502, corsHeaders);
+    // El client-id de PayPal es público: cualquiera puede crear órdenes por su cuenta.
+    // Solo se capturan las que salieron de aquí, con los datos que firmó el enlace.
+    await env.RATE_KV.put(`po:${order.id}`, JSON.stringify({
+      apt, checkin, checkout: checkout || '', total, deposit: amount,
+      name: String(name || '').slice(0, 80),
+    }), { expirationTtl: ORDER_TTL });
     return json({ id: order.id }, 200, corsHeaders);
   } catch (e) {
     console.error('PayPal order error:', e.message);
@@ -305,12 +326,25 @@ async function handlePaypalOrder(body, env, corsHeaders) {
 }
 
 // ── PayPal: capturar Order ────────────────────────────────────────────────
+// Sin firma ni auth propia: la autoridad es PayPal (solo captura órdenes
+// aprobadas) y el registro que /paypal-order guardó. El Sheet se escribe con
+// esos datos, nunca con los del cuerpo de esta petición.
+const PAYPAL_ORDER_ID = /^[A-Z0-9]{10,30}$/;
+
 async function handlePaypalCapture(body, env, corsHeaders) {
-  const { orderId, apt, checkin, checkout, name, total, deposit } = body;
-  if (!orderId) return json({ error: 'Falta orderId' }, 400, corsHeaders);
+  const { orderId } = body;
+  if (typeof orderId !== 'string' || !PAYPAL_ORDER_ID.test(orderId)) {
+    return json({ error: 'orderId no válido' }, 400, corsHeaders);
+  }
   if (!env.PAYPAL_CLIENT_ID || !env.PAYPAL_CLIENT_SECRET) {
     return json({ error: 'PayPal no configurado' }, 500, corsHeaders);
   }
+  if (!env.RATE_KV) {
+    return json({ error: 'Almacén no configurado' }, 500, corsHeaders);
+  }
+
+  const issued = await env.RATE_KV.get(`po:${orderId}`, 'json');
+  if (!issued) return json({ error: 'Orden desconocida' }, 404, corsHeaders);
 
   try {
     const base    = paypalBase(env);
@@ -318,18 +352,25 @@ async function handlePaypalCapture(body, env, corsHeaders) {
     const capture = await capturePaypalOrder(base, token, orderId);
 
     if (capture.status !== 'COMPLETED') {
-      return json({ error: `Estado inesperado: ${capture.status}` }, 502, corsHeaders);
+      return json({ error: 'Pago no completado' }, 502, corsHeaders);
     }
 
-    // Escribir en Sheets
+    const paid = capture.purchase_units?.[0]?.payments?.captures?.[0];
+    const paidValue = Number(paid?.amount?.value);
+    if (paid?.status !== 'COMPLETED' || paid?.amount?.currency_code !== 'EUR'
+        || !Number.isFinite(paidValue) || Math.abs(paidValue - Number(issued.deposit)) > 0.005) {
+      console.error('PayPal capture mismatch for order', orderId);
+      return json({ error: 'El importe cobrado no coincide' }, 502, corsHeaders);
+    }
+    await env.RATE_KV.delete(`po:${orderId}`);
+
     if (env.GCP_SA_KEY) {
       try {
         const sheetsToken = await getAccessToken(env.GCP_SA_KEY);
         await appendToSheet(sheetsToken, [
           new Date().toISOString().slice(0,10),
-          apt || '', checkin || '', checkout || '', name || '',
-          total ? String(total) : '',
-          deposit ? String(deposit) : '',
+          issued.apt, issued.checkin, issued.checkout, issued.name,
+          String(issued.total), paidValue.toFixed(2),
           'paypal', orderId, 'confirmado',
         ]);
       } catch (e) {
@@ -473,6 +514,7 @@ async function verifyStripeSignature(rawBody, sigHeader, secret) {
   const ts = parts.t;
   const v1 = parts.v1;
   if (!ts || !v1) return false;
+  if (!Number.isFinite(Number(ts)) || Math.abs(Math.floor(Date.now() / 1000) - Number(ts)) > WEBHOOK_TOLERANCE) return false;
 
   const computed = await hmacHex(secret, `${ts}.${rawBody}`);
   return timingSafeEqualStr(computed, v1);
