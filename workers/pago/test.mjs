@@ -11,6 +11,7 @@
 // Ejecutar: node workers/pago/test.mjs
 
 import worker from './index.js';
+import { createHmac } from 'node:crypto';
 
 const realFetch = global.fetch;
 let outboundCalls = [];
@@ -19,6 +20,16 @@ global.fetch = async (input, init) => {
   outboundCalls.push(url);
   if (url.includes('api.stripe.com/v1/payment_intents')) {
     return new Response(JSON.stringify({ client_secret: 'pi_test_secret' }), { status: 200 });
+  }
+  if (url.includes('/v1/oauth2/token')) {
+    return new Response(JSON.stringify({ access_token: 'pp-token' }), { status: 200 });
+  }
+  if (url.endsWith('/v2/checkout/orders')) {
+    return new Response(JSON.stringify({ id: 'ORDER1234567890AB' }), { status: 201 });
+  }
+  if (/\/v2\/checkout\/orders\/[A-Z0-9]+\/capture$/.test(url)) {
+    const value = globalThis.__paidValue ?? '100.00';
+    return new Response(JSON.stringify({ status: 'COMPLETED', purchase_units: [{ payments: { captures: [{ status: 'COMPLETED', amount: { currency_code: 'EUR', value } }] } }] }), { status: 201 });
   }
   if (url.includes('oauth2.googleapis.com/token')) {
     return new Response(JSON.stringify({ access_token: 'fake-token' }), { status: 200 });
@@ -163,6 +174,71 @@ async function check(name, cond) {
   await check('6d fórmula @ queda neutralizada', sheetSafe('@evil') === "'@evil");
   await check('6e texto normal no cambia', sheetSafe('Ana García') === 'Ana García');
   await check('6f número no-string no cambia', sheetSafe(42) === 42);
+}
+
+// 7. paypal-capture: el client-id de PayPal es público, así que solo se captura
+// lo que /paypal-order emitió, con el importe firmado, y el orderId no puede
+// meter segmentos de ruta hacia otras URLs de PayPal.
+{
+  const store = new Map();
+  const kv = {
+    get: async (k, t) => { const v = store.get(k); return v == null ? null : (t === 'json' ? JSON.parse(v) : v); },
+    put: async (k, v) => { store.set(k, String(v)); },
+    delete: async (k) => { store.delete(k); },
+  };
+  const envPP = { ...env, PAYPAL_CLIENT_ID: 'id', PAYPAL_CLIENT_SECRET: 'secret', RATE_KV: kv };
+  const linked = await signLink({ total: 500, deposit: 100 });
+
+  outboundCalls = [];
+  const created = await worker.fetch(req('/pago-api/paypal-order', {
+    amount: 100, apt: 'vm', checkin: '2026-08-01', checkout: '2026-08-05', total: 500, name: 'Ana',
+    sig: linked.sig, exp: linked.exp,
+  }), envPP);
+  const createdData = await created.json();
+  await check('7a orden creada y registrada', created.status === 200 && store.has(`po:${createdData.id}`));
+
+  for (const bad of ['../../payments/captures/ABC123/refund#', 'ORDER1234567890AB?x=1', 'order1234567890ab', 'AB', 12345678901234, null]) {
+    outboundCalls = [];
+    const res = await worker.fetch(req('/pago-api/paypal-capture', { orderId: bad }), envPP);
+    await check(`7b orderId no válido (${String(bad).slice(0, 20)}) → 400 sin llamada saliente`, res.status === 400 && outboundCalls.length === 0);
+  }
+
+  outboundCalls = [];
+  const unknown = await worker.fetch(req('/pago-api/paypal-capture', { orderId: 'FOREIGNORDER12345' }), envPP);
+  await check('7c orden que no salió de este Worker → 404 sin llamada saliente', unknown.status === 404 && outboundCalls.length === 0);
+
+  globalThis.__paidValue = '0.01';
+  const mismatch = await worker.fetch(req('/pago-api/paypal-capture', { orderId: createdData.id, apt: 'vt', total: 99999, deposit: 99999 }), envPP);
+  await check('7d importe cobrado distinto del firmado → 502 y la orden sigue pendiente', mismatch.status === 502 && store.has(`po:${createdData.id}`));
+
+  globalThis.__paidValue = '100.00';
+  const ok = await worker.fetch(req('/pago-api/paypal-capture', { orderId: createdData.id, apt: 'vt', total: 99999, deposit: 99999 }), envPP);
+  await check('7e captura correcta → 200 y la orden se consume', ok.status === 200 && !store.has(`po:${createdData.id}`));
+
+  const again = await worker.fetch(req('/pago-api/paypal-capture', { orderId: createdData.id }), envPP);
+  await check('7f segunda captura de la misma orden → 404', again.status === 404);
+
+  const noKv = await worker.fetch(req('/pago-api/paypal-capture', { orderId: createdData.id }), { ...envPP, RATE_KV: undefined });
+  await check('7g sin almacén configurado → 500', noKv.status === 500);
+}
+
+// 8. Webhook de Stripe: rechaza marcas de tiempo viejas (replay) y no repite eventos.
+{
+  const store = new Map();
+  const kv = { get: async k => store.get(k) ?? null, put: async (k, v) => { store.set(k, v); }, delete: async k => { store.delete(k); } };
+  const envW = { ...env, STRIPE_WEBHOOK_SECRET: 'whsec_test', RATE_KV: kv };
+  const send = async (ts, id) => {
+    const body = JSON.stringify({ id, type: 'charge.refunded', data: { object: {} } });
+    const v1 = createHmac('sha256', 'whsec_test').update(`${ts}.${body}`).digest('hex');
+    return worker.fetch(new Request(`${ORIGIN}/pago-api/stripe-webhook`, {
+      method: 'POST', headers: { 'stripe-signature': `t=${ts},v1=${v1}` }, body,
+    }), envW);
+  };
+  const now = Math.floor(Date.now() / 1000);
+  await check('8a firma válida y reciente → 200', (await send(now, 'evt_1')).status === 200);
+  await check('8b firma válida pero de hace 1 hora → 400', (await send(now - 3600, 'evt_2')).status === 400);
+  const dup = await (await send(now, 'evt_1')).json();
+  await check('8c mismo evento otra vez → marcado como duplicado', dup.duplicate === true);
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

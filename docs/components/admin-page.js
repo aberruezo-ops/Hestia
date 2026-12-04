@@ -12289,7 +12289,8 @@ const TravelerRegistryTab = () => {
     }
   };
   const csvCell = v => {
-    const s = String(v == null ? '' : v);
+    let s = String(v == null ? '' : v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
     return /[",\n;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   const downloadCsv = () => {

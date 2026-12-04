@@ -10,6 +10,7 @@ guarda en Cloudflare KV. Solo se leen desde `/p-edit` con un secreto.
   en `localStorage`. Solo aquí, cifrados.
 - Doble cifrado: en reposo (Cloudflare KV) + AES-GCM con clave derivada de
   `ENCRYPT_KEY`. Si alguien vaciara el KV, sin la clave los datos son ilegibles.
+- El prefill (documento, dirección, teléfono) caduca a los 60 días y se borra en cuanto el huésped envía su ficha; `/delete` también lo elimina.
 - Retención automática ~3 años (`RETENTION_DAYS`), como marca la ley; luego el
   registro expira solo en KV.
 - CORS restringido a los dominios de Hestía. Rate limit por IP.
