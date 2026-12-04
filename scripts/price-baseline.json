@@ -1,23 +1,23 @@
 {
   "vm|2026-08-08|2026-08-15|g2|p0": {
     "nights": 7,
-    "baseTotal": 1414,
+    "baseTotal": 1491,
     "stayDiscAmt": 0,
     "guestSuppAmt": 0,
     "petAmt": 0,
-    "directTotal": 1414,
-    "avgPerNight": 202,
+    "directTotal": 1491,
+    "avgPerNight": 213,
     "isGapOffer": false,
     "gapPerNight": null
   },
   "vm|2026-08-08|2026-08-12|g4|p0": {
     "nights": 4,
-    "baseTotal": 960,
+    "baseTotal": 1015,
     "stayDiscAmt": 0,
     "guestSuppAmt": 36,
     "petAmt": 0,
-    "directTotal": 996,
-    "avgPerNight": 249,
+    "directTotal": 1051,
+    "avgPerNight": 263,
     "isGapOffer": false,
     "gapPerNight": null
   },
@@ -34,36 +34,36 @@
   },
   "vt|2026-08-08|2026-08-22|g2|p1": {
     "nights": 14,
-    "baseTotal": 2730,
+    "baseTotal": 2870,
     "stayDiscAmt": 0,
     "guestSuppAmt": 0,
     "petAmt": 50,
-    "directTotal": 2780,
-    "avgPerNight": 195,
+    "directTotal": 2920,
+    "avgPerNight": 205,
     "isGapOffer": false,
     "gapPerNight": null
   },
   "vt|2026-09-10|2026-09-13|g3|p0": {
     "nights": 3,
-    "baseTotal": 579,
+    "baseTotal": 443,
     "stayDiscAmt": 0,
     "guestSuppAmt": 15,
     "petAmt": 0,
-    "directTotal": 594,
-    "avgPerNight": 198,
+    "directTotal": 458,
+    "avgPerNight": 153,
     "isGapOffer": false,
     "gapPerNight": null
   },
   "vs|2026-08-31|2026-09-05|g2|p0": {
     "nights": 5,
-    "baseTotal": 695,
+    "baseTotal": 560,
     "stayDiscAmt": 0,
     "guestSuppAmt": 0,
     "petAmt": 0,
-    "directTotal": 695,
-    "avgPerNight": 139,
-    "isGapOffer": true,
-    "gapPerNight": 139
+    "directTotal": 560,
+    "avgPerNight": 112,
+    "isGapOffer": false,
+    "gapPerNight": null
   },
   "vs|2026-12-26|2027-01-02|g2|p0": {
     "nights": 7,
