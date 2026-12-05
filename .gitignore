@@ -9,6 +9,7 @@
 !docs/assets/logo-*.png
 !docs/assets/pwa-icon-*.png
 !docs/assets/email/*.png
+!remotion-video/public/marca/*.png
 !docs/assets/photo-*.jpg
 !docs/assets/*.jpg
 !docs/assets/*.mov
