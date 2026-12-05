@@ -25,14 +25,29 @@ export const ConVoz = ({ fondo, audio, subtitulos, apt = 'teal' }) => {
   const ms = (frame / fps) * 1000;
   const page = pages.find((p, i) => ms >= p.startMs && (i === pages.length - 1 || ms < pages[i + 1].startMs));
   const fade = interpolate(frame, [0, 12, durationInFrames - 15, durationInFrames], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const esVideo = /\.(mp4|mov|webm)$/i.test(fondo || '');
+  const escenas = Array.isArray(fondo) ? fondo : [{ src: fondo, desdeMs: 0 }];
+  const FADE = 12;
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#1d1d1d', opacity: fade }}>
-      {fondo && (esVideo
-        ? <Video src={staticFile(fondo)} muted loop style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-        : <Img src={staticFile(fondo)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />)}
-      <AbsoluteFill style={{ background: 'linear-gradient(to top, rgba(0,0,0,.65) 0%, rgba(0,0,0,0) 45%)' }} />
+      {escenas.map((e, i) => {
+        const ini = Math.round((e.desdeMs / 1000) * fps);
+        const fin = i < escenas.length - 1 ? Math.round((escenas[i + 1].desdeMs / 1000) * fps) + FADE : durationInFrames;
+        if (frame < ini || frame > fin) return null;
+        const dur = fin - ini;
+        const t = (frame - ini) / dur;
+        const alto = i % 2 === 0;
+        const zoom = alto ? 1.0 + 0.14 * t : 1.14 - 0.14 * t;
+        const dx = (alto ? -1 : 1) * 40 * (t - 0.5);
+        const op = i === 0 ? 1 : interpolate(frame, [ini, ini + FADE], [0, 1], { extrapolateRight: 'clamp' });
+        const esVideo = /\.(mp4|mov|webm)$/i.test(e.src || '');
+        const st = { width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${zoom}) translateX(${dx}px)`, opacity: op, filter: 'brightness(.78) saturate(1.05)' };
+        return esVideo
+          ? <Video key={i} src={staticFile(e.src)} muted loop style={st} />
+          : <Img key={i} src={staticFile(e.src)} style={st} />;
+      })}
+      <AbsoluteFill style={{ background: 'radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,.45) 100%)' }} />
+      <AbsoluteFill style={{ background: 'linear-gradient(to top, rgba(0,0,0,.8) 0%, rgba(0,0,0,.35) 30%, rgba(0,0,0,0) 55%)' }} />
       <Audio src={staticFile(audio)} />
       {page && (
         <div style={{ position: 'absolute', left: 120, right: 120, bottom: 150, textAlign: 'center',
