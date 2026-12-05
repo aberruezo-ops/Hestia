@@ -630,6 +630,16 @@
       "value": 5,
       "lastMinute": true,
       "auto": true
+    },
+    "vm|2027-01-04": {
+      "apt": "vm",
+      "start": "2027-01-04",
+      "end": "2027-01-08",
+      "nights": 4,
+      "type": "discount",
+      "value": 5,
+      "lastMinute": true,
+      "auto": true
     }
   },
   "gapSplits": {
