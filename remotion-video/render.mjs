@@ -5,13 +5,18 @@ import { renderMedia, selectComposition } from '@remotion/renderer';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// Playwright's bundled Chromium
-const BROWSER = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
+// Chromium sin interfaz: REMOTION_BROWSER lo cambia; por defecto el que trae Playwright en este entorno.
+const BROWSER = process.env.REMOTION_BROWSER || '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell';
+// Composición y datos: REMOTION_ID=ConVoz REMOTION_PROPS=ruta/props.json
+const COMP_ID = process.env.REMOTION_ID || 'HestiaReel';
+const inputProps = process.env.REMOTION_PROPS ? JSON.parse(readFileSync(process.env.REMOTION_PROPS, 'utf8')) : {};
+// Prueba rápida: REMOTION_FRAMES=0-59 renderiza solo esos fotogramas.
+const FRAMES = process.env.REMOTION_FRAMES ? process.env.REMOTION_FRAMES.split('-').map(Number) : null;
 
 const OUT_DIR  = path.join(__dirname, 'out');
-const OUT_FILE = path.join(OUT_DIR, 'hestia-reel.mp4');
+const OUT_FILE = path.join(OUT_DIR, process.env.REMOTION_OUT || 'hestia-reel.mp4');
 
-import { mkdirSync } from 'fs';
+import { mkdirSync, readFileSync } from 'fs';
 mkdirSync(OUT_DIR, { recursive: true });
 
 console.log('Bundling composition...');
@@ -24,7 +29,8 @@ const bundled = await bundle({
 console.log('Selecting composition...');
 const composition = await selectComposition({
   serveUrl: bundled,
-  id: 'HestiaReel',
+  id: COMP_ID,
+  inputProps,
   browserExecutable: BROWSER,
   chromiumOptions: { disableWebSecurity: true },
 });
@@ -32,9 +38,11 @@ const composition = await selectComposition({
 console.log(`Rendering ${composition.durationInFrames} frames @ ${composition.fps}fps (${composition.durationInFrames / composition.fps}s)...`);
 await renderMedia({
   composition,
+  inputProps,
   serveUrl: bundled,
   codec: 'h264',
   outputLocation: OUT_FILE,
+  ...(FRAMES ? { frameRange: FRAMES } : {}),
   browserExecutable: BROWSER,
   chromiumOptions: { disableWebSecurity: true },
   imageFormat: 'jpeg',
