@@ -5229,3 +5229,15 @@ function NavidadBolas({ apt }) {
   );
 }
 Object.assign(window, { NavidadBolas });
+
+// Luces cálidas de Navidad bajo la cabecera, en el hero de la portada y en el de las fichas (temporada: isNavidad).
+// Decoración pura: sin texto, quieta con prefers-reduced-motion.
+function NavidadLuces() {
+  if (!window.isNavidad()) return null;
+  return (
+    <div className="navidad-luces" aria-hidden="true">
+      {Array.from({ length: 8 }, (_, i) => <span key={i} className="nl-arco"><i/><i/><i/></span>)}
+    </div>
+  );
+}
+Object.assign(window, { NavidadLuces });

@@ -633,6 +633,7 @@ const AptPageHero = ({ apt, lang }) => {
   }, [videoOpen]);
   return (
     <section className="ah on-dark" data-apt={apt.id} style={{ '--apt-accent': apt.accent, '--apt-accent2': apt.accent2 }}>
+      <NavidadLuces/>
       {/* El vídeo completo (con sonido) solo se descarga al pedirlo: en la cabecera pesaría demasiado. */}
       {videoOpen && ReactDOM.createPortal(
         <div className="ah-vlb" role="dialog" aria-modal="true" aria-label={lang === 'es' ? `Vídeo de ${d.name}` : `${d.name} video`}

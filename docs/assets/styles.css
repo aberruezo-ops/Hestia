@@ -26317,3 +26317,29 @@ padding-left: 8px;
   .ag-hero .nb:nth-child(-n+2) { display: none; }
   .ag-hero .nb-wrap .nb:nth-child(3) { display: block; }
 }
+
+/* NAVIDAD: las luces también bajo la cabecera de las fichas. */
+.ah { position: relative; }
+
+/* NAVIDAD: un destello pequeño de luz cálida junto a la H de la cabecera (isNavidad en shared.jsx, chrome.jsx).
+   No toca el logo: es un elemento aparte; parpadea despacio y queda quieto con prefers-reduced-motion. */
+.brand-lockup .hl-destello {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  width: 10px;
+  height: 10px;
+  z-index: 3;
+  pointer-events: none;
+  background: #f3e2b6;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  filter: drop-shadow(0 0 3px rgba(243, 226, 182, 0.8));
+  animation: hl-destello 5.5s ease-in-out infinite;
+}
+@keyframes hl-destello {
+  0%, 100% { opacity: 0.3; transform: scale(0.6) rotate(0deg); }
+  45% { opacity: 1; transform: scale(1) rotate(12deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-lockup .hl-destello { animation: none; opacity: 0.85; transform: none; }
+}

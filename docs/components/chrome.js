@@ -454,7 +454,9 @@ const Header = ({
     className: "hestia-logo hl hl-5",
     width: "160",
     height: "160"
-  }))), /*#__PURE__*/React.createElement("span", {
+  })), window.isNavidad && window.isNavidad() && /*#__PURE__*/React.createElement("span", {
+    className: "hl-destello"
+  })), /*#__PURE__*/React.createElement("span", {
     className: "wordmark"
   }, "HESTÍA"), /*#__PURE__*/React.createElement("span", {
     className: "your-home"
