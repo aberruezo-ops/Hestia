@@ -537,7 +537,8 @@ const _toGallery = () => {
 // Cabecera de la ficha: todas las fotos deslizables, empezando por el
 // dormitorio principal (la que identifica al Hestía) y siguiendo por estancias;
 // "Ver por estancias" baja al plano 3D, donde cada estancia abre sus fotos. Debajo, el resumen.
-// Tres bolas de Navidad del color de cada Hestía, colgadas del borde de la foto de cabecera (temporada: isNavidad).
+// Tres bolas de Navidad del color de cada Hestía, colgadas del borde de la foto de cabecera (temporada: isNavidad);
+// la grande lleva el logo en blanco.
 // Decoración pura: sin texto y quieta con prefers-reduced-motion.
 const _BOLAS = [{
   L: 26,
@@ -607,6 +608,13 @@ function NavidadBolas({
       cy: cy,
       r: b.r,
       fill: `url(#${g})`
+    }), i === 1 && /*#__PURE__*/React.createElement("image", {
+      href: "assets/logo-blanco-160.png",
+      x: b.r + 1 - b.r * 0.62,
+      y: cy - b.r * 0.62,
+      width: b.r * 1.24,
+      height: b.r * 1.24,
+      opacity: "0.92"
     }), /*#__PURE__*/React.createElement("ellipse", {
       cx: b.r * 0.72 + 1,
       cy: cy - b.r * 0.42,
