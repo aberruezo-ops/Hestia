@@ -26276,7 +26276,7 @@ padding-left: 8px;
   .navidad-luces .nl-arco i { animation: none; opacity: 0.85; }
 }
 
-/* NAVIDAD: bolas del color de cada Hestía colgadas del borde de la foto de la ficha (ver NavidadBolas en apartment-page.jsx).
+/* NAVIDAD: bolas del color de cada Hestía colgadas del borde de la cabecera de la ficha y de la guía (ver NavidadBolas en shared.jsx).
    El color viene de --apt-accent / --apt-accent2 de la propia ficha; se mecen despacio y quedan quietas con prefers-reduced-motion. */
 .nb-wrap {
   position: absolute;
@@ -26285,24 +26285,35 @@ padding-left: 8px;
   z-index: 3;
   display: flex;
   align-items: flex-start;
-  gap: 24px;
+  gap: 30px;
   pointer-events: none;
 }
 .nb-wrap .nb {
   display: block;
   overflow: visible;
   transform-origin: 50% 0;
-  animation: nb-balanceo 7s ease-in-out infinite;
-  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.28));
+  animation: nb-balanceo 8s ease-in-out infinite;
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.22));
 }
 @keyframes nb-balanceo {
-  0%, 100% { transform: rotate(-2.2deg); }
-  50% { transform: rotate(2.2deg); }
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
 }
 @media (max-width: 560px) {
-  .nb-wrap { left: 48%; gap: 18px; }
+  .nb-wrap { left: 48%; gap: 20px; }
   .nb-wrap .nb:nth-child(3) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nb-wrap .nb { animation: none; }
+}
+
+/* En la guía del huésped las bolas toman el color de su Hestía por el atributo data-apt del artículo. */
+.apt-guide-view[data-apt="vm"] .nb-wrap { --apt-accent: var(--vm); --apt-accent2: var(--vm2); }
+.apt-guide-view[data-apt="vt"] .nb-wrap { --apt-accent: var(--vt); --apt-accent2: var(--vt2); }
+.apt-guide-view[data-apt="vs"] .nb-wrap { --apt-accent: var(--vs); --apt-accent2: var(--vs2); }
+.ag-hero .nb-wrap { top: calc(var(--chrome-h, 116px) - 2px); left: auto; right: var(--page-pad); }
+@media (max-width: 560px) {
+  .ag-hero .nb-wrap { right: 12px; }
+  .ag-hero .nb:nth-child(-n+2) { display: none; }
+  .ag-hero .nb-wrap .nb:nth-child(3) { display: block; }
 }

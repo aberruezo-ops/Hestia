@@ -11690,6 +11690,8 @@ const AptGuideView = ({
   })), /*#__PURE__*/React.createElement("div", {
     className: "ag-hero-wash",
     "aria-hidden": "true"
+  }), /*#__PURE__*/React.createElement(NavidadBolas, {
+    apt: apt
   }), /*#__PURE__*/React.createElement("div", {
     className: "ag-hero-inner"
   }, /*#__PURE__*/React.createElement("button", {

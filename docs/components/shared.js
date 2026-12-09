@@ -8721,3 +8721,140 @@ function isNavidad() {
 Object.assign(window, {
   isNavidad
 });
+
+// Tres bolas de Navidad del color de cada Hestía (--apt-accent y --apt-accent2 del contenedor), colgadas del borde superior
+// de la cabecera (temporada: isNavidad). La grande es mate y lleva el logo en blanco. Decoración pura, sin texto.
+const _BOLAS = [{
+  L: 26,
+  r: 10,
+  d: 0,
+  brillo: true
+}, {
+  L: 56,
+  r: 16,
+  d: 1.4,
+  logo: true
+}, {
+  L: 38,
+  r: 12,
+  d: 2.8,
+  brillo: true
+}];
+function NavidadBolas({
+  apt
+}) {
+  if (!window.isNavidad()) return null;
+  return /*#__PURE__*/React.createElement("div", {
+    className: "nb-wrap no-print",
+    "aria-hidden": "true"
+  }, _BOLAS.map((b, i) => {
+    const w = b.r * 2 + 4,
+      cx = w / 2,
+      h = b.L + 9 + b.r * 2 + 3,
+      cy = b.L + 9 + b.r;
+    const g = `nb-g-${apt.id}-${i}`,
+      c = `nb-c-${apt.id}-${i}`,
+      hl = `nb-h-${apt.id}-${i}`;
+    return /*#__PURE__*/React.createElement("svg", {
+      key: i,
+      className: "nb",
+      width: w,
+      height: h,
+      viewBox: `0 0 ${w} ${h}`,
+      style: {
+        animationDelay: `${b.d}s`
+      }
+    }, /*#__PURE__*/React.createElement("defs", null, /*#__PURE__*/React.createElement("radialGradient", {
+      id: g,
+      cx: "34%",
+      cy: "30%",
+      r: "82%"
+    }, /*#__PURE__*/React.createElement("stop", {
+      offset: "0%",
+      style: {
+        stopColor: 'var(--apt-accent2)'
+      }
+    }), /*#__PURE__*/React.createElement("stop", {
+      offset: "52%",
+      style: {
+        stopColor: 'var(--apt-accent)'
+      }
+    }), /*#__PURE__*/React.createElement("stop", {
+      offset: "100%",
+      style: {
+        stopColor: 'color-mix(in srgb, var(--apt-accent) 58%, #000)'
+      }
+    })), /*#__PURE__*/React.createElement("linearGradient", {
+      id: c,
+      x1: "0",
+      y1: "0",
+      x2: "1",
+      y2: "0"
+    }, /*#__PURE__*/React.createElement("stop", {
+      offset: "0%",
+      stopColor: "#b9a477"
+    }), /*#__PURE__*/React.createElement("stop", {
+      offset: "45%",
+      stopColor: "#efe3c2"
+    }), /*#__PURE__*/React.createElement("stop", {
+      offset: "100%",
+      stopColor: "#a08a5c"
+    })), /*#__PURE__*/React.createElement("radialGradient", {
+      id: hl,
+      cx: "50%",
+      cy: "50%",
+      r: "50%"
+    }, /*#__PURE__*/React.createElement("stop", {
+      offset: "0%",
+      stopColor: "#fff",
+      stopOpacity: "0.55"
+    }), /*#__PURE__*/React.createElement("stop", {
+      offset: "100%",
+      stopColor: "#fff",
+      stopOpacity: "0"
+    }))), /*#__PURE__*/React.createElement("line", {
+      x1: cx,
+      y1: "0",
+      x2: cx,
+      y2: b.L,
+      stroke: "rgba(246,245,244,0.5)",
+      strokeWidth: "0.8"
+    }), /*#__PURE__*/React.createElement("circle", {
+      cx: cx,
+      cy: b.L + 1.6,
+      r: "1.7",
+      fill: "none",
+      stroke: "#d9c9a0",
+      strokeWidth: "0.9"
+    }), /*#__PURE__*/React.createElement("rect", {
+      x: cx - 3.6,
+      y: b.L + 3,
+      width: "7.2",
+      height: "6",
+      rx: "1.2",
+      fill: `url(#${c})`
+    }), /*#__PURE__*/React.createElement("circle", {
+      cx: cx,
+      cy: cy,
+      r: b.r,
+      fill: `url(#${g})`
+    }), b.logo && /*#__PURE__*/React.createElement("image", {
+      href: "assets/logo-blanco-160.png",
+      x: cx - b.r * 0.55,
+      y: cy - b.r * 0.55,
+      width: b.r * 1.1,
+      height: b.r * 1.1,
+      opacity: "0.88"
+    }), b.brillo && /*#__PURE__*/React.createElement("ellipse", {
+      cx: cx - b.r * 0.38,
+      cy: cy - b.r * 0.42,
+      rx: b.r * 0.34,
+      ry: b.r * 0.22,
+      fill: `url(#${hl})`,
+      transform: `rotate(-32 ${cx - b.r * 0.38} ${cy - b.r * 0.42})`
+    }));
+  }));
+}
+Object.assign(window, {
+  NavidadBolas
+});
