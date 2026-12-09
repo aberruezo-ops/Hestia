@@ -170,6 +170,20 @@ const WordReveal = ({
 };
 
 // --- HERO cinematográfico ---
+// Luces cálidas de Navidad en el borde superior del hero (temporada: isNavidad en shared.jsx).
+// Decoración pura: sin texto, quieta con prefers-reduced-motion.
+function NavidadLuces() {
+  if (!window.isNavidad()) return null;
+  return /*#__PURE__*/React.createElement("div", {
+    className: "navidad-luces",
+    "aria-hidden": "true"
+  }, Array.from({
+    length: 8
+  }, (_, i) => /*#__PURE__*/React.createElement("span", {
+    key: i,
+    className: "nl-arco"
+  }, /*#__PURE__*/React.createElement("i", null), /*#__PURE__*/React.createElement("i", null), /*#__PURE__*/React.createElement("i", null))));
+}
 const Hero = ({
   lang,
   onScrollDown
@@ -332,7 +346,7 @@ const Hero = ({
   })), /*#__PURE__*/React.createElement("div", {
     className: "hero-sol-sky",
     "aria-hidden": "true"
-  }), /*#__PURE__*/React.createElement("div", {
+  }), /*#__PURE__*/React.createElement(NavidadLuces, null), /*#__PURE__*/React.createElement("div", {
     className: "hero-sol-wrap"
   }, /*#__PURE__*/React.createElement(SolChip, {
     lang: lang

@@ -135,6 +135,17 @@ const WordReveal = ({ lines, reducedMotion, as: Tag = 'h1', className = '' }) =>
 };
 
 // --- HERO cinematográfico ---
+// Luces cálidas de Navidad en el borde superior del hero (temporada: isNavidad en shared.jsx).
+// Decoración pura: sin texto, quieta con prefers-reduced-motion.
+function NavidadLuces() {
+  if (!window.isNavidad()) return null;
+  return (
+    <div className="navidad-luces" aria-hidden="true">
+      {Array.from({ length: 8 }, (_, i) => <span key={i} className="nl-arco"><i/><i/><i/></span>)}
+    </div>
+  );
+}
+
 const Hero = ({ lang, onScrollDown }) => {
   const t = COPY[lang];
   const bgVideoRef = React.useRef(null);
@@ -265,6 +276,7 @@ const Hero = ({ lang, onScrollDown }) => {
         <source src={`${narrow ? pick.src.replace('.mp4', '-m.mp4') : pick.src}?v=${VIDEO_V}`} type="video/mp4"/>
       </video>
       <div className="hero-sol-sky" aria-hidden="true"/>
+      <NavidadLuces/>
       <div className="hero-sol-wrap"><SolChip lang={lang} /></div>
       <div className="hero-content">
         <WordReveal

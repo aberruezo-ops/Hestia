@@ -5176,3 +5176,13 @@ const _aptNextFree = (data, aptId) => {
 };
 
 Object.assign(window, { _aptNextFree, WidgetStack, WidgetDirectBooking, WidgetSabiasQue, WidgetGuidePin, WidgetGuestAccess, WidgetTopRecs, WidgetWeather, WidgetSound, WidgetContact, TOP_RECS, HomeGuideTeaser, GuestAccessModal, _VERA_LAT, _VERA_LON, _WMO_SKY, RATING_FLOOR_PARTIAL, RATING_FLOOR_GLOBAL, ratingNorm, ratingAvg, ratingScore, fmtRating, platformScore });
+
+// Temporada navideña (1 dic a 7 ene). ?navidad=1 la fuerza y ?navidad=0 la quita, para revisar el diseño.
+function isNavidad() {
+  const q = new URLSearchParams(window.location.search).get('navidad');
+  if (q === '1') return true;
+  if (q === '0') return false;
+  const d = new Date();
+  return d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 7);
+}
+Object.assign(window, { isNavidad });

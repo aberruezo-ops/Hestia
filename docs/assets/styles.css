@@ -26232,3 +26232,77 @@ padding-left: 8px;
   .cx-int-t { grid-column: 1 / -1; }
 }
 .cx-editor .pe-textarea { min-height: 64px; height: 76px; resize: vertical; }
+
+/* NAVIDAD: luces cálidas en el borde superior del hero (1 dic a 7 ene, ver NavidadLuces en sections-1.jsx).
+   Hilo fino de cal y bombillas de blanco cálido (no es el dorado de Salinas); parpadeo lento y desfasado, quieto con prefers-reduced-motion. */
+.navidad-luces {
+  position: absolute;
+  top: calc(var(--chrome-h, 116px) + 4px);
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  pointer-events: none;
+}
+.navidad-luces .nl-arco {
+  position: relative;
+  flex: 1 1 0;
+  height: 24px;
+  border-bottom: 1px solid rgba(246, 245, 244, 0.34);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.navidad-luces .nl-arco i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: #f3e2b6;
+  box-shadow: 0 0 8px 2px rgba(243, 226, 182, 0.5);
+  animation: nl-brillo 4.8s ease-in-out infinite;
+}
+.navidad-luces .nl-arco i:nth-child(1) { left: 25%; top: 17px; animation-delay: 0.4s; }
+.navidad-luces .nl-arco i:nth-child(2) { left: 50%; top: 22px; animation-delay: 2.1s; }
+.navidad-luces .nl-arco i:nth-child(3) { left: 75%; top: 17px; animation-delay: 3.3s; }
+.navidad-luces .nl-arco:nth-child(even) i { animation-duration: 5.6s; }
+@keyframes nl-brillo {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+@media (max-width: 720px) {
+  .navidad-luces .nl-arco:nth-child(n+6) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .navidad-luces .nl-arco i { animation: none; opacity: 0.85; }
+}
+
+/* NAVIDAD: bolas del color de cada Hestía colgadas del borde de la foto de la ficha (ver NavidadBolas en apartment-page.jsx).
+   El color viene de --apt-accent / --apt-accent2 de la propia ficha; se mecen despacio y quedan quietas con prefers-reduced-motion. */
+.nb-wrap {
+  position: absolute;
+  top: 0;
+  left: 58%;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  pointer-events: none;
+}
+.nb-wrap .nb {
+  display: block;
+  overflow: visible;
+  transform-origin: 50% 0;
+  animation: nb-balanceo 7s ease-in-out infinite;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.28));
+}
+@keyframes nb-balanceo {
+  0%, 100% { transform: rotate(-2.2deg); }
+  50% { transform: rotate(2.2deg); }
+}
+@media (max-width: 560px) {
+  .nb-wrap { left: 48%; gap: 18px; }
+  .nb-wrap .nb:nth-child(3) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nb-wrap .nb { animation: none; }
+}
