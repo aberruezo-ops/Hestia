@@ -5760,6 +5760,7 @@ const AptGuideView = ({ apt, lang, onClose }) => {
           </picture>
         )}
         <div className="ag-hero-wash" aria-hidden="true"/>
+        <NavidadBolas apt={apt}/>
         <div className="ag-hero-inner">
           <button className="ag-back no-print" onClick={onClose}>
             <span aria-hidden="true">←</span>
