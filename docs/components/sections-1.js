@@ -170,6 +170,27 @@ const WordReveal = ({
 };
 
 // --- HERO cinematográfico ---
+// Luces cálidas de Navidad en el borde superior del hero, solo del 1 de diciembre al 7 de enero.
+// Decoración pura: sin texto, quieta con prefers-reduced-motion. ?navidad=1 / ?navidad=0 fuerza o quita.
+function _isNavidad() {
+  const q = new URLSearchParams(window.location.search).get('navidad');
+  if (q === '1') return true;
+  if (q === '0') return false;
+  const d = new Date();
+  return d.getMonth() === 11 || d.getMonth() === 0 && d.getDate() <= 7;
+}
+function NavidadLuces() {
+  if (!_isNavidad()) return null;
+  return /*#__PURE__*/React.createElement("div", {
+    className: "navidad-luces",
+    "aria-hidden": "true"
+  }, Array.from({
+    length: 8
+  }, (_, i) => /*#__PURE__*/React.createElement("span", {
+    key: i,
+    className: "nl-arco"
+  }, /*#__PURE__*/React.createElement("i", null), /*#__PURE__*/React.createElement("i", null), /*#__PURE__*/React.createElement("i", null))));
+}
 const Hero = ({
   lang,
   onScrollDown
@@ -332,7 +353,7 @@ const Hero = ({
   })), /*#__PURE__*/React.createElement("div", {
     className: "hero-sol-sky",
     "aria-hidden": "true"
-  }), /*#__PURE__*/React.createElement("div", {
+  }), /*#__PURE__*/React.createElement(NavidadLuces, null), /*#__PURE__*/React.createElement("div", {
     className: "hero-sol-wrap"
   }, /*#__PURE__*/React.createElement(SolChip, {
     lang: lang

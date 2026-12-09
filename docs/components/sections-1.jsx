@@ -135,6 +135,24 @@ const WordReveal = ({ lines, reducedMotion, as: Tag = 'h1', className = '' }) =>
 };
 
 // --- HERO cinematográfico ---
+// Luces cálidas de Navidad en el borde superior del hero, solo del 1 de diciembre al 7 de enero.
+// Decoración pura: sin texto, quieta con prefers-reduced-motion. ?navidad=1 / ?navidad=0 fuerza o quita.
+function _isNavidad() {
+  const q = new URLSearchParams(window.location.search).get('navidad');
+  if (q === '1') return true;
+  if (q === '0') return false;
+  const d = new Date();
+  return d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 7);
+}
+function NavidadLuces() {
+  if (!_isNavidad()) return null;
+  return (
+    <div className="navidad-luces" aria-hidden="true">
+      {Array.from({ length: 8 }, (_, i) => <span key={i} className="nl-arco"><i/><i/><i/></span>)}
+    </div>
+  );
+}
+
 const Hero = ({ lang, onScrollDown }) => {
   const t = COPY[lang];
   const bgVideoRef = React.useRef(null);
@@ -265,6 +283,7 @@ const Hero = ({ lang, onScrollDown }) => {
         <source src={`${narrow ? pick.src.replace('.mp4', '-m.mp4') : pick.src}?v=${VIDEO_V}`} type="video/mp4"/>
       </video>
       <div className="hero-sol-sky" aria-hidden="true"/>
+      <NavidadLuces/>
       <div className="hero-sol-wrap"><SolChip lang={lang} /></div>
       <div className="hero-content">
         <WordReveal
