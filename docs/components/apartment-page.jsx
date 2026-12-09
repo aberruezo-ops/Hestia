@@ -576,7 +576,8 @@ const _toGallery = () => {
 // Cabecera de la ficha: todas las fotos deslizables, empezando por el
 // dormitorio principal (la que identifica al Hestía) y siguiendo por estancias;
 // "Ver por estancias" baja al plano 3D, donde cada estancia abre sus fotos. Debajo, el resumen.
-// Tres bolas de Navidad del color de cada Hestía, colgadas del borde de la foto de cabecera (temporada: isNavidad).
+// Tres bolas de Navidad del color de cada Hestía, colgadas del borde de la foto de cabecera (temporada: isNavidad);
+// la grande lleva el logo en blanco.
 // Decoración pura: sin texto y quieta con prefers-reduced-motion.
 const _BOLAS = [{ L: 26, r: 13, d: 0 }, { L: 58, r: 18, d: 1.3 }, { L: 38, r: 14, d: 2.6 }];
 function NavidadBolas({ apt }) {
@@ -596,6 +597,7 @@ function NavidadBolas({ apt }) {
             <line x1={b.r + 1} y1="0" x2={b.r + 1} y2={b.L} stroke="rgba(246,245,244,0.45)" strokeWidth="1"/>
             <rect x={b.r - 2} y={b.L} width="6" height="5" rx="1" fill="rgba(246,245,244,0.78)"/>
             <circle cx={b.r + 1} cy={cy} r={b.r} fill={`url(#${g})`}/>
+            {i === 1 && <image href="assets/logo-blanco-160.png" x={b.r + 1 - b.r * 0.62} y={cy - b.r * 0.62} width={b.r * 1.24} height={b.r * 1.24} opacity="0.92"/>}
             <ellipse cx={b.r * 0.72 + 1} cy={cy - b.r * 0.42} rx={b.r * 0.28} ry={b.r * 0.17} fill="rgba(255,255,255,0.4)" transform={`rotate(-30 ${b.r * 0.72 + 1} ${cy - b.r * 0.42})`}/>
           </svg>
         );
