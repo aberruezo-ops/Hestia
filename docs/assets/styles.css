@@ -26233,7 +26233,7 @@ padding-left: 8px;
 }
 .cx-editor .pe-textarea { min-height: 64px; height: 76px; resize: vertical; }
 
-/* NAVIDAD: luces cálidas en el borde superior del hero (1 dic a 7 ene, ver NavidadLuces en sections-1.jsx).
+/* NAVIDAD: luces cálidas bajo la cabecera, en el hero de la portada y en el de las fichas (1 dic a 7 ene, ver NavidadLuces en shared.jsx).
    Hilo fino de cal y bombillas de blanco cálido (no es el dorado de Salinas); parpadeo lento y desfasado, quieto con prefers-reduced-motion. */
 .navidad-luces {
   position: absolute;
@@ -26342,4 +26342,8 @@ padding-left: 8px;
 }
 @media (prefers-reduced-motion: reduce) {
   .brand-lockup .hl-destello { animation: none; opacity: 0.85; transform: none; }
+}
+.header.day .brand-lockup .hl-destello {
+  background: #c79a3a;
+  filter: drop-shadow(0 0 3px rgba(199, 154, 58, 0.55));
 }
