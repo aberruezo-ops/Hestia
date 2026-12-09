@@ -8787,15 +8787,15 @@ function NavidadLuces() {
     className: "nl-off",
     src: "assets/navidad/bulbo-off.webp",
     alt: "",
-    width: "12",
-    height: "23",
+    width: "11",
+    height: "21",
     decoding: "async"
   }), /*#__PURE__*/React.createElement("img", {
     className: "nl-on",
     src: "assets/navidad/bulbo-on.webp",
     alt: "",
-    width: "12",
-    height: "23",
+    width: "11",
+    height: "21",
     decoding: "async"
   }))))));
 }

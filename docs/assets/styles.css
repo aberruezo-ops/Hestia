@@ -26247,17 +26247,17 @@ padding-left: 8px;
 .navidad-luces .nl-arco {
   position: relative;
   flex: 1 1 0;
-  height: 24px;
-  border-bottom: 1.5px solid rgba(20, 16, 14, 0.92);
+  height: 20px;
+  border-bottom: 1.5px solid rgba(246, 245, 244, 0.42);
   border-radius: 0 0 50% 50% / 0 0 100% 100%;
-  box-shadow: 0 1px 0 rgba(246, 245, 244, 0.18);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
 }
 /* Bombillas renders 3D que cuelgan del cable: la apagada siempre, la encendida y su resplandor van y vienen. */
 .navidad-luces .nl-bulbo {
   position: absolute;
-  width: 12px;
-  height: 23px;
-  margin-left: -6px;
+  width: 11px;
+  height: 21px;
+  margin-left: -5.5px;
 }
 .navidad-luces .nl-bulbo img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .navidad-luces .nl-bulbo::before {
@@ -26276,9 +26276,9 @@ padding-left: 8px;
 .navidad-luces .nl-bulbo .nl-on { opacity: 0.04; animation: nl-on 3.6s ease-in-out infinite; }
 .navidad-luces .nl-arco:nth-child(even) .nl-bulbo::before,
 .navidad-luces .nl-arco:nth-child(even) .nl-bulbo .nl-on { animation-duration: 4.4s; }
-.navidad-luces .nl-bulbo:nth-child(1) { left: 25%; top: 14px; }
-.navidad-luces .nl-bulbo:nth-child(2) { left: 50%; top: 19px; }
-.navidad-luces .nl-bulbo:nth-child(3) { left: 75%; top: 14px; }
+.navidad-luces .nl-bulbo:nth-child(1) { left: 25%; top: 12px; }
+.navidad-luces .nl-bulbo:nth-child(2) { left: 50%; top: 16px; }
+.navidad-luces .nl-bulbo:nth-child(3) { left: 75%; top: 12px; }
 .navidad-luces .nl-bulbo:nth-child(1)::before, .navidad-luces .nl-bulbo:nth-child(1) .nl-on { animation-delay: 0.4s; }
 .navidad-luces .nl-bulbo:nth-child(2)::before, .navidad-luces .nl-bulbo:nth-child(2) .nl-on { animation-delay: 2.1s; }
 .navidad-luces .nl-bulbo:nth-child(3)::before, .navidad-luces .nl-bulbo:nth-child(3) .nl-on { animation-delay: 3.3s; }
@@ -26299,7 +26299,7 @@ padding-left: 8px;
 }
 
 /* NAVIDAD: bolas del color de cada Hestía colgadas del borde de la cabecera de la ficha y de la guía (ver NavidadBolas en shared.jsx).
-   El color viene de --apt-accent / --apt-accent2 de la propia ficha; se mecen despacio y quedan quietas con prefers-reduced-motion. */
+   Son imágenes renderizadas en 3D (assets/navidad/bola-<vm|vt|vs>-<gloss|logo>.webp); se mecen despacio y quedan quietas con prefers-reduced-motion. */
 .nb-wrap {
   position: absolute;
   top: 0;
@@ -26377,3 +26377,6 @@ padding-left: 8px;
   background: #c79a3a;
   filter: drop-shadow(0 0 3px rgba(199, 154, 58, 0.55));
 }
+
+/* En la portada, con las luces puestas el título baja un poco para que las bombillas no rocen sus ascendentes. */
+.hero.hero-navidad .hero-content { padding-top: calc(clamp(160px, 18vh, 230px) + 14px); }

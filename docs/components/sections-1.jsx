@@ -245,7 +245,7 @@ const Hero = ({ lang, onScrollDown }) => {
   return (
     <section
       id="top"
-      className={`hero on-dark mood-${pick.mood}`}
+      className={`hero on-dark mood-${pick.mood}${window.isNavidad() ? ' hero-navidad' : ''}`}
       data-screen-label="01 Hero"
       data-hero-video={pick.src}
     >

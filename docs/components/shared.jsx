@@ -5219,8 +5219,8 @@ function NavidadLuces() {
         <span key={i} className="nl-arco">
           {[0, 1, 2].map(k => (
             <span key={k} className="nl-bulbo">
-              <img className="nl-off" src="assets/navidad/bulbo-off.webp" alt="" width="12" height="23" decoding="async"/>
-              <img className="nl-on" src="assets/navidad/bulbo-on.webp" alt="" width="12" height="23" decoding="async"/>
+              <img className="nl-off" src="assets/navidad/bulbo-off.webp" alt="" width="11" height="21" decoding="async"/>
+              <img className="nl-on" src="assets/navidad/bulbo-on.webp" alt="" width="11" height="21" decoding="async"/>
             </span>
           ))}
         </span>
