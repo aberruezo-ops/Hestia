@@ -537,6 +537,86 @@ const _toGallery = () => {
 // Cabecera de la ficha: todas las fotos deslizables, empezando por el
 // dormitorio principal (la que identifica al Hestía) y siguiendo por estancias;
 // "Ver por estancias" baja al plano 3D, donde cada estancia abre sus fotos. Debajo, el resumen.
+// Tres bolas de Navidad del color de cada Hestía, colgadas del borde de la foto de cabecera (temporada: isNavidad).
+// Decoración pura: sin texto y quieta con prefers-reduced-motion.
+const _BOLAS = [{
+  L: 26,
+  r: 13,
+  d: 0
+}, {
+  L: 58,
+  r: 18,
+  d: 1.3
+}, {
+  L: 38,
+  r: 14,
+  d: 2.6
+}];
+function NavidadBolas({
+  apt
+}) {
+  if (!window.isNavidad()) return null;
+  return /*#__PURE__*/React.createElement("div", {
+    className: "nb-wrap",
+    "aria-hidden": "true"
+  }, _BOLAS.map((b, i) => {
+    const w = b.r * 2 + 2,
+      h = b.L + 5 + b.r * 2 + 2,
+      cy = b.L + 5 + b.r,
+      g = `nb-g-${apt.id}-${i}`;
+    return /*#__PURE__*/React.createElement("svg", {
+      key: i,
+      className: "nb",
+      width: w,
+      height: h,
+      viewBox: `0 0 ${w} ${h}`,
+      style: {
+        animationDelay: `${b.d}s`
+      }
+    }, /*#__PURE__*/React.createElement("defs", null, /*#__PURE__*/React.createElement("radialGradient", {
+      id: g,
+      cx: "35%",
+      cy: "32%",
+      r: "75%"
+    }, /*#__PURE__*/React.createElement("stop", {
+      offset: "0%",
+      style: {
+        stopColor: 'var(--apt-accent2)'
+      }
+    }), /*#__PURE__*/React.createElement("stop", {
+      offset: "100%",
+      style: {
+        stopColor: 'var(--apt-accent)'
+      }
+    }))), /*#__PURE__*/React.createElement("line", {
+      x1: b.r + 1,
+      y1: "0",
+      x2: b.r + 1,
+      y2: b.L,
+      stroke: "rgba(246,245,244,0.45)",
+      strokeWidth: "1"
+    }), /*#__PURE__*/React.createElement("rect", {
+      x: b.r - 2,
+      y: b.L,
+      width: "6",
+      height: "5",
+      rx: "1",
+      fill: "rgba(246,245,244,0.78)"
+    }), /*#__PURE__*/React.createElement("circle", {
+      cx: b.r + 1,
+      cy: cy,
+      r: b.r,
+      fill: `url(#${g})`
+    }), /*#__PURE__*/React.createElement("ellipse", {
+      cx: b.r * 0.72 + 1,
+      cy: cy - b.r * 0.42,
+      rx: b.r * 0.28,
+      ry: b.r * 0.17,
+      fill: "rgba(255,255,255,0.4)",
+      transform: `rotate(-30 ${b.r * 0.72 + 1} ${cy - b.r * 0.42})`
+    }));
+  }));
+}
 const AptPageHero = ({
   apt,
   lang
@@ -700,6 +780,8 @@ const AptPageHero = ({
     className: "ah-indalo",
     width: "30",
     height: "30"
+  }), /*#__PURE__*/React.createElement(NavidadBolas, {
+    apt: apt
   }), /*#__PURE__*/React.createElement("span", {
     className: "ah-count",
     "aria-live": "polite"
