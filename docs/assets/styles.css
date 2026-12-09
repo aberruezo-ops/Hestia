@@ -26276,7 +26276,7 @@ padding-left: 8px;
   .navidad-luces .nl-arco i { animation: none; opacity: 0.85; }
 }
 
-/* NAVIDAD: bolas del color de cada Hestía colgadas del borde de la foto de la ficha (ver NavidadBolas en apartment-page.jsx).
+/* NAVIDAD: bolas del color de cada Hestía colgadas del borde de la cabecera de la ficha y de la guía (ver NavidadBolas en shared.jsx).
    El color viene de --apt-accent / --apt-accent2 de la propia ficha; se mecen despacio y quedan quietas con prefers-reduced-motion. */
 .nb-wrap {
   position: absolute;
@@ -26313,5 +26313,7 @@ padding-left: 8px;
 .apt-guide-view[data-apt="vs"] .nb-wrap { --apt-accent: var(--vs); --apt-accent2: var(--vs2); }
 .ag-hero .nb-wrap { top: calc(var(--chrome-h, 116px) - 2px); left: auto; right: var(--page-pad); }
 @media (max-width: 560px) {
-  .ag-hero .nb-wrap { right: 12px; gap: 16px; }
+  .ag-hero .nb-wrap { right: 12px; }
+  .ag-hero .nb:nth-child(-n+2) { display: none; }
+  .ag-hero .nb-wrap .nb:nth-child(3) { display: block; }
 }
