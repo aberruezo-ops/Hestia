@@ -632,7 +632,7 @@ const AptPageHero = ({
       '--apt-accent': apt.accent,
       '--apt-accent2': apt.accent2
     }
-  }, videoOpen && ReactDOM.createPortal(/*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement(NavidadLuces, null), videoOpen && ReactDOM.createPortal(/*#__PURE__*/React.createElement("div", {
     className: "ah-vlb",
     role: "dialog",
     "aria-modal": "true",

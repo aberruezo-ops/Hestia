@@ -8858,3 +8858,21 @@ function NavidadBolas({
 Object.assign(window, {
   NavidadBolas
 });
+
+// Luces cálidas de Navidad bajo la cabecera, en el hero de la portada y en el de las fichas (temporada: isNavidad).
+// Decoración pura: sin texto, quieta con prefers-reduced-motion.
+function NavidadLuces() {
+  if (!window.isNavidad()) return null;
+  return /*#__PURE__*/React.createElement("div", {
+    className: "navidad-luces",
+    "aria-hidden": "true"
+  }, Array.from({
+    length: 8
+  }, (_, i) => /*#__PURE__*/React.createElement("span", {
+    key: i,
+    className: "nl-arco"
+  }, /*#__PURE__*/React.createElement("i", null), /*#__PURE__*/React.createElement("i", null), /*#__PURE__*/React.createElement("i", null))));
+}
+Object.assign(window, {
+  NavidadLuces
+});

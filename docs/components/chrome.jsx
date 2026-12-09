@@ -307,6 +307,7 @@ const Header = ({ mode, scrolled, lang }) => {
                 <img decoding="async" src="assets/logo-salinas-160.png" alt="" className="hestia-logo hl hl-4" width="160" height="160"/>
                 <img decoding="async" src="assets/logo-mar-160.png" alt="" className="hestia-logo hl hl-5" width="160" height="160"/>
               </span>
+              {window.isNavidad && window.isNavidad() && <span className="hl-destello"/>}
             </span>
             <span className="wordmark">HESTÍA</span>
             <span className="your-home">your home!</span>
