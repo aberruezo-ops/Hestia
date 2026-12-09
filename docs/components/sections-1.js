@@ -309,7 +309,7 @@ const Hero = ({
   }, [prefersReducedMotion]);
   return /*#__PURE__*/React.createElement("section", {
     id: "top",
-    className: `hero on-dark mood-${pick.mood}`,
+    className: `hero on-dark mood-${pick.mood}${window.isNavidad() ? ' hero-navidad' : ''}`,
     "data-screen-label": "01 Hero",
     "data-hero-video": pick.src
   }, /*#__PURE__*/React.createElement("video", {

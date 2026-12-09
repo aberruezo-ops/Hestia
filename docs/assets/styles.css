@@ -26234,7 +26234,7 @@ padding-left: 8px;
 .cx-editor .pe-textarea { min-height: 64px; height: 76px; resize: vertical; }
 
 /* NAVIDAD: luces cálidas bajo la cabecera, en el hero de la portada y en el de las fichas (1 dic a 7 ene, ver NavidadLuces en shared.jsx).
-   Hilo fino de cal y bombillas de blanco cálido (no es el dorado de Salinas); parpadeo lento y desfasado, quieto con prefers-reduced-motion. */
+   Cable negro con bombillas ámbar; el brillo va y viene despacio y desfasado, y queda quieto con prefers-reduced-motion. */
 .navidad-luces {
   position: absolute;
   top: calc(var(--chrome-h, 116px) + 4px);
@@ -26247,37 +26247,59 @@ padding-left: 8px;
 .navidad-luces .nl-arco {
   position: relative;
   flex: 1 1 0;
-  height: 24px;
-  border-bottom: 1px solid rgba(246, 245, 244, 0.34);
+  height: 20px;
+  border-bottom: 1.5px solid rgba(246, 245, 244, 0.42);
   border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
 }
-.navidad-luces .nl-arco i {
+/* Bombillas renders 3D que cuelgan del cable: la apagada siempre, la encendida y su resplandor van y vienen. */
+.navidad-luces .nl-bulbo {
   position: absolute;
-  width: 5px;
-  height: 5px;
-  margin-left: -2.5px;
-  border-radius: 50%;
-  background: #f3e2b6;
-  box-shadow: 0 0 8px 2px rgba(243, 226, 182, 0.5);
-  animation: nl-brillo 3.6s ease-in-out infinite;
+  width: 11px;
+  height: 21px;
+  margin-left: -5.5px;
 }
-.navidad-luces .nl-arco i:nth-child(1) { left: 25%; top: 17px; animation-delay: 0.4s; }
-.navidad-luces .nl-arco i:nth-child(2) { left: 50%; top: 22px; animation-delay: 2.1s; }
-.navidad-luces .nl-arco i:nth-child(3) { left: 75%; top: 17px; animation-delay: 3.3s; }
-.navidad-luces .nl-arco:nth-child(even) i { animation-duration: 4.4s; }
-@keyframes nl-brillo {
-  0%, 100% { opacity: 0.22; box-shadow: 0 0 3px 0 rgba(243, 226, 182, 0.2); }
-  50% { opacity: 1; box-shadow: 0 0 12px 4px rgba(243, 226, 182, 0.8); }
+.navidad-luces .nl-bulbo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.navidad-luces .nl-bulbo::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 64%;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 190, 95, 0.55) 0%, rgba(255, 190, 95, 0) 68%);
+  opacity: 0;
+  animation: nl-halo 3.6s ease-in-out infinite;
+}
+.navidad-luces .nl-bulbo .nl-on { opacity: 0.04; animation: nl-on 3.6s ease-in-out infinite; }
+.navidad-luces .nl-arco:nth-child(even) .nl-bulbo::before,
+.navidad-luces .nl-arco:nth-child(even) .nl-bulbo .nl-on { animation-duration: 4.4s; }
+.navidad-luces .nl-bulbo:nth-child(1) { left: 25%; top: 12px; }
+.navidad-luces .nl-bulbo:nth-child(2) { left: 50%; top: 16px; }
+.navidad-luces .nl-bulbo:nth-child(3) { left: 75%; top: 12px; }
+.navidad-luces .nl-bulbo:nth-child(1)::before, .navidad-luces .nl-bulbo:nth-child(1) .nl-on { animation-delay: 0.4s; }
+.navidad-luces .nl-bulbo:nth-child(2)::before, .navidad-luces .nl-bulbo:nth-child(2) .nl-on { animation-delay: 2.1s; }
+.navidad-luces .nl-bulbo:nth-child(3)::before, .navidad-luces .nl-bulbo:nth-child(3) .nl-on { animation-delay: 3.3s; }
+@keyframes nl-on {
+  0%, 100% { opacity: 0.04; }
+  50% { opacity: 1; }
+}
+@keyframes nl-halo {
+  0%, 100% { opacity: 0; transform: scale(0.6); }
+  50% { opacity: 1; transform: scale(1); }
 }
 @media (max-width: 720px) {
   .navidad-luces .nl-arco:nth-child(n+6) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .navidad-luces .nl-arco i { animation: none; opacity: 0.85; }
+  .navidad-luces .nl-bulbo .nl-on { animation: none; opacity: 0.85; }
+  .navidad-luces .nl-bulbo::before { animation: none; opacity: 0.5; transform: none; }
 }
 
 /* NAVIDAD: bolas del color de cada Hestía colgadas del borde de la cabecera de la ficha y de la guía (ver NavidadBolas en shared.jsx).
-   El color viene de --apt-accent / --apt-accent2 de la propia ficha; se mecen despacio y quedan quietas con prefers-reduced-motion. */
+   Son imágenes renderizadas en 3D (assets/navidad/bola-<vm|vt|vs>-<gloss|logo>.webp); se mecen despacio y quedan quietas con prefers-reduced-motion. */
 .nb-wrap {
   position: absolute;
   top: 0;
@@ -26289,12 +26311,24 @@ padding-left: 8px;
   pointer-events: none;
 }
 .nb-wrap .nb {
+  position: relative;
   display: block;
-  overflow: visible;
+  width: var(--w);
+  height: calc(var(--L) + var(--w) * 1.25);
   transform-origin: 50% 0;
   animation: nb-balanceo 8s ease-in-out infinite;
-  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.22));
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.25));
 }
+.nb-wrap .nb::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: calc(var(--L) + var(--w) * 0.1);
+  background: rgba(246, 245, 244, 0.55);
+}
+.nb-wrap .nb img { display: block; width: 100%; height: auto; margin-top: var(--L); }
 @keyframes nb-balanceo {
   0%, 100% { transform: rotate(-1.6deg); }
   50% { transform: rotate(1.6deg); }
@@ -26307,10 +26341,6 @@ padding-left: 8px;
   .nb-wrap .nb { animation: none; }
 }
 
-/* En la guía del huésped las bolas toman el color de su Hestía por el atributo data-apt del artículo. */
-.apt-guide-view[data-apt="vm"] .nb-wrap { --apt-accent: var(--vm); --apt-accent2: var(--vm2); }
-.apt-guide-view[data-apt="vt"] .nb-wrap { --apt-accent: var(--vt); --apt-accent2: var(--vt2); }
-.apt-guide-view[data-apt="vs"] .nb-wrap { --apt-accent: var(--vs); --apt-accent2: var(--vs2); }
 .ag-hero .nb-wrap { top: calc(var(--chrome-h, 116px) - 2px); left: auto; right: var(--page-pad); }
 @media (max-width: 560px) {
   .ag-hero .nb-wrap { right: 12px; }
@@ -26347,3 +26377,6 @@ padding-left: 8px;
   background: #c79a3a;
   filter: drop-shadow(0 0 3px rgba(199, 154, 58, 0.55));
 }
+
+/* En la portada, con las luces puestas el título baja un poco para que las bombillas no rocen sus ascendentes. */
+.hero.hero-navidad .hero-content { padding-top: calc(clamp(160px, 18vh, 230px) + 14px); }
