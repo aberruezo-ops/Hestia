@@ -654,9 +654,9 @@
   },
   "longStayConfig": {
     "monthlyRates": {
-      "baja": 1490,
-      "media": 1590,
-      "alta": 1850
+      "baja": 1639,
+      "media": 1749,
+      "alta": 2035
     },
     "specialNightFlat": 80,
     "extraGuestPerMonth": 60,

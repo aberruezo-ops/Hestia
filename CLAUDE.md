@@ -29,7 +29,7 @@ Hestía es un sitio estático (GitHub Pages, sirviendo desde `docs/`) con:
 ### Estancias largas
 - **NO existen estancias largas con check-in en julio ni en agosto.** Solo de septiembre a junio. [estancias-largas-page · reservas-page `isLsStay` · sections-1 `_isLongStayGap` · shared `_calcLsTotal`]
 - **Mínimo 31 noches** para considerarse estancia larga (decisión del propietario, dic 2026: hasta 30 noches la estancia lleva IVA). Por debajo, es estancia normal.
-- Tarifa **mensual desde `prices.json` → longStayConfig.monthlyRates** (hoy baja 1.490 · media 1.590 · alta 1.850 €/mes). NUNCA hardcodear el "desde X€/mes" (ni en HTML/meta/JSON-LD).
+- Tarifa **mensual desde `prices.json` → longStayConfig.monthlyRates** (hoy baja 1.639 · media 1.749 · alta 2.035 €/mes). NUNCA hardcodear el "desde X€/mes" (ni en HTML/meta/JSON-LD).
 - Noches de **Navidad (23 dic–6 ene)** y **Semana Santa** → tarifa plana `specialNightFlat` (hoy 80 €/noche), no la mensual prorrateada.
 - En el calendario, una fecha se bloquea **solo si los TRES apartamentos están ocupados** esa noche (basta uno libre para poder seleccionar).
 

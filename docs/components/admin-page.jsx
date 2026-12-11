@@ -7311,7 +7311,7 @@ const _lsIsEasterNight = (ds, easterRanges) => {
 const _lsBreakdown = (start, end, lsCfg, aptSupp = 0) => {
   const specialFlat  = (lsCfg && lsCfg.specialNightFlat) || 80;
   const easterRanges = (lsCfg && lsCfg.easterRanges) || [];
-  const rates        = (lsCfg && lsCfg.monthlyRates) || { baja: 1490, media: 1590, alta: 1850 };
+  const rates        = (lsCfg && lsCfg.monthlyRates) || { baja: 1639, media: 1749, alta: 2035 };
   const supp         = Number(aptSupp) || 0;
   const MO_NAMES = ['','ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 
@@ -7359,10 +7359,10 @@ const _hcEffPrice = (base, ov) => {
 
 // Config panel for long-stay special night flat rate + Easter date ranges
 const LsCfgPanel = ({ lsCfg, open, setOpen, onSave, saving }) => {
-  const mr = lsCfg.monthlyRates || { baja: 1490, media: 1590, alta: 1850 };
-  const [rateBaja,   setRateBaja  ] = React.useState(String(mr.baja  || 1450));
-  const [rateMedia,  setRateMedia ] = React.useState(String(mr.media || 1590));
-  const [rateAlta,   setRateAlta  ] = React.useState(String(mr.alta  || 1790));
+  const mr = lsCfg.monthlyRates || { baja: 1639, media: 1749, alta: 2035 };
+  const [rateBaja,   setRateBaja  ] = React.useState(String(mr.baja  || 1639));
+  const [rateMedia,  setRateMedia ] = React.useState(String(mr.media || 1749));
+  const [rateAlta,   setRateAlta  ] = React.useState(String(mr.alta  || 2035));
   const [flat,       setFlat      ] = React.useState(String(lsCfg.specialNightFlat   || 80));
   const [extraGuest, setExtraGuest] = React.useState(String(lsCfg.extraGuestPerMonth || 60));
   const [petMonth,   setPetMonth  ] = React.useState(String(lsCfg.petPerMonth        || 50));
@@ -7375,10 +7375,10 @@ const LsCfgPanel = ({ lsCfg, open, setOpen, onSave, saving }) => {
   );
 
   React.useEffect(() => {
-    const r = lsCfg.monthlyRates || { baja: 1490, media: 1590, alta: 1850 };
-    setRateBaja(String(r.baja  || 1450));
-    setRateMedia(String(r.media || 1590));
-    setRateAlta(String(r.alta  || 1790));
+    const r = lsCfg.monthlyRates || { baja: 1639, media: 1749, alta: 2035 };
+    setRateBaja(String(r.baja  || 1639));
+    setRateMedia(String(r.media || 1749));
+    setRateAlta(String(r.alta  || 2035));
     setFlat(String(lsCfg.specialNightFlat   || 80));
     setExtraGuest(String(lsCfg.extraGuestPerMonth || 60));
     setPetMonth(String(lsCfg.petPerMonth        || 50));
@@ -7396,9 +7396,9 @@ const LsCfgPanel = ({ lsCfg, open, setOpen, onSave, saving }) => {
     }).filter(Boolean);
     onSave({
       monthlyRates: {
-        baja:  parseFloat(rateBaja)  || 1450,
-        media: parseFloat(rateMedia) || 1590,
-        alta:  parseFloat(rateAlta)  || 1790,
+        baja:  parseFloat(rateBaja)  || 1639,
+        media: parseFloat(rateMedia) || 1749,
+        alta:  parseFloat(rateAlta)  || 2035,
       },
       specialNightFlat:   parseFloat(flat)       || 80,
       extraGuestPerMonth: parseFloat(extraGuest) || 60,
