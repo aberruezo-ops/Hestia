@@ -1967,7 +1967,7 @@ const IntelligenciaTab = ({
     }
 
     // Oportunidades por ocupación: cruza los huecos libres de los próximos
-    // 90 días con los tramos de estancia (7+ = −3%, 15+ = −15%, 29+ = mensual)
+    // 90 días con los tramos de estancia (7+ = −3%, 15+ = −15%, 31+ = mensual)
     // para decir qué duración llena cada hueco. No cambia precios: recomienda
     // qué activar y difundir. Los huecos de 6–10 noches quedan por encima del
     // rango que el bot de ofertas ya recalcula solo (2–5), así que no solapa.
@@ -2016,10 +2016,10 @@ const IntelligenciaTab = ({
       const bestLong = longRuns.sort((a, b) => b.n - a.n)[0];
       if (bestLong) {
         out.push({
-          sev: bestLong.n >= 29 ? 'alta' : 'media',
+          sev: bestLong.n >= 31 ? 'alta' : 'media',
           cat: 'Estancias',
           title: `${names[bestLong.id]}: ${bestLong.n} noches libres seguidas desde ${bestLong.start}`,
-          desc: `Hueco largo en temporada baja. Difunde la estancia de 15+ noches (−15%)${bestLong.n >= 29 ? ' o el formato mensual/teletrabajo' : ''}: llena temporada muerta sin tocar la tarifa por noche. Es tu diferenciador.`,
+          desc: `Hueco largo en temporada baja. Difunde la estancia de 15+ noches (−15%)${bestLong.n >= 31 ? ' o el formato mensual/teletrabajo' : ''}: llena temporada muerta sin tocar la tarifa por noche. Es tu diferenciador.`,
           tab: 'huecos'
         });
       }
@@ -9844,11 +9844,11 @@ const BULK_PRESETS = [{
     onlyNew: true
   }
 }, {
-  label: 'Larga estancia baja (>28n)',
+  label: 'Larga estancia baja (>30n)',
   icon: '🌿',
   cfg: {
     season: 'baja',
-    minN: '29',
+    minN: '31',
     maxN: '',
     maxDays: '',
     type: 'discount',
@@ -9857,11 +9857,11 @@ const BULK_PRESETS = [{
     onlyNew: false
   }
 }, {
-  label: 'Larga estancia media (>28n)',
+  label: 'Larga estancia media (>30n)',
   icon: '🌤',
   cfg: {
     season: 'media',
-    minN: '29',
+    minN: '31',
     maxN: '',
     maxDays: '',
     type: 'discount',
@@ -9897,7 +9897,7 @@ const BULK_PRESETS = [{
   }
 }];
 const _isLongStayGap = gap => {
-  if (gap.nights <= 28) return false;
+  if (gap.nights <= 30) return false;
   const m = parseInt(gap.start.slice(5, 7), 10);
   return m !== 7 && m !== 8;
 };
@@ -11332,7 +11332,7 @@ const HuecosTab = ({
     className: "ls-wrap"
   }, /*#__PURE__*/React.createElement("div", {
     className: "ls-info"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, "Estancias largas · más de 28 noches · septiembre – junio"), /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, "Estancias largas · más de 30 noches · septiembre – junio"), /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("span", {
     className: "ls-info-sub"
   }, "Para teletrabajadores, negocios y personas que quieren vivir una temporada en Vera Playa. Sin julio ni agosto."))), /*#__PURE__*/React.createElement(LsCfgPanel, {
     lsCfg: lsCfg,
@@ -11418,7 +11418,7 @@ const HuecosTab = ({
     style: {
       margin: '16px 0'
     }
-  }, "No hay huecos de más de 28 noches en septiembre–junio actualmente.")));
+  }, "No hay huecos de más de 30 noches en septiembre–junio actualmente.")));
 };
 
 // ---------------------------------------------------------------

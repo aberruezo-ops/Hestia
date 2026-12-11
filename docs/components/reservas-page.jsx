@@ -224,7 +224,7 @@ const LsInfoBlock = ({ calc, lang }) => {
   return (
     <div className="rf-ls-info">
       <div className="rf-ls-info-head">
-        <span className="rf-ls-info-badge">{es ? 'Estancia larga · 29+ noches' : 'Long stay · 29+ nights'}</span>
+        <span className="rf-ls-info-badge">{es ? 'Estancia larga · 31+ noches' : 'Long stay · 31+ nights'}</span>
         <span className="rf-ls-info-title">{es ? 'Se aplica tarifa mensual especial' : 'Special monthly rate applies'}</span>
       </div>
       <ul className="rf-ls-conditions">
@@ -264,7 +264,7 @@ const PricePreview = ({ apt, checkin, checkout, pets, guests, lang, extras = [],
           <AnimatedPrice className="price-direct-total" value={grandTotal} format={fmt} />
           {lsCalc
             ? <span className="price-avg-night">{lang === 'es' ? 'tarifa mensual' : 'monthly rate'}</span>
-            : <span className="price-avg-night">{fmt(grandAvg)}{lang === 'es' ? '/noche' : '/night'}</span>
+            : <span className="price-avg-night">{fmt(grandAvg)}{lang === 'es' ? '/noche · IVA incluido' : '/night · VAT included'}</span>
           }
         </div>
         <div className="price-right-col">
@@ -725,8 +725,8 @@ const ReservasForm = ({ lang }) => {
   const extrasCount = Object.values(extrasSel).filter(v => v > 0).length;
   const blocked = avail && avail[apt] ? avail[apt].blocked : null;
   const isAvailable = step1Complete && availLoaded ? _resAvail(checkin, checkout, blocked) : null;
-  // Larga estancia: ≥29 noches, no julio ni agosto
-  const isLsStay = nightsSelected > 28 && (() => { const m = checkin ? parseInt(checkin.slice(5,7),10) : 0; return m !== 7 && m !== 8; })();
+  // Larga estancia: ≥31 noches, no julio ni agosto
+  const isLsStay = nightsSelected > 30 && (() => { const m = checkin ? parseInt(checkin.slice(5,7),10) : 0; return m !== 7 && m !== 8; })();
   const lsCalc   = isLsStay ? _calcLsTotal(checkin, checkout, parseInt(guests,10)||1, pets==='yes', apt) : null;
   const recapExtrasTotal = selectedExtras.reduce((s, e) => s + e.amount, 0);
   const recapTotal = isLsStay && lsCalc ? lsCalc.total + recapExtrasTotal : (calc ? calc.directTotal + recapExtrasTotal : 0);

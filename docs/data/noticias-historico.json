@@ -2,6 +2,233 @@
   "_doc": "Histórico de ediciones mensuales de Noticias & Blog. Añadir la edición vigente aquí cada vez que se publique una nueva. Ordenar de más reciente a más antigua.",
   "editions": [
     {
+      "key": "2026-12",
+      "edition": {
+        "es": "Diciembre 2026",
+        "en": "December 2026"
+      },
+      "voz": [
+        {
+          "num": "01",
+          "apt": "Hestía Mar",
+          "slug": "mar.html",
+          "accent": "var(--vm)",
+          "curiosidad": {
+            "es": "En diciembre la terraza esquinera de Hestía Mar recibe el sol de mediodía, con máximas en torno a los 17°C. Entre palmeras y con vistas parciales al mar, es el sitio para comer fuera mientras en casa ya se habla de abrigos. La playa queda a 300–400 m, unos cinco minutos a pie.",
+            "en": "In December the corner terrace at Hestía Mar gets the midday sun, with highs around 17°C. Among the palm trees and with partial sea views, it is the place to eat outside while back home people are talking about coats. The beach is 300–400 m away, about five minutes on foot."
+          },
+          "reco": {
+            "es": "Aprovecha las horas centrales: paseo por la orilla a media mañana y comida en la terraza. Por la tarde, acércate a Vera a ver el Belén Monumental y vuelve con la última luz.",
+            "en": "Make the most of the middle of the day: a walk along the shore mid-morning and lunch on the terrace. In the afternoon, drive into Vera to see the Belén Monumental and come back with the last light."
+          }
+        },
+        {
+          "num": "02",
+          "apt": "Hestía Thalassa",
+          "slug": "thalassa.html",
+          "accent": "var(--vt)",
+          "curiosidad": {
+            "es": "Diciembre es el mes del SPA comunitario de Thalassa: piscina climatizada, jacuzzi, sauna, pediluvio, gimnasio y zona de relax. Arriba, la terraza panorámica mira al Mediterráneo y, hacia el interior, al Salar de los Canos, que en invierno se ve con una luz muy limpia.",
+            "en": "December is the month for the shared spa at Thalassa: heated pool, jacuzzi, sauna, foot bath, gym and relaxation area. Upstairs, the panoramic terrace looks out to the Mediterranean and, inland, to the Salar de los Canos, which in winter you see in very clear light."
+          },
+          "reco": {
+            "es": "Mañana de costa, tarde de sauna y jacuzzi, y cena con la terraza de fondo. Si el día acompaña, las pistas de pádel y tenis comunitarias están a mano para un partido al sol.",
+            "en": "A morning on the coast, an afternoon of sauna and jacuzzi, and dinner with the terrace as a backdrop. If the day is mild, the shared padel and tennis courts are close by for a game in the sun."
+          }
+        },
+        {
+          "num": "03",
+          "apt": "Hestía Salinas",
+          "slug": "salinas.html",
+          "accent": "var(--vs-dk)",
+          "curiosidad": {
+            "es": "Salinas es el más grande de los tres, con 87 m² y dos terrazas, y en diciembre se nota: espacio para pasar las fiestas sin agobios, cocina equipada y grandes jardines con riachuelos. A un paseo corto queda la reserva de aves de las Salinas de Puerto Rey.",
+            "en": "Salinas is the largest of the three, at 87 m² with two terraces, and in December you notice it: room to spend the holidays without feeling cramped, a fully equipped kitchen and large gardens with streams. The Salinas de Puerto Rey bird reserve is a short walk away."
+          },
+          "reco": {
+            "es": "Sal temprano con prismáticos hacia la reserva de aves y vuelve por los jardines cuando el sol ya templa. Las mascotas son bienvenidas con petición previa, así que el perro también puede venir de paseo.",
+            "en": "Head out early with binoculars to the bird reserve and come back through the gardens once the sun has warmed up. Pets are welcome on request, so the dog can come along too."
+          }
+        }
+      ],
+      "territorio": [
+        {
+          "cat": {
+            "es": "Vera Playa & alrededores",
+            "en": "Vera Playa & surroundings"
+          },
+          "icon": "🌊",
+          "accent": "var(--sol)",
+          "articles": [
+            {
+              "months": [
+                12
+              ],
+              "tag": {
+                "es": "Belenes",
+                "en": "Nativity scenes"
+              },
+              "titulo": {
+                "es": "Belén Monumental de Vera, del 3 de diciembre al 10 de enero",
+                "en": "Vera's Belén Monumental, from 3 December to 10 January"
+              },
+              "cuerpo": {
+                "es": "El Convento de la Victoria acoge el Belén Monumental de Vera, este año con la obra «Una parada en el camino», de Antonio de Haro Márquez. Se inaugura el jueves 3 de diciembre y se puede visitar hasta el 10 de enero, con horario de mañana y tarde que cambia en festivos. Confirma el programa en el Ayuntamiento.",
+                "en": "The Convento de la Victoria hosts Vera's Belén Monumental, this year with the piece «Una parada en el camino» by Antonio de Haro Márquez. It opens on Thursday 3 December and can be visited until 10 January, with morning and afternoon hours that change on public holidays. Check the programme with the town hall."
+              },
+              "icon": "spark"
+            },
+            {
+              "months": [
+                12
+              ],
+              "tag": {
+                "es": "Navidad",
+                "en": "Christmas"
+              },
+              "titulo": {
+                "es": "Navidades Mágicas de Vera: videomapping, ruta de belenes y El Cascanueces",
+                "en": "Vera's Magical Christmas: projection mapping, a nativity trail and The Nutcracker"
+              },
+              "cuerpo": {
+                "es": "El programa navideño de Vera reúne actividades culturales, musicales y familiares: un videomapping en la Plaza Mayor, una ruta de belenes repartidos por el pueblo y funciones en el Auditorio Ciudad de Vera, entre ellas el ballet «El Cascanueces» el 11 de diciembre. Confirma el programa en el Ayuntamiento antes de ir.",
+                "en": "Vera's Christmas programme brings together cultural, musical and family activities: projection mapping on the Plaza Mayor, a trail of nativity scenes around the town and shows at the Auditorio Ciudad de Vera, including the ballet «The Nutcracker» on 11 December. Check the programme with the town hall before you go."
+              },
+              "icon": "ticket"
+            },
+            {
+              "months": [
+                12
+              ],
+              "tag": {
+                "es": "Mercadillo",
+                "en": "Market"
+              },
+              "titulo": {
+                "es": "Mercadillo de Navidad en Macenas (Mojácar), el sábado 5 de diciembre",
+                "en": "Christmas market in Macenas (Mojácar), Saturday 5 December"
+              },
+              "cuerpo": {
+                "es": "Macenas estrena mercadillo navideño con más de 40 puestos de artesanía y comida y talleres para niños, como decorar galletas o escribir la carta a Papá Noel. Es el sábado 5 de diciembre, de 11:00 a 18:00, en la costa de Mojácar, a poco más de 20 minutos en coche de Vera Playa.",
+                "en": "Macenas launches its first Christmas market, with more than 40 craft and food stalls and workshops for children, such as decorating biscuits or writing a letter to Father Christmas. It runs on Saturday 5 December, from 11:00 to 18:00, on the Mojácar coast, a little over 20 minutes by car from Vera Playa."
+              },
+              "icon": "cart"
+            },
+            {
+              "months": [
+                12
+              ],
+              "tag": {
+                "es": "Playa",
+                "en": "Beach"
+              },
+              "titulo": {
+                "es": "Diciembre en Vera Playa: sol de invierno junto al mar",
+                "en": "December in Vera Playa: winter sun by the sea"
+              },
+              "cuerpo": {
+                "es": "Diciembre trae máximas en torno a los 17°C y mínimas cerca de los 9°C, con días cortos pero luminosos. La playa larga de arena fina se pasea casi en soledad y a mediodía apetece sentarse al sol con un café. Es un mes de chaqueta, no de abrigo grueso.",
+                "en": "December brings highs around 17°C and lows close to 9°C, with short but bright days. The long fine-sand beach is almost empty for a walk, and at midday you will want to sit in the sun with a coffee. It is a jacket month, not a heavy-coat one."
+              },
+              "icon": "sun"
+            }
+          ]
+        },
+        {
+          "cat": {
+            "es": "Almería capital & provincia",
+            "en": "Almería city & province"
+          },
+          "icon": "🎤",
+          "accent": "var(--vm)",
+          "articles": [
+            {
+              "months": [
+                12
+              ],
+              "tag": {
+                "es": "Mercado",
+                "en": "Market"
+              },
+              "titulo": {
+                "es": "Mercado navideño de Almería, en la Rambla y el Parque Nicolás Salmerón",
+                "en": "Almería's Christmas market, on the Rambla and in Parque Nicolás Salmerón"
+              },
+              "cuerpo": {
+                "es": "Almería capital monta su mercado navideño con unas 85 casetas y puestos de madera entre la Rambla y el Parque Nicolás Salmerón, junto a un bosque navideño y una pista de hielo que este año se traslada a la explanada de las Almadrabillas. Las fuentes no coinciden en las fechas: confirma el programa en el Ayuntamiento.",
+                "en": "Almería city sets up its Christmas market with around 85 wooden huts and stalls between the Rambla and Parque Nicolás Salmerón, next to a Christmas forest and an ice rink that this year moves to the Almadrabillas esplanade. Sources disagree on the dates: check the programme with the town hall."
+              },
+              "icon": "cart"
+            },
+            {
+              "months": [
+                12
+              ],
+              "tag": {
+                "es": "Planes",
+                "en": "Plans"
+              },
+              "titulo": {
+                "es": "Calendario de Adviento de Turismo de Almería: un plan cada día hasta el 24",
+                "en": "Turismo de Almería's Advent calendar: one plan a day until the 24th"
+              },
+              "cuerpo": {
+                "es": "Turismo de Almería propone un calendario de Adviento con un plan distinto cada día del 1 al 24 de diciembre por la provincia, pensado para descubrir pueblos, naturaleza y tradiciones navideñas. Es una buena forma de elegir excursión desde Vera Playa: consulta el plan del día en su web antes de salir.",
+                "en": "Turismo de Almería offers an Advent calendar with a different plan each day from 1 to 24 December around the province, designed to discover villages, nature and Christmas traditions. It is a good way to choose a day trip from Vera Playa: check the plan of the day on their website before setting off."
+              },
+              "icon": "ticket"
+            }
+          ]
+        },
+        {
+          "cat": {
+            "es": "Murcia",
+            "en": "Murcia"
+          },
+          "icon": "⛵",
+          "accent": "var(--vs-dk)",
+          "articles": [
+            {
+              "months": [
+                12
+              ],
+              "tag": {
+                "es": "Música",
+                "en": "Music"
+              },
+              "titulo": {
+                "es": "Concierto de Navidad de la Banda Sinfónica de Águilas, el 26 de diciembre",
+                "en": "Christmas concert by the Águilas Symphonic Band, 26 December"
+              },
+              "cuerpo": {
+                "es": "La Banda Sinfónica del Patronato Musical Aguileño toca el sábado 26 de diciembre a las 20:00 en el Auditorio y Palacio de Congresos Infanta Doña Elena de Águilas, con entrada libre hasta completar aforo. Águilas queda a unos 40 minutos en coche de Vera Playa. Confirma el programa antes de ir.",
+                "en": "The Águilas Symphonic Band (Patronato Musical Aguileño) plays on Saturday 26 December at 20:00 at the Auditorio y Palacio de Congresos Infanta Doña Elena in Águilas, with free entry until the venue is full. Águilas is about 40 minutes by car from Vera Playa. Check the programme before you go."
+              },
+              "icon": "mic"
+            },
+            {
+              "months": [
+                12
+              ],
+              "tag": {
+                "es": "Deporte",
+                "en": "Sport"
+              },
+              "titulo": {
+                "es": "Carrera Popular de Navidad en Águilas, el 20 de diciembre",
+                "en": "Christmas fun run in Águilas, 20 December"
+              },
+              "cuerpo": {
+                "es": "El Patronato Deportivo Municipal de Águilas incluye en su calendario la Carrera Popular de Navidad del domingo 20 de diciembre. Es un plan para correr o animar junto al mar antes de las fiestas. El recorrido, la hora y las inscripciones se publican en la web del Patronato: confirma el programa allí.",
+                "en": "The Águilas municipal sports board lists the Christmas fun run on Sunday 20 December in its calendar. It is a plan to run, or to cheer, by the sea before the holidays. The route, start time and registration are published on the board's website: check the programme there."
+              },
+              "icon": "walk"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "key": "2026-11",
       "edition": {
         "es": "Noviembre 2026",
@@ -42,8 +269,8 @@
           "slug": "salinas.html",
           "accent": "var(--vs-dk)",
           "curiosidad": {
-            "es": "Noviembre es pleno invierno de estancia larga (de septiembre a junio, a partir de 29 noches) y Salinas, el más grande de los tres con 87 m², lo aprovecha: dos terrazas, grandes jardines con riachuelos, fibra de 300 a 600 Mbps y una mesa de trabajo bajo petición para teletrabajar con sol.",
-            "en": "November is deep into the long-stay season (September to June, from 29 nights) and Salinas, the largest of the three at 87 m², makes the most of it: two terraces, large gardens with streams, fibre from 300 to 600 Mbps and a work desk on request for remote work in the sun."
+            "es": "Noviembre es pleno invierno de estancia larga (de septiembre a junio, a partir de 31 noches) y Salinas, el más grande de los tres con 87 m², lo aprovecha: dos terrazas, grandes jardines con riachuelos, fibra de 300 a 600 Mbps y una mesa de trabajo bajo petición para teletrabajar con sol.",
+            "en": "November is deep into the long-stay season (September to June, from 31 nights) and Salinas, the largest of the three at 87 m², makes the most of it: two terraces, large gardens with streams, fibre from 300 to 600 Mbps and a work desk on request for remote work in the sun."
           },
           "reco": {
             "es": "Sal temprano hacia la reserva de aves de las Salinas de Puerto Rey, a un paseo corto, con prismáticos y una capa ligera. A media mañana el sol ya templa y el paseo de vuelta por los jardines cierra la ruta.",
@@ -91,8 +318,8 @@
                 "en": "November, a good month to work from the coast"
               },
               "cuerpo": {
-                "es": "Las estancias largas de Hestía van de septiembre a junio y empiezan en 29 noches. Con fibra de 300 a 600 Mbps y una mesa de trabajo bajo petición, el invierno suave de Vera Playa convierte el teletrabajo en una rutina con sol. Mira las condiciones en la página de estancias largas.",
-                "en": "Hestía long stays run from September to June and start at 29 nights. With fibre from 300 to 600 Mbps and a work desk on request, Vera Playa's mild winter turns remote work into a routine with sunshine. Check the terms on the long stays page."
+                "es": "Las estancias largas de Hestía van de septiembre a junio y empiezan en 31 noches. Con fibra de 300 a 600 Mbps y una mesa de trabajo bajo petición, el invierno suave de Vera Playa convierte el teletrabajo en una rutina con sol. Mira las condiciones en la página de estancias largas.",
+                "en": "Hestía long stays run from September to June and start at 31 nights. With fibre from 300 to 600 Mbps and a work desk on request, Vera Playa's mild winter turns remote work into a routine with sunshine. Check the terms on the long stays page."
               },
               "icon": "coffee"
             }
@@ -1947,5 +2174,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-02T19:26:10.577Z"
+  "updatedAt": "2026-12-11T18:21:14.423Z"
 }

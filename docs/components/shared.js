@@ -5642,7 +5642,7 @@ const useSectionGlow = () => {
   }, []);
 };
 
-// _calcLsTotal: tarifa larga estancia (≥29 noches, Sep–Jun).
+// _calcLsTotal: tarifa larga estancia (≥31 noches, Sep–Jun).
 // Pro-rata diario: base mensual / días del mes, día a día.
 // Noches de Navidad y Semana Santa: tarifa especial plana.
 const _calcLsTotal = (start, end, guests, withPets, aptId) => {
@@ -6109,7 +6109,7 @@ const DIRECT_PERKS = {
     icon: '🎁',
     stat: 'desde −{PCT}%',
     t: 'Precio cerrado para estancias largas.',
-    d: 'Mínimo 29 noches · septiembre a junio (no disponible en julio ni agosto). Desde {LS} €/mes, sin comisión, con contrato de arrendamiento firmado y trato 100 % directo.',
+    d: 'Mínimo 31 noches · septiembre a junio (no disponible en julio ni agosto). Desde {LS} €/mes, sin comisión, con contrato de arrendamiento firmado y trato 100 % directo.',
     link: {
       href: 'estancias-largas.html',
       label: 'Ver tarifas y disponibilidad →'
@@ -6174,7 +6174,7 @@ const DIRECT_PERKS = {
     icon: '🎁',
     stat: 'from −{PCT}%',
     t: 'A fixed price for long stays.',
-    d: 'Minimum 29 nights · September to June (not available July or August). From €{LS}/month, no commission, formal lease signed by both parties, 100% direct contact.',
+    d: 'Minimum 31 nights · September to June (not available July or August). From €{LS}/month, no commission, formal lease signed by both parties, 100% direct contact.',
     link: {
       href: 'estancias-largas.html',
       label: 'See rates and availability →'

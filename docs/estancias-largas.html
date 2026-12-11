@@ -58,7 +58,7 @@
       {
         "@type": "Question",
         "name": "¿Cuántas noches es el mínimo para una estancia larga?",
-        "acceptedAnswer": { "@type": "Answer", "text": "El mínimo considerado son 29 noches. No hay máximo: si quieres quedarte más tiempo, lo acordamos." }
+        "acceptedAnswer": { "@type": "Answer", "text": "El mínimo considerado son 31 noches. No hay máximo: si quieres quedarte más tiempo, lo acordamos." }
       },
       {
         "@type": "Question",
@@ -160,7 +160,7 @@
     } catch (e) { console.warn('prices.json fetch failed', e); }
 
     for (const file of COMPONENT_FILES) {
-      const res = await fetch(file + '?cv=f3866de1a6');
+      const res = await fetch(file + '?cv=f88353a184');
       if (!res.ok) throw new Error(`Failed to load ${file}: ${res.status}`);
       eval(await res.text());
     }

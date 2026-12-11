@@ -1,4 +1,4 @@
-// Estancias largas, página dedicada a reservas de 29+ noches
+// Estancias largas, página dedicada a reservas de 31+ noches
 // Sep–Jun, para teletrabajadores, empresas y estancias prolongadas.
 
 const LS_COPY = {
@@ -30,12 +30,12 @@ const LS_COPY = {
     prices_title: 'Tarifa mensual',
     prices_note:  'Precio por apartamento completo. Navidad (23 dic–6 ene) y Semana Santa llevan suplemento. El importe exacto depende de las fechas y del Hestía: pregúntanos y te lo cerramos.',
     prices_ask:   'Pregúntanos por tus fechas',
-    min_note:    'Estancia mínima: 29 noches. Sin disponibilidad en julio y agosto.',
+    min_note:    'Estancia mínima: 31 noches. Sin disponibilidad en julio y agosto.',
     apts_title:  'Los tres Hestías',
     apts_cta:    'Ver apartamento',
     faq_title:   'Preguntas frecuentes',
     faqs: [
-      { q: '¿Cuántas noches es el mínimo?', a: 'El mínimo considerado son 29 noches. No hay máximo: si quieres quedarte más tiempo, lo acordamos.' },
+      { q: '¿Cuántas noches es el mínimo?', a: 'El mínimo considerado son 31 noches. No hay máximo: si quieres quedarte más tiempo, lo acordamos.' },
       { q: '¿Hay contrato?', a: 'Sí. Firmamos un contrato de arrendamiento de temporada con los datos de todos los huéspedes. Recibirás el contrato antes de pagar la señal.' },
       { q: '¿Cómo se reserva?', a: <>Escríbenos por WhatsApp o email con las fechas y el apartamento que te interesa. Te respondemos enseguida (normalmente en minutos) para confirmar disponibilidad y enviarte el contrato. <DirectVideoLink lang="es" /></> },
       { q: '¿Hay que pagar todo al reservar?', a: 'Una señal de ~20% al firmar el contrato; el resto, a la llegada.' },
@@ -76,12 +76,12 @@ const LS_COPY = {
     prices_title: 'Monthly rate',
     prices_note:  'Full apartment price. Christmas (Dec 23–Jan 6) and Easter carry a supplement. The exact amount depends on your dates and the Hestía: ask us and we will confirm it.',
     prices_ask:   'Ask us about your dates',
-    min_note:    'Minimum stay: 29 nights. July and August not available.',
+    min_note:    'Minimum stay: 31 nights. July and August not available.',
     apts_title:  'The three Hestías',
     apts_cta:    'View apartment',
     faq_title:   'Frequently asked questions',
     faqs: [
-      { q: 'What is the minimum stay?', a: 'The minimum considered is 29 nights. There is no maximum: if you want to stay longer, we arrange it.' },
+      { q: 'What is the minimum stay?', a: 'The minimum considered is 31 nights. There is no maximum: if you want to stay longer, we arrange it.' },
       { q: 'Is there a contract?', a: "Yes. We sign a seasonal rental agreement with all guests' details. You receive the contract before paying the deposit." },
       { q: 'How do I book?', a: <>Message us on WhatsApp or email with your dates and chosen apartment. We reply right away (usually within minutes) to confirm availability and send the contract. <DirectVideoLink lang="en" /></> },
       { q: 'Do I pay everything upfront?', a: 'A ~20% deposit on signing the contract; the rest on arrival.' },
@@ -132,7 +132,7 @@ const LsHero = ({ lang }) => {
           <p key={i} className="lsl-hero-sub">{para}</p>
         ))}
         <div className="lsl-hero-pills">
-          <span className="lsl-pill">29+ {lang === 'es' ? 'noches' : 'nights'}</span>
+          <span className="lsl-pill">31+ {lang === 'es' ? 'noches' : 'nights'}</span>
           <span className="lsl-pill">{lang === 'es' ? 'Sep – Jun' : 'Sep – Jun'}</span>
           {_lsMinMonthly() != null && <span className="lsl-pill">{lang === 'es' ? `desde ${_fmtRate(_lsMinMonthly(), 'es')}€/mes` : `from €${_fmtRate(_lsMinMonthly(), 'en')}/month`}</span>}
           <span className="lsl-pill">{lang === 'es' ? 'Sin intermediarios' : 'No middlemen'}</span>
@@ -277,7 +277,7 @@ const LsSearch = ({ lang }) => {
   // página del resto (ver las reglas de negocio de estancias largas).
 
   React.useEffect(() => {
-    if (checkin && checkout && nights >= 29) {
+    if (checkin && checkout && nights >= 31) {
       const mo = +checkin.slice(5, 7);
       if (mo === 7 || mo === 8 || crossesSummer) { setAvail(null); return; }
       setAvail(LS_APTS.map(apt => {
@@ -331,7 +331,7 @@ const LsSearch = ({ lang }) => {
             )}
             {checkin && checkout && nights > 0 && nights < 29 && (
               <p className="lsl-search-error">
-                {es ? `Mínimo 29 noches. Has seleccionado ${nights}.` : `Minimum 29 nights. You selected ${nights}.`}
+                {es ? `Mínimo 31 noches. Has seleccionado ${nights}.` : `Minimum 31 nights. You selected ${nights}.`}
               </p>
             )}
           </div>
@@ -462,12 +462,12 @@ const EstanciasLargasPageApp = () => {
           src={lang === 'es' ? 'assets/estancias-largas-video.mp4' : 'assets/estancias-largas-video-en.mp4'}
           poster={lang === 'es' ? 'assets/estancias-largas-video-poster.jpg' : 'assets/estancias-largas-video-en-poster.jpg'}
           transcript={lang === 'es'
-            ? 'El vídeo muestra una terraza al atardecer y varias estancias de los apartamentos. De septiembre a junio, desde 29 noches. Tu base en Vera Playa: un mes, una temporada, lo que necesites. Apartamento completo, con cocina equipada, ropa de cama y toallas incluidas. Mesa de trabajo bajo petición y fibra de 300 a 600 Mbps. Terraza privada o con vistas, para cuando acaba la jornada. Escríbenos con tus fechas: contrato formal y respuesta enseguida.'
-            : 'The video shows a terrace at sunset and several rooms of the apartments. From September to June, from 29 nights. Your base in Vera Playa: one month, one season, as long as you need. A full apartment, with an equipped kitchen, bed linen and towels included. Work table on request and fibre from 300 to 600 Mbps. Private terrace or with views, for when the working day ends. Write to us with your dates: formal contract and a reply right away.'}
+            ? 'El vídeo muestra una terraza al atardecer y varias estancias de los apartamentos. De septiembre a junio, desde 31 noches. Tu base en Vera Playa: un mes, una temporada, lo que necesites. Apartamento completo, con cocina equipada, ropa de cama y toallas incluidas. Mesa de trabajo bajo petición y fibra de 300 a 600 Mbps. Terraza privada o con vistas, para cuando acaba la jornada. Escríbenos con tus fechas: contrato formal y respuesta enseguida.'
+            : 'The video shows a terrace at sunset and several rooms of the apartments. From September to June, from 31 nights. Your base in Vera Playa: one month, one season, as long as you need. A full apartment, with an equipped kitchen, bed linen and towels included. Work table on request and fibre from 300 to 600 Mbps. Private terrace or with views, for when the working day ends. Write to us with your dates: formal contract and a reply right away.'}
           chapters={(lang === 'es' ? ['Tu base en Vera Playa', 'Apartamento completo', 'Mesa de trabajo bajo petición', 'Terraza privada o con vistas', 'Escríbenos con tus fechas'] : ['Your base in Vera Playa', 'A full apartment', 'Work table on request', 'Private terrace or with views', 'Write to us with your dates']).map((label, i) => ({ t: [0, 7.2, 12.8, 18, 23.6][i], label }))}
           eyebrow={lang === 'es' ? 'En 28 segundos' : 'In 28 seconds'}
           title={lang === 'es' ? 'Tu base en Vera Playa, de septiembre a junio' : 'Your base in Vera Playa, September to June'}
-          text={lang === 'es' ? 'Estancias desde 29 noches, con fibra de 300 a 600 Mbps y mesa de trabajo bajo petición.' : 'Stays from 29 nights, with fibre from 300 to 600 Mbps and a work table on request.'}
+          text={lang === 'es' ? 'Estancias desde 31 noches, con fibra de 300 a 600 Mbps y mesa de trabajo bajo petición.' : 'Stays from 31 nights, with fibre from 300 to 600 Mbps and a work table on request.'}
           label={lang === 'es' ? 'Vídeo: así son las estancias largas en Hestía' : 'Video: what a long stay at Hestía is like'}
           note={lang === 'es' ? 'Clips animados con IA a partir de fotos reales de los apartamentos; la luz y el movimiento son generados.' : 'Clips animated with AI from real photos of the apartments; the light and the movement are generated.'} />
         <LsIncludes lang={lang} />

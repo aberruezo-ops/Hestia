@@ -1169,7 +1169,7 @@ const LastMinuteStrip = ({
           if (block.start > cursor) {
             const nights = Math.round((new Date(block.start + 'T12:00:00Z') - new Date(cursor + 'T12:00:00Z')) / 86400000);
             const critica = overlapsCritica(cursor, block.start);
-            const ok = critica ? nights >= 2 && nights < 6 : nights >= 2 && nights <= 28;
+            const ok = critica ? nights >= 2 && nights < 6 : nights >= 2 && nights <= 30;
             if (ok) found.push({
               apt,
               checkin: cursor,
@@ -1182,7 +1182,7 @@ const LastMinuteStrip = ({
         if (cursor < horizonStr) {
           const nights = Math.round((new Date(horizonStr + 'T12:00:00Z') - new Date(cursor + 'T12:00:00Z')) / 86400000);
           const critica = overlapsCritica(cursor, horizonStr);
-          const ok = critica ? nights >= 2 && nights < 6 : nights >= 2 && nights <= 28;
+          const ok = critica ? nights >= 2 && nights < 6 : nights >= 2 && nights <= 30;
           if (ok) found.push({
             apt,
             checkin: cursor,
@@ -1401,7 +1401,7 @@ const LastMinuteStrip = ({
       className: "lm-card-apt lm-card-apt--longstay"
     }, lang === 'es' ? 'ESTANCIA LARGA' : 'LONG STAY'), /*#__PURE__*/React.createElement("span", {
       className: "lm-card-meta"
-    }, lang === 'es' ? '29+ noches · descuento especial' : '29+ nights · special discount', minRate != null && /*#__PURE__*/React.createElement("span", {
+    }, lang === 'es' ? '31+ noches · descuento especial' : '31+ nights · special discount', minRate != null && /*#__PURE__*/React.createElement("span", {
       className: "lm-card-ppn"
     }, " · ", lang === 'es' ? `desde ${minRate.toLocaleString('es-ES')}€/mes` : `from €${minRate.toLocaleString('en-US')}/mo`)), /*#__PURE__*/React.createElement("span", {
       className: "lm-card-total lm-longstay-cta"
@@ -1454,7 +1454,7 @@ const LongStayStrip = ({
     className: "lss-pills"
   }, /*#__PURE__*/React.createElement("span", {
     className: "lss-pill"
-  }, es ? '29+ noches' : '29+ nights'), lsRate != null && savings != null && nightlyMonthly != null && /*#__PURE__*/React.createElement("span", {
+  }, es ? '31+ noches' : '31+ nights'), lsRate != null && savings != null && nightlyMonthly != null && /*#__PURE__*/React.createElement("span", {
     className: "lss-pill lss-pill-compare"
   }, /*#__PURE__*/React.createElement("span", {
     className: "lss-pill-reg"

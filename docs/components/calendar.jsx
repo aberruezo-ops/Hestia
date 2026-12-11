@@ -146,7 +146,7 @@ const RequestPanel = ({ aptId, lang, accent, selStart, selEnd, onReset }) => {
             <div className="price-direct-block">
               <span className="price-label-sm">{lang === 'es' ? 'Precio directo' : 'Direct price'}</span>
               <AnimatedPrice className="price-direct-total" value={calc.directTotal} format={fmt} />
-              <span className="price-avg-night">{fmt(calc.avgPerNight)}{lang === 'es' ? '/noche' : '/night'}</span>
+              <span className="price-avg-night">{fmt(calc.avgPerNight)}{lang === 'es' ? '/noche · IVA incluido' : '/night · VAT included'}</span>
             </div>
             <div className="price-right-col">
               <div className="price-guarantee-badge">

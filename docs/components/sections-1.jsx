@@ -766,7 +766,7 @@ const LastMinuteStrip = ({ lang, embedded = false }) => {
                 (new Date(block.start + 'T12:00:00Z') - new Date(cursor + 'T12:00:00Z')) / 86400000
               );
               const critica = overlapsCritica(cursor, block.start);
-              const ok = critica ? (nights >= 2 && nights < 6) : (nights >= 2 && nights <= 28);
+              const ok = critica ? (nights >= 2 && nights < 6) : (nights >= 2 && nights <= 30);
               if (ok) found.push({ apt, checkin: cursor, checkout: block.start, nights });
             }
             if (block.end > cursor) cursor = block.end;
@@ -776,7 +776,7 @@ const LastMinuteStrip = ({ lang, embedded = false }) => {
               (new Date(horizonStr + 'T12:00:00Z') - new Date(cursor + 'T12:00:00Z')) / 86400000
             );
             const critica = overlapsCritica(cursor, horizonStr);
-            const ok = critica ? (nights >= 2 && nights < 6) : (nights >= 2 && nights <= 28);
+            const ok = critica ? (nights >= 2 && nights < 6) : (nights >= 2 && nights <= 30);
             if (ok) found.push({ apt, checkin: cursor, checkout: horizonStr, nights });
           }
         }
@@ -925,7 +925,7 @@ const LastMinuteStrip = ({ lang, embedded = false }) => {
           {lang === 'es' ? 'ESTANCIA LARGA' : 'LONG STAY'}
         </span>
         <span className="lm-card-meta">
-          {lang === 'es' ? '29+ noches · descuento especial' : '29+ nights · special discount'}
+          {lang === 'es' ? '31+ noches · descuento especial' : '31+ nights · special discount'}
           {minRate != null && <span className="lm-card-ppn"> · {lang === 'es' ? `desde ${minRate.toLocaleString('es-ES')}€/mes` : `from €${minRate.toLocaleString('en-US')}/mo`}</span>}
         </span>
         <span className="lm-card-total lm-longstay-cta">
@@ -985,7 +985,7 @@ const LongStayStrip = ({ lang }) => {
         </div>
         <div className="lss-right">
           <div className="lss-pills">
-            <span className="lss-pill">{es ? '29+ noches' : '29+ nights'}</span>
+            <span className="lss-pill">{es ? '31+ noches' : '31+ nights'}</span>
             {lsRate != null && savings != null && nightlyMonthly != null && <span className="lss-pill lss-pill-compare">
               <span className="lss-pill-reg">~{nightlyMonthly.toLocaleString('es-ES')}€/mes</span>
               <span className="lss-pill-arrow">→</span>

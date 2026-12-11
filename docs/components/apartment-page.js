@@ -1433,7 +1433,7 @@ const AptPriceTeaser = ({
       className: "apt-pt-row apt-pt-ls"
     }, /*#__PURE__*/React.createElement("span", {
       className: "apt-pt-season"
-    }, lang === 'es' ? 'Estancia larga · +29 noches' : 'Long stay · 29+ nights', /*#__PURE__*/React.createElement("span", {
+    }, lang === 'es' ? 'Estancia larga · +31 noches' : 'Long stay · 31+ nights', /*#__PURE__*/React.createElement("span", {
       className: "apt-pt-ls-tag"
     }, "Sep–Jun")), /*#__PURE__*/React.createElement("span", {
       className: "apt-pt-ls-price"
