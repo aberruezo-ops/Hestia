@@ -3304,7 +3304,7 @@ const DIRECT_STEPS = {
     { t: 'Pides la reserva',   d: 'Se la pides directamente a Alex y a Fran, con 0 % comisiones.' },
     { t: 'Te respondemos',     d: 'Respondemos enseguida, normalmente en minutos, de 9:00 a 22:00.' },
     { t: 'Contrato y señal',   d: 'Firmas el contrato y pagas una señal de ~20 %. El resto, a la llegada.' },
-    { t: 'Tu hora de llegada', d: 'Nos dices tu hora aproximada con días de antelación y mantienes contacto con Fran y con Leila ese día.' },
+    { t: 'Tu hora de llegada', d: 'Nos dices tu hora aproximada con días de antelación y mantienes contacto con Fran ese día.' },
     { t: 'Llegada',            d: 'Autónoma por defecto, desde las 15:00 y también de noche. Presencial, de 15:00 a 19:00, si lo acordamos.' },
   ],
   en: [
@@ -3312,7 +3312,7 @@ const DIRECT_STEPS = {
     { t: 'Request your booking', d: 'You send it straight to Alex and Fran, with 0% commission.' },
     { t: 'We reply',            d: 'We reply right away, usually within minutes, from 9:00 to 22:00.' },
     { t: 'Contract and deposit', d: 'You sign the contract and pay a ~20% deposit. The rest on arrival.' },
-    { t: 'Your arrival time',   d: 'Tell us your approximate arrival time days ahead and stay in touch with Fran and Leila that day.' },
+    { t: 'Your arrival time',   d: 'Tell us your approximate arrival time days ahead and stay in touch with Fran that day.' },
     { t: 'Arrival',             d: 'Self check-in by default, from 15:00 and also at night. In person, from 15:00 to 19:00, if we agree it.' },
   ],
 };

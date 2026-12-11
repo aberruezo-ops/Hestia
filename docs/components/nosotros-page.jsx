@@ -143,7 +143,6 @@ const NOSOTROS_RESPONDE = {
     rows: [
       { who: 'Alex', lang: 'Español', what: 'Tu reserva y todo lo que necesitas saber antes de llegar.' },
       { who: 'Fran', lang: 'English', what: 'Tu estancia y, si lo acordamos antes, tu llegada en persona.' },
-      { who: 'Leila', lang: '', what: 'El día de tu llegada, junto a Fran: atenta para llamar y darte información y soporte.' },
     ],
   },
   en: {
@@ -153,7 +152,6 @@ const NOSOTROS_RESPONDE = {
     rows: [
       { who: 'Alex', lang: 'Español', what: 'Your booking and everything you need to know before you arrive.' },
       { who: 'Fran', lang: 'English', what: 'Your stay and, if agreed beforehand, your arrival in person.' },
-      { who: 'Leila', lang: '', what: 'On your arrival day, alongside Fran: on hand to call and give you information and support.' },
     ],
   },
 };

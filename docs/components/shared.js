@@ -6255,7 +6255,7 @@ const DIRECT_STEPS = {
     d: 'Firmas el contrato y pagas una señal de ~20 %. El resto, a la llegada.'
   }, {
     t: 'Tu hora de llegada',
-    d: 'Nos dices tu hora aproximada con días de antelación y mantienes contacto con Fran y con Leila ese día.'
+    d: 'Nos dices tu hora aproximada con días de antelación y mantienes contacto con Fran ese día.'
   }, {
     t: 'Llegada',
     d: 'Autónoma por defecto, desde las 15:00 y también de noche. Presencial, de 15:00 a 19:00, si lo acordamos.'
@@ -6274,7 +6274,7 @@ const DIRECT_STEPS = {
     d: 'You sign the contract and pay a ~20% deposit. The rest on arrival.'
   }, {
     t: 'Your arrival time',
-    d: 'Tell us your approximate arrival time days ahead and stay in touch with Fran and Leila that day.'
+    d: 'Tell us your approximate arrival time days ahead and stay in touch with Fran that day.'
   }, {
     t: 'Arrival',
     d: 'Self check-in by default, from 15:00 and also at night. In person, from 15:00 to 19:00, if we agree it.'

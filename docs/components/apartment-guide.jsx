@@ -1659,7 +1659,6 @@ const GUIDE_SHARED = {
       members: [
         { name: 'Alex', role: 'Tu reserva', body: 'Gestiona tu reserva y todo lo relacionado con ella: fechas, pagos, contrato y cualquier cambio antes de llegar.' },
         { name: 'Fran', role: 'Tu estancia', body: 'Gestiona tu estancia una vez confirmada: cualquier imprevisto, recomendación o necesidad, desde antes de llegar para tenerlo todo preparado.' },
-        { name: 'Leila y Marina', role: 'Limpieza y recepción', body: 'Nuestro equipo de limpieza y recepción. Están pendientes de ti el día que llegas: te llaman para darte información y soporte. Si la llegada es presencial, te recibe Leila o alguien de su equipo, como Marina.' },
       ],
       pdNote: 'Si te interesa la historia completa: de dónde viene el nombre, por qué empezamos este proyecto, qué buscamos cuando viajamos nosotros, la contamos con detalle en la web:',
       pdLinkLabel: 'Por qué creamos Hestía',
@@ -1674,14 +1673,14 @@ const GUIDE_SHARED = {
       title: 'Comienza tu viaje hasta Hestía',
       arrivalNotice: {
         title: 'Imprescindible: dinos con días de antelación a qué hora llegas',
-        body: 'La llegada es autónoma por defecto y puedes entrar a partir de las 15:00, también después de las 19:00. La llegada presencial solo es posible entre las 15:00 y las 19:00 y si lo acordamos antes: avisa a Fran con antelación. Necesitamos tu hora aproximada de llegada con días de antelación, para tener el apartamento preparado para esa hora, y tu hora lo más exacta posible el mismo día. Si llegas de forma autónoma, no pasa nada si te retrasas, pero nos gusta estar pendientes de ti para saber cuándo llegas, llamarte y darte toda la información y el soporte que necesites. Si tu llegada es presencial y no sabemos tu hora exacta, no podemos garantizar que no tengas que esperar. Por eso es imprescindible que mantengas contacto con Fran y con Leila el día de la llegada.',
-        contacts: 'Fran: +34 654 138 251 · Leila: +34 642 69 82 05',
+        body: 'La llegada es autónoma por defecto y puedes entrar a partir de las 15:00, también después de las 19:00. La llegada presencial solo es posible entre las 15:00 y las 19:00 y si lo acordamos antes: avisa a Fran con antelación. Necesitamos tu hora aproximada de llegada con días de antelación, para tener el apartamento preparado para esa hora, y tu hora lo más exacta posible el mismo día. Si llegas de forma autónoma, no pasa nada si te retrasas, pero nos gusta estar pendientes de ti para saber cuándo llegas, llamarte y darte toda la información y el soporte que necesites. Si tu llegada es presencial y no sabemos tu hora exacta, no podemos garantizar que no tengas que esperar. Por eso es imprescindible que mantengas contacto con Fran el día de la llegada.',
+        contacts: 'Fran: +34 654 138 251',
       },
-      intro: 'Lo tienes todo cubierto: Fran te escribirá unos días antes de tu llegada para cerrar la hora y compartirte los detalles. Llegues como llegues: en avión, bus o coche propio, te mandamos las indicaciones exactas para llegar en coche hasta la puerta de Hestía y te acompañamos a distancia hasta que estés dentro. No tienes que preocuparte de nada, solo dile a Fran y a Leila a qué hora llegas.',
+      intro: 'Lo tienes todo cubierto: Fran te escribirá unos días antes de tu llegada para cerrar la hora y compartirte los detalles. Llegues como llegues: en avión, bus o coche propio, te mandamos las indicaciones exactas para llegar en coche hasta la puerta de Hestía y te acompañamos a distancia hasta que estés dentro. No tienes que preocuparte de nada, solo dile a Fran a qué hora llegas.',
       beforeTitle: 'Antes de tu llegada',
       beforeIntro: 'Cuanto antes hablemos, más fácil te lo ponemos. Con estos detalles resueltos, llegas sin pensar en nada.',
       beforeItems: [
-        'Dinos tu hora aproximada de llegada con días de antelación, para tener el apartamento listo a esa hora, y mantén contacto con Fran y con Leila el día de la llegada con tu hora lo más exacta posible: Fran te escribe unos días antes para cerrar los detalles.',
+        'Dinos tu hora aproximada de llegada con días de antelación, para tener el apartamento listo a esa hora, y mantén contacto con Fran el día de la llegada con tu hora lo más exacta posible: Fran te escribe unos días antes para cerrar los detalles.',
         'Cuéntanos cómo vienes (avión, autobús, tren o coche) y te mandamos las indicaciones exactas hasta la puerta.',
         '¿Vienes con mascota, bebé o necesitas algo concreto? Pídelo con antelación y lo dejamos listo.',
         'Tu llegada es autónoma por defecto: entras a tu ritmo desde las 15:00, también después de las 19:00. Si necesitas que te recibamos en persona, solo es posible entre las 15:00 y las 19:00: avisa a Fran con antelación.',
@@ -1715,7 +1714,7 @@ const GUIDE_SHARED = {
       modalitiesTitle: 'Dos modalidades de llegada',
       modalities: [
         { tag: 'Llegada autónoma', body: 'Es la llegada por defecto. Puedes entrar a partir de las 15:00, también después de las 19:00. Llegas y entras directamente, a tu ritmo, sin que nadie tenga que esperarte. Te pasamos por mensaje el código de la urbanización, el acceso a la caja-llaves y las instrucciones paso a paso. Si llegas tarde, no pasa nada.' },
-        { tag: 'Llegada presencial', body: 'Solo entre las 15:00 y las 19:00, y si lo acordamos antes: avisa a Fran con antelación. Te recibe Leila o alguien de su equipo, como Marina, te enseña la casa y te resuelve cualquier duda en el momento. Sin coste. Necesitamos tu hora exacta de llegada para planificarla.' },
+        { tag: 'Llegada presencial', body: 'Solo entre las 15:00 y las 19:00, y si lo acordamos antes: avisa a Fran con antelación. Te recibe alguien de nuestro equipo, te enseña la casa y te resuelve cualquier duda en el momento. Sin coste. Necesitamos tu hora exacta de llegada para planificarla.' },
       ],
       garageTitle: 'Plaza de garaje',
       garageIntro: 'Todos los apartamentos llevan plaza de garaje incluida en la urbanización Pueblo Salinas. La plaza que te corresponde según tu Hestía es:',
@@ -1909,14 +1908,14 @@ const GUIDE_SHARED = {
       title: 'Your journey to Hestía begins',
       arrivalNotice: {
         title: 'Essential: tell us days ahead when you will arrive',
-        body: 'Your arrival is self check-in by default and you can come in from 15:00, also after 19:00. In-person arrival is only possible between 15:00 and 19:00 and if we agree it beforehand: tell Fran in advance. We need your approximate arrival time days ahead, so we can have the apartment ready for that time, and your arrival time as exact as possible on the day itself. If you arrive on your own, it does not matter if you run late, but we like to keep an eye out for you so we know when you arrive, call you and give you all the information and support you need. If your arrival is in person and we do not know your exact time, we cannot guarantee that you will not have to wait. That is why it is essential that you stay in touch with Fran and Leila on the day of your arrival.',
-        contacts: 'Fran: +34 654 138 251 · Leila: +34 642 69 82 05',
+        body: 'Your arrival is self check-in by default and you can come in from 15:00, also after 19:00. In-person arrival is only possible between 15:00 and 19:00 and if we agree it beforehand: tell Fran in advance. We need your approximate arrival time days ahead, so we can have the apartment ready for that time, and your arrival time as exact as possible on the day itself. If you arrive on your own, it does not matter if you run late, but we like to keep an eye out for you so we know when you arrive, call you and give you all the information and support you need. If your arrival is in person and we do not know your exact time, we cannot guarantee that you will not have to wait. That is why it is essential that you stay in touch with Fran on the day of your arrival.',
+        contacts: 'Fran: +34 654 138 251',
       },
-      intro: 'You are covered: Fran will message you a few days before your arrival to settle the time and share the specifics. However you travel: by plane, bus or car, we send you exact directions to drive right to the front door and we are with you every step of the way until you are in. Nothing to worry about, just let Fran and Leila know what time you arrive.',
+      intro: 'You are covered: Fran will message you a few days before your arrival to settle the time and share the specifics. However you travel: by plane, bus or car, we send you exact directions to drive right to the front door and we are with you every step of the way until you are in. Nothing to worry about, just let Fran know what time you arrive.',
       beforeTitle: 'Before you arrive',
       beforeIntro: 'The sooner we talk, the easier we make it. With these details sorted, you arrive without a thing to think about.',
       beforeItems: [
-        'Tell us your approximate arrival time days ahead, so we have the apartment ready for that time, and stay in touch with Fran and Leila on the day of your arrival with your time as exact as possible: Fran writes to you a few days before to settle the details.',
+        'Tell us your approximate arrival time days ahead, so we have the apartment ready for that time, and stay in touch with Fran on the day of your arrival with your time as exact as possible: Fran writes to you a few days before to settle the details.',
         'Let us know how you are coming (plane, bus, train or car) and we send you the exact directions to the door.',
         'Travelling with a pet, a baby or need something specific? Ask in advance and we leave it ready.',
         'Your arrival is self check-in by default: you come in at your own pace from 15:00, also after 19:00. If you need to be greeted in person, that is only possible between 15:00 and 19:00: tell Fran in advance.',
@@ -1950,7 +1949,7 @@ const GUIDE_SHARED = {
       modalitiesTitle: 'Two check-in options',
       modalities: [
         { tag: 'Self check-in', body: 'This is the default. You can come in from 15:00, also after 19:00. You arrive and let yourself in, at your own pace, with nobody having to wait for you. We send you the gate code, the lockbox access and step-by-step instructions by message. If you arrive late, it does not matter.' },
-        { tag: 'In-person check-in', body: 'Only between 15:00 and 19:00, and if we agree it beforehand: tell Fran in advance. Leila or someone from her team, such as Marina, greets you, shows you around and answers anything on the spot. Free. We need your exact arrival time to plan it.' },
+        { tag: 'In-person check-in', body: 'Only between 15:00 and 19:00, and if we agree it beforehand: tell Fran in advance. Someone from our team greets you, shows you around and answers anything on the spot. Free. We need your exact arrival time to plan it.' },
       ],
       garageTitle: 'Garage spot',
       garageIntro: 'Every apartment comes with an included garage spot in the Pueblo Salinas complex. The spot assigned to your Hestía is:',
@@ -1973,7 +1972,6 @@ const GUIDE_SHARED = {
       members: [
         { name: 'Alex', role: 'Your booking', body: 'Handles your booking and everything related to it: dates, payment, contract and any change before you arrive.' },
         { name: 'Fran', role: 'Your stay', body: 'Handles your stay once confirmed: any hiccup, recommendation or need, from before you arrive so everything is ready.' },
-        { name: 'Leila and Marina', role: 'Cleaning & reception', body: 'Our cleaning and reception team. They keep an eye out for you on the day you arrive: they call you to give you information and support. If your arrival is in person, Leila or someone from her team, such as Marina, greets you.' },
       ],
       pdNote: 'If you would like the full story: where the name comes from, why we started this project, what we look for when we travel ourselves, we tell it in detail on the website:',
       pdLinkLabel: 'Why we created Hestía',
@@ -2281,7 +2279,7 @@ const GUIDE_BY_APT = {
         carText: 'Si conduces, llegas directamente a la puerta de Hestía. Te enviamos la mejor ruta según tu origen y la plaza de garaje cubierta exacta. No improvisas nada.',
         modalities: [
           { tag: 'Llegada autónoma', body: 'Es la llegada por defecto. Puedes entrar a partir de las 15:00, también después de las 19:00. Llegas y entras directamente, a tu ritmo, sin que nadie tenga que esperarte. Te pasamos por mensaje el acceso a la caja-llaves y las instrucciones paso a paso. Si llegas tarde, no pasa nada.' },
-          { tag: 'Llegada presencial', body: 'Solo entre las 15:00 y las 19:00, y si lo acordamos antes: avisa a Fran con antelación. Te recibe Leila o alguien de su equipo, como Marina, te enseña la casa y te resuelve cualquier duda en el momento. Sin coste. Necesitamos tu hora exacta de llegada para planificarla.' },
+          { tag: 'Llegada presencial', body: 'Solo entre las 15:00 y las 19:00, y si lo acordamos antes: avisa a Fran con antelación. Te recibe alguien de nuestro equipo, te enseña la casa y te resuelve cualquier duda en el momento. Sin coste. Necesitamos tu hora exacta de llegada para planificarla.' },
         ],
         garageIntro: 'Tu plaza de garaje en Hestía Thalassa es:',
       },
@@ -2327,7 +2325,7 @@ const GUIDE_BY_APT = {
         carText: 'If you drive, you arrive straight at Hestía\'s door. We send you the best route from your starting point and the exact covered garage spot. Nothing left to chance.',
         modalities: [
           { tag: 'Self check-in', body: 'This is the default. You can come in from 15:00, also after 19:00. You arrive and let yourself in, at your own pace, with nobody having to wait for you. We send you the lockbox access and step-by-step instructions by message. If you arrive late, it does not matter.' },
-          { tag: 'In-person check-in', body: 'Only between 15:00 and 19:00, and if we agree it beforehand: tell Fran in advance. Leila or someone from her team, such as Marina, greets you, shows you around and answers anything on the spot. Free. We need your exact arrival time to plan it.' },
+          { tag: 'In-person check-in', body: 'Only between 15:00 and 19:00, and if we agree it beforehand: tell Fran in advance. Someone from our team greets you, shows you around and answers anything on the spot. Free. We need your exact arrival time to plan it.' },
         ],
         garageIntro: 'Your garage spot at Hestía Thalassa is:',
       },
@@ -2391,7 +2389,7 @@ const GUIDE_BY_APT = {
         carText: 'Si conduces, llegas directamente a la puerta de Hestía. Te enviamos la mejor ruta según tu origen y la plaza de garaje cubierta exacta. No improvisas nada.',
         modalities: [
           { tag: 'Llegada autónoma', body: 'Es la llegada por defecto. Puedes entrar a partir de las 15:00, también después de las 19:00. Llegas y entras directamente, a tu ritmo, sin que nadie tenga que esperarte. Te pasamos por mensaje el acceso a la caja-llaves y las instrucciones paso a paso. Si llegas tarde, no pasa nada.' },
-          { tag: 'Llegada presencial', body: 'Solo entre las 15:00 y las 19:00, y si lo acordamos antes: avisa a Fran con antelación. Te recibe Leila o alguien de su equipo, como Marina, te enseña la casa y te resuelve cualquier duda en el momento. Sin coste. Necesitamos tu hora exacta de llegada para planificarla.' },
+          { tag: 'Llegada presencial', body: 'Solo entre las 15:00 y las 19:00, y si lo acordamos antes: avisa a Fran con antelación. Te recibe alguien de nuestro equipo, te enseña la casa y te resuelve cualquier duda en el momento. Sin coste. Necesitamos tu hora exacta de llegada para planificarla.' },
         ],
         garageIntro: 'Tu plaza de garaje en Hestía Salinas es:',
       },
@@ -2448,7 +2446,7 @@ const GUIDE_BY_APT = {
         carText: 'If you drive, you arrive straight at Hestía\'s door. We send you the best route from your starting point and the exact covered garage spot. Nothing left to chance.',
         modalities: [
           { tag: 'Self check-in', body: 'This is the default. You can come in from 15:00, also after 19:00. You arrive and let yourself in, at your own pace, with nobody having to wait for you. We send you the lockbox access and step-by-step instructions by message. If you arrive late, it does not matter.' },
-          { tag: 'In-person check-in', body: 'Only between 15:00 and 19:00, and if we agree it beforehand: tell Fran in advance. Leila or someone from her team, such as Marina, greets you, shows you around and answers anything on the spot. Free. We need your exact arrival time to plan it.' },
+          { tag: 'In-person check-in', body: 'Only between 15:00 and 19:00, and if we agree it beforehand: tell Fran in advance. Someone from our team greets you, shows you around and answers anything on the spot. Free. We need your exact arrival time to plan it.' },
         ],
         garageIntro: 'Your garage spot at Hestía Salinas is:',
       },
