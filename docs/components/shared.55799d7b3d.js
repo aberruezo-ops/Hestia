@@ -5642,7 +5642,7 @@ const useSectionGlow = () => {
   }, []);
 };
 
-// _calcLsTotal: tarifa larga estancia (≥29 noches, Sep–Jun).
+// _calcLsTotal: tarifa larga estancia (≥31 noches, Sep–Jun).
 // Pro-rata diario: base mensual / días del mes, día a día.
 // Noches de Navidad y Semana Santa: tarifa especial plana.
 const _calcLsTotal = (start, end, guests, withPets, aptId) => {
@@ -6109,7 +6109,7 @@ const DIRECT_PERKS = {
     icon: '🎁',
     stat: 'desde −{PCT}%',
     t: 'Precio cerrado para estancias largas.',
-    d: 'Mínimo 29 noches · septiembre a junio (no disponible en julio ni agosto). Desde {LS} €/mes, sin comisión, con contrato de arrendamiento firmado y trato 100 % directo.',
+    d: 'Mínimo 31 noches · septiembre a junio (no disponible en julio ni agosto). Desde {LS} €/mes, sin comisión, con contrato de arrendamiento firmado y trato 100 % directo.',
     link: {
       href: 'estancias-largas.html',
       label: 'Ver tarifas y disponibilidad →'
@@ -6174,7 +6174,7 @@ const DIRECT_PERKS = {
     icon: '🎁',
     stat: 'from −{PCT}%',
     t: 'A fixed price for long stays.',
-    d: 'Minimum 29 nights · September to June (not available July or August). From €{LS}/month, no commission, formal lease signed by both parties, 100% direct contact.',
+    d: 'Minimum 31 nights · September to June (not available July or August). From €{LS}/month, no commission, formal lease signed by both parties, 100% direct contact.',
     link: {
       href: 'estancias-largas.html',
       label: 'See rates and availability →'
@@ -6255,7 +6255,7 @@ const DIRECT_STEPS = {
     d: 'Firmas el contrato y pagas una señal de ~20 %. El resto, a la llegada.'
   }, {
     t: 'Tu hora de llegada',
-    d: 'Nos dices tu hora aproximada con días de antelación y mantienes contacto con Fran y con Leila ese día.'
+    d: 'Nos dices tu hora aproximada con días de antelación y mantienes contacto con Fran ese día.'
   }, {
     t: 'Llegada',
     d: 'Autónoma por defecto, desde las 15:00 y también de noche. Presencial, de 15:00 a 19:00, si lo acordamos.'
@@ -6274,7 +6274,7 @@ const DIRECT_STEPS = {
     d: 'You sign the contract and pay a ~20% deposit. The rest on arrival.'
   }, {
     t: 'Your arrival time',
-    d: 'Tell us your approximate arrival time days ahead and stay in touch with Fran and Leila that day.'
+    d: 'Tell us your approximate arrival time days ahead and stay in touch with Fran that day.'
   }, {
     t: 'Arrival',
     d: 'Self check-in by default, from 15:00 and also at night. In person, from 15:00 to 19:00, if we agree it.'

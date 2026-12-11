@@ -7,17 +7,17 @@
     "vm": {
       "name": "Hestía Vera Mar",
       "vft": "VFT/AL/01580",
-      "base": 88
+      "base": 97
     },
     "vt": {
       "name": "Hestía Vera Thalassa",
       "vft": "VFT/AL/05535",
-      "base": 85
+      "base": 94
     },
     "vs": {
       "name": "Hestía Vera Salinas",
       "vft": "VFT/AL/07056",
-      "base": 86
+      "base": 95
     }
   },
   "seasons": {
@@ -181,13 +181,13 @@
         "label": "−15 % a partir de 15 noches"
       },
       {
-        "minNights": 29,
+        "minNights": 31,
         "pct": 0.3,
         "excludeSeasons": [
           "alta",
           "critica"
         ],
-        "label": "−30 % a partir de 29 noches"
+        "label": "−30 % a partir de 31 noches"
       }
     ],
     "bridgeBumpsOneStep": true,
@@ -674,9 +674,9 @@
   },
   "longStayConfig": {
     "monthlyRates": {
-      "baja": 1490,
-      "media": 1590,
-      "alta": 1850
+      "baja": 1639,
+      "media": 1749,
+      "alta": 2035
     },
     "specialNightFlat": 80,
     "extraGuestPerMonth": 60,

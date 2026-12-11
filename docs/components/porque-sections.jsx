@@ -284,7 +284,7 @@ const PORQUE_GESTOS = {
     lede: 'En la antigua Grecia se honraba la llama antes de un viaje y al volver. Nosotros lo hacemos en tres momentos concretos.',
     items: [
       { t: 'Antes de llegar', d: 'La casa te espera preparada. Con días de antelación nos dices tu hora aproximada. La llegada es autónoma por defecto, y presencial, sin coste, si lo acordamos antes con Fran.' },
-      { t: 'Durante tu estancia', d: 'Alex, Fran y Leila estamos pendientes. Te acompañamos en todo momento, desde tu primer mensaje, y respondemos enseguida, de 9:00 a 22:00.' },
+      { t: 'Durante tu estancia', d: 'Alex y Fran estamos pendientes. Te acompañamos en todo momento, desde tu primer mensaje, y respondemos enseguida, de 9:00 a 22:00.' },
       { t: 'Después de irte', d: 'Dejas la casa como la encontraste y nos cuentas cómo te fue. Si quieres volver, reservas directo con nosotros.' },
     ],
   },
@@ -294,7 +294,7 @@ const PORQUE_GESTOS = {
     lede: 'In ancient Greece the flame was honoured before a journey and on returning. We do it at three concrete moments.',
     items: [
       { t: 'Before you arrive', d: 'The home is ready for you. Days ahead you tell us your approximate arrival time. Arrival is self check-in by default, and in person, at no cost, if we agree it beforehand with Fran.' },
-      { t: 'During your stay', d: 'Alex, Fran and Leila are on hand. We are with you every step of the way, from your very first message, and we reply right away, from 9:00 to 22:00.' },
+      { t: 'During your stay', d: 'Alex and Fran are on hand. We are with you every step of the way, from your very first message, and we reply right away, from 9:00 to 22:00.' },
       { t: 'After you leave', d: 'You leave the home as you found it and tell us how it went. If you want to come back, you book direct with us.' },
     ],
   },

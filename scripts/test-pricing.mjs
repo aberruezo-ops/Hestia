@@ -123,7 +123,7 @@ console.log('Invariantes de precio (fuente única _calcStay / prices.json)\n');
 }
 
 // INV-7 · estancia larga cotiza más barata por noche que la tarifa por noche
-// (tarifa mensual). El mínimo de 29 noches NO lo aplica el calculador
+// (tarifa mensual). El mínimo de 31 noches NO lo aplica el calculador
 // _calcLsTotal (es una calculadora pura), sino el gate isLsStay de la UI
 // [estancias-largas-page · reservas-page]; aquí solo verificamos el precio.
 if (typeof calcLs === 'function') {

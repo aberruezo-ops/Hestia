@@ -1545,7 +1545,7 @@ const IntelligenciaTab = ({ token, onNavigate }) => {
     }
 
     // Oportunidades por ocupación: cruza los huecos libres de los próximos
-    // 90 días con los tramos de estancia (7+ = −3%, 15+ = −15%, 29+ = mensual)
+    // 90 días con los tramos de estancia (7+ = −3%, 15+ = −15%, 31+ = mensual)
     // para decir qué duración llena cada hueco. No cambia precios: recomienda
     // qué activar y difundir. Los huecos de 6–10 noches quedan por encima del
     // rango que el bot de ofertas ya recalcula solo (2–5), así que no solapa.
@@ -1578,10 +1578,10 @@ const IntelligenciaTab = ({ token, onNavigate }) => {
       const bestLong = longRuns.sort((a, b) => b.n - a.n)[0];
       if (bestLong) {
         out.push({
-          sev: bestLong.n >= 29 ? 'alta' : 'media',
+          sev: bestLong.n >= 31 ? 'alta' : 'media',
           cat: 'Estancias',
           title: `${names[bestLong.id]}: ${bestLong.n} noches libres seguidas desde ${bestLong.start}`,
-          desc: `Hueco largo en temporada baja. Difunde la estancia de 15+ noches (−15%)${bestLong.n >= 29 ? ' o el formato mensual/teletrabajo' : ''}: llena temporada muerta sin tocar la tarifa por noche. Es tu diferenciador.`,
+          desc: `Hueco largo en temporada baja. Difunde la estancia de 15+ noches (−15%)${bestLong.n >= 31 ? ' o el formato mensual/teletrabajo' : ''}: llena temporada muerta sin tocar la tarifa por noche. Es tu diferenciador.`,
           tab: 'huecos',
         });
       }
@@ -7277,14 +7277,14 @@ const HC_APT    = {
 
 const BULK_PRESETS = [
   { label: 'Última hora (<30d)', icon: '⚡', cfg: { season: 'all', minN: '', maxN: '', maxDays: '30', type: 'discount', value: '20', lm: true,  onlyNew: true  } },
-  { label: 'Larga estancia baja (>28n)',  icon: '🌿', cfg: { season: 'baja',  minN: '29', maxN: '', maxDays: '', type: 'discount', value: '15', lm: false, onlyNew: false } },
-  { label: 'Larga estancia media (>28n)', icon: '🌤', cfg: { season: 'media', minN: '29', maxN: '', maxDays: '', type: 'discount', value: '10', lm: false, onlyNew: false } },
+  { label: 'Larga estancia baja (>30n)',  icon: '🌿', cfg: { season: 'baja',  minN: '31', maxN: '', maxDays: '', type: 'discount', value: '15', lm: false, onlyNew: false } },
+  { label: 'Larga estancia media (>30n)', icon: '🌤', cfg: { season: 'media', minN: '31', maxN: '', maxDays: '', type: 'discount', value: '10', lm: false, onlyNew: false } },
   { label: 'Alta urgente (<14d)',  icon: '🔥', cfg: { season: 'alta',  minN: '', maxN: '', maxDays: '14', type: 'discount', value: '10', lm: true,  onlyNew: true  } },
   { label: 'Crítica urgente (<7d)', icon: '🚨', cfg: { season: 'critica', minN: '', maxN: '', maxDays: '7', type: 'discount', value: '15', lm: true, onlyNew: true } },
 ];
 
 const _isLongStayGap = (gap) => {
-  if (gap.nights <= 28) return false;
+  if (gap.nights <= 30) return false;
   const m = parseInt(gap.start.slice(5, 7), 10);
   return m !== 7 && m !== 8;
 };
@@ -7311,7 +7311,7 @@ const _lsIsEasterNight = (ds, easterRanges) => {
 const _lsBreakdown = (start, end, lsCfg, aptSupp = 0) => {
   const specialFlat  = (lsCfg && lsCfg.specialNightFlat) || 80;
   const easterRanges = (lsCfg && lsCfg.easterRanges) || [];
-  const rates        = (lsCfg && lsCfg.monthlyRates) || { baja: 1490, media: 1590, alta: 1850 };
+  const rates        = (lsCfg && lsCfg.monthlyRates) || { baja: 1639, media: 1749, alta: 2035 };
   const supp         = Number(aptSupp) || 0;
   const MO_NAMES = ['','ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 
@@ -7359,10 +7359,10 @@ const _hcEffPrice = (base, ov) => {
 
 // Config panel for long-stay special night flat rate + Easter date ranges
 const LsCfgPanel = ({ lsCfg, open, setOpen, onSave, saving }) => {
-  const mr = lsCfg.monthlyRates || { baja: 1490, media: 1590, alta: 1850 };
-  const [rateBaja,   setRateBaja  ] = React.useState(String(mr.baja  || 1450));
-  const [rateMedia,  setRateMedia ] = React.useState(String(mr.media || 1590));
-  const [rateAlta,   setRateAlta  ] = React.useState(String(mr.alta  || 1790));
+  const mr = lsCfg.monthlyRates || { baja: 1639, media: 1749, alta: 2035 };
+  const [rateBaja,   setRateBaja  ] = React.useState(String(mr.baja  || 1639));
+  const [rateMedia,  setRateMedia ] = React.useState(String(mr.media || 1749));
+  const [rateAlta,   setRateAlta  ] = React.useState(String(mr.alta  || 2035));
   const [flat,       setFlat      ] = React.useState(String(lsCfg.specialNightFlat   || 80));
   const [extraGuest, setExtraGuest] = React.useState(String(lsCfg.extraGuestPerMonth || 60));
   const [petMonth,   setPetMonth  ] = React.useState(String(lsCfg.petPerMonth        || 50));
@@ -7375,10 +7375,10 @@ const LsCfgPanel = ({ lsCfg, open, setOpen, onSave, saving }) => {
   );
 
   React.useEffect(() => {
-    const r = lsCfg.monthlyRates || { baja: 1490, media: 1590, alta: 1850 };
-    setRateBaja(String(r.baja  || 1450));
-    setRateMedia(String(r.media || 1590));
-    setRateAlta(String(r.alta  || 1790));
+    const r = lsCfg.monthlyRates || { baja: 1639, media: 1749, alta: 2035 };
+    setRateBaja(String(r.baja  || 1639));
+    setRateMedia(String(r.media || 1749));
+    setRateAlta(String(r.alta  || 2035));
     setFlat(String(lsCfg.specialNightFlat   || 80));
     setExtraGuest(String(lsCfg.extraGuestPerMonth || 60));
     setPetMonth(String(lsCfg.petPerMonth        || 50));
@@ -7396,9 +7396,9 @@ const LsCfgPanel = ({ lsCfg, open, setOpen, onSave, saving }) => {
     }).filter(Boolean);
     onSave({
       monthlyRates: {
-        baja:  parseFloat(rateBaja)  || 1450,
-        media: parseFloat(rateMedia) || 1590,
-        alta:  parseFloat(rateAlta)  || 1790,
+        baja:  parseFloat(rateBaja)  || 1639,
+        media: parseFloat(rateMedia) || 1749,
+        alta:  parseFloat(rateAlta)  || 2035,
       },
       specialNightFlat:   parseFloat(flat)       || 80,
       extraGuestPerMonth: parseFloat(extraGuest) || 60,
@@ -8357,7 +8357,7 @@ const HuecosTab = ({ token, pricesData, onPricesUpdated }) => {
 
           <div className="ls-info">
             <div>
-              <strong>Estancias largas · más de 28 noches · septiembre – junio</strong><br/>
+              <strong>Estancias largas · más de 30 noches · septiembre – junio</strong><br/>
               <span className="ls-info-sub">Para teletrabajadores, negocios y personas que quieren vivir una temporada en Vera Playa. Sin julio ni agosto.</span>
             </div>
           </div>
@@ -8431,7 +8431,7 @@ const HuecosTab = ({ token, pricesData, onPricesUpdated }) => {
 
           {longStayCount === 0 && (
             <p className="pe-help" style={{ margin: '16px 0' }}>
-              No hay huecos de más de 28 noches en septiembre–junio actualmente.
+              No hay huecos de más de 30 noches en septiembre–junio actualmente.
             </p>
           )}
         </div>

@@ -28,8 +28,8 @@ Hestía es un sitio estático (GitHub Pages, sirviendo desde `docs/`) con:
 
 ### Estancias largas
 - **NO existen estancias largas con check-in en julio ni en agosto.** Solo de septiembre a junio. [estancias-largas-page · reservas-page `isLsStay` · sections-1 `_isLongStayGap` · shared `_calcLsTotal`]
-- **Mínimo 29 noches** para considerarse estancia larga. Por debajo, es estancia normal.
-- Tarifa **mensual desde `prices.json` → longStayConfig.monthlyRates** (hoy baja 1.490 · media 1.590 · alta 1.850 €/mes). NUNCA hardcodear el "desde X€/mes" (ni en HTML/meta/JSON-LD).
+- **Mínimo 31 noches** para considerarse estancia larga (decisión del propietario, dic 2026: hasta 30 noches la estancia lleva IVA). Por debajo, es estancia normal.
+- Tarifa **mensual desde `prices.json` → longStayConfig.monthlyRates** (hoy baja 1.639 · media 1.749 · alta 2.035 €/mes). NUNCA hardcodear el "desde X€/mes" (ni en HTML/meta/JSON-LD).
 - Noches de **Navidad (23 dic–6 ene)** y **Semana Santa** → tarifa plana `specialNightFlat` (hoy 80 €/noche), no la mensual prorrateada.
 - En el calendario, una fecha se bloquea **solo si los TRES apartamentos están ocupados** esa noche (basta uno libre para poder seleccionar).
 
@@ -49,7 +49,7 @@ Hestía es un sitio estático (GitHub Pages, sirviendo desde `docs/`) con:
 - **Salinas** (6 años): **el más grande, 87 m²** (`apartment-page.jsx` `area`). Piscina, pistas de pádel y tenis y grandes jardines con riachuelos. Sin gimnasio, sin sauna, sin "tres piscinas".
 - **Bañera en los tres.** Ninguno es "el único con bañera".
 - **Pádel y tenis** en Thalassa y Salinas (siempre juntos: "pistas de pádel y tenis"). Mar no tiene pistas.
-- **Llegada** (propietario, oct 2026): autónoma por defecto, desde las 15:00 y también después de las 19:00. La presencial (sin coste) solo es posible entre las 15:00 y las 19:00 y se acuerda antes con Fran. Se pide la hora aproximada con días de antelación, para tener el apartamento listo, y la más exacta posible el día de la llegada; Fran y Leila están pendientes para llamar y dar información y soporte. Con llegada autónoma no pasa nada si se retrasan; con presencial, sin hora exacta no se garantiza que no haya espera. Es imprescindible que mantengan contacto con Fran y con Leila ese día. Texto único: `_arrivalPolicy` (shared), usado en normas y contratos; el aviso destacado vive en la guía (`arrivalNotice`). Ya no existen los extras de "llegada presencial fuera de horario" (`lateCheckin23`/`lateCheckin00`): fuera de 15:00 a 19:00 la llegada es siempre autónoma.
+- **Llegada** (propietario, oct 2026): autónoma por defecto, desde las 15:00 y también después de las 19:00. La presencial (sin coste) solo es posible entre las 15:00 y las 19:00 y se acuerda antes con Fran. Se pide la hora aproximada con días de antelación, para tener el apartamento listo, y la más exacta posible el día de la llegada; Fran está pendiente para llamar y dar información y soporte. Con llegada autónoma no pasa nada si se retrasan; con presencial, sin hora exacta no se garantiza que no haya espera. Es imprescindible que mantengan contacto con Fran ese día. Texto único: `_arrivalPolicy` (shared), usado en normas y contratos; el aviso destacado vive en la guía (`arrivalNotice`). Ya no existen los extras de "llegada presencial fuera de horario" (`lateCheckin23`/`lateCheckin00`): fuera de 15:00 a 19:00 la llegada es siempre autónoma.
 - Alex y Fran **no viven en Vera Playa** (están unidos a Almería). No escribir "vivimos aquí".
 - **Entorno**: desde Mar se ven palmeras (no pinos ni eucaliptos); a la playa, 300–400 m; a Salinas la acompaña la **reserva de aves** de las Salinas de Puerto Rey (no "Parque Natural", "humedal protegido" ni "único en Europa"); fibra de **300 a 600 Mbps**; **630+ familias** han vivido Hestía desde 2016 (cifra del propietario, siempre esa).
 - **Reseñas**: nunca inventar ni reatribuir. Una cita destacada debe ser el texto literal de una reseña de `reviews.json` con su autor.

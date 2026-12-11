@@ -193,14 +193,14 @@ const PAGES = [
     id: 'invierno', slug: { es: 'invierno-en-vera-playa', en: 'winter-in-vera-playa' },
     es: {
       title: 'Invierno en Vera Playa: sol y estancia larga · Hestía',
-      desc: `Pasar el invierno en Vera Playa, Almería: máximas de ${wMax[0]} a ${wMax[1]}°C, 320 días de sol al año y estancias largas de septiembre a junio, desde 29 noches.`,
+      desc: `Pasar el invierno en Vera Playa, Almería: máximas de ${wMax[0]} a ${wMax[1]}°C, 320 días de sol al año y estancias largas de septiembre a junio, desde 31 noches.`,
       h1: 'Invierno en Vera Playa: sol y estancia larga',
       intro: `En diciembre, enero y febrero las máximas rondan los ${wMax[0]} a ${wMax[1]}°C y la costa de Almería sigue con unos 320 días de sol al año. Es la mejor época para quedarse un mes o toda una temporada.`,
       sections: [
         { h2: 'Cómo es el invierno aquí', p: [
           `Las mínimas rondan los ${wMin[0]} a ${wMin[1]}°C (media histórica orientativa de la costa de Almería). La playa larga y de arena fina se camina sin prisa, y los pueblos, las calas y el Cabo de Gata están a mano.`] },
         { h2: 'Estancias largas, de septiembre a junio', list: [
-          'Desde 29 noches, sin máximo.',
+          'Desde 31 noches, sin máximo.',
           'WiFi de fibra de 300 a 600 Mbps y mesa de trabajo bajo petición.',
           'Cocina completamente equipada, ropa de cama y toallas incluidas.',
           'Aire acondicionado y calefacción.',
@@ -213,7 +213,7 @@ const PAGES = [
       extra: { href: '/estancias-largas.html', es: 'Ver estancias largas', en: 'See long stays' },
       faqs: [
         ['¿Qué temperaturas hay en invierno?', `En diciembre, enero y febrero, máximas de ${wMax[0]} a ${wMax[1]}°C y mínimas de ${wMin[0]} a ${wMin[1]}°C, como media histórica orientativa.`],
-        ['¿Cuántas noches es el mínimo?', 'Desde 29 noches se considera estancia larga. No hay máximo.'],
+        ['¿Cuántas noches es el mínimo?', 'Desde 31 noches se considera estancia larga. No hay máximo.'],
         ['¿Hay estancias largas en verano?', 'No. Las estancias largas son de septiembre a junio.'],
         ['¿Se puede teletrabajar?', 'Sí: WiFi de fibra de 300 a 600 Mbps y mesa de trabajo bajo petición.'],
         ['¿Tienen calefacción?', 'Sí, aire acondicionado y calefacción.'],
@@ -221,14 +221,14 @@ const PAGES = [
     },
     en: {
       title: 'Winter in Vera Playa: sun and long stays · Hestía',
-      desc: `Spending winter in Vera Playa, Almería: highs of ${wMax[0]} to ${wMax[1]}°C, 320 days of sun a year and long stays from September to June, from 29 nights.`,
+      desc: `Spending winter in Vera Playa, Almería: highs of ${wMax[0]} to ${wMax[1]}°C, 320 days of sun a year and long stays from September to June, from 31 nights.`,
       h1: 'Winter in Vera Playa: sun and long stays',
       intro: `In December, January and February highs hover around ${wMax[0]} to ${wMax[1]}°C and the Almería coast still gets about 320 days of sun a year. It is the best time to stay a month or a whole season.`,
       sections: [
         { h2: 'What winter is like here', p: [
           `Lows hover around ${wMin[0]} to ${wMin[1]}°C (indicative historical average for the Almería coast). The long fine-sand beach is for slow walks, and villages, coves and Cabo de Gata are close.`] },
         { h2: 'Long stays, September to June', list: [
-          'From 29 nights, with no maximum.',
+          'From 31 nights, with no maximum.',
           'Fibre WiFi from 300 to 600 Mbps and a work table on request.',
           'Fully equipped kitchen, bed linen and towels included.',
           'Air conditioning and heating.',
@@ -241,7 +241,7 @@ const PAGES = [
       extra: { href: '/estancias-largas.html', es: 'Ver estancias largas', en: 'See long stays' },
       faqs: [
         ['What are winter temperatures like?', `In December, January and February, highs of ${wMax[0]} to ${wMax[1]}°C and lows of ${wMin[0]} to ${wMin[1]}°C, as an indicative historical average.`],
-        ['What is the minimum stay?', 'From 29 nights it counts as a long stay. There is no maximum.'],
+        ['What is the minimum stay?', 'From 31 nights it counts as a long stay. There is no maximum.'],
         ['Are there long stays in summer?', 'No. Long stays run from September to June.'],
         ['Can I work remotely?', 'Yes: fibre WiFi from 300 to 600 Mbps and a work table on request.'],
         ['Is there heating?', 'Yes, air conditioning and heating.'],

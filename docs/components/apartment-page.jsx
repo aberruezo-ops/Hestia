@@ -1195,7 +1195,7 @@ const AptPriceTeaser = ({ apt, lang }) => {
             return (
               <div className="apt-pt-row apt-pt-ls">
                 <span className="apt-pt-season">
-                  {lang === 'es' ? 'Estancia larga · +29 noches' : 'Long stay · 29+ nights'}
+                  {lang === 'es' ? 'Estancia larga · +31 noches' : 'Long stay · 31+ nights'}
                   <span className="apt-pt-ls-tag">Sep–Jun</span>
                 </span>
                 <span className="apt-pt-ls-price">

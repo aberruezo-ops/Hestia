@@ -319,7 +319,7 @@ directa en `main` sin preguntar** (decisión del propietario). La skill
 
 ## Modelo de negocio — Estancias largas
 
-Mínimo **29 noches**, con entrada de septiembre a junio (nunca julio ni agosto).
+Mínimo **31 noches**, con entrada de septiembre a junio (nunca julio ni agosto).
 
 Las tarifas mensuales y la tarifa plana de noches especiales (Navidad 23 dic–6 ene,
 Semana Santa) salen SIEMPRE de `docs/data/prices.json` → `longStayConfig`. No las

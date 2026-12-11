@@ -211,7 +211,7 @@ const LsInfoBlock = ({
     className: "rf-ls-info-head"
   }, /*#__PURE__*/React.createElement("span", {
     className: "rf-ls-info-badge"
-  }, es ? 'Estancia larga · 29+ noches' : 'Long stay · 29+ nights'), /*#__PURE__*/React.createElement("span", {
+  }, es ? 'Estancia larga · 31+ noches' : 'Long stay · 31+ nights'), /*#__PURE__*/React.createElement("span", {
     className: "rf-ls-info-title"
   }, es ? 'Se aplica tarifa mensual especial' : 'Special monthly rate applies')), /*#__PURE__*/React.createElement("ul", {
     className: "rf-ls-conditions"
@@ -259,7 +259,7 @@ const PricePreview = ({
     className: "price-avg-night"
   }, lang === 'es' ? 'tarifa mensual' : 'monthly rate') : /*#__PURE__*/React.createElement("span", {
     className: "price-avg-night"
-  }, fmt(grandAvg), lang === 'es' ? '/noche' : '/night')), /*#__PURE__*/React.createElement("div", {
+  }, fmt(grandAvg), lang === 'es' ? '/noche · IVA incluido' : '/night · VAT included')), /*#__PURE__*/React.createElement("div", {
     className: "price-right-col"
   }, /*#__PURE__*/React.createElement("div", {
     className: "price-guarantee-badge"
@@ -780,8 +780,8 @@ const ReservasForm = ({
   const extrasCount = Object.values(extrasSel).filter(v => v > 0).length;
   const blocked = avail && avail[apt] ? avail[apt].blocked : null;
   const isAvailable = step1Complete && availLoaded ? _resAvail(checkin, checkout, blocked) : null;
-  // Larga estancia: ≥29 noches, no julio ni agosto
-  const isLsStay = nightsSelected > 28 && (() => {
+  // Larga estancia: ≥31 noches, no julio ni agosto
+  const isLsStay = nightsSelected > 30 && (() => {
     const m = checkin ? parseInt(checkin.slice(5, 7), 10) : 0;
     return m !== 7 && m !== 8;
   })();

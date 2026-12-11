@@ -3020,7 +3020,7 @@ const useSectionGlow = () => {
   }, []);
 };
 
-// _calcLsTotal: tarifa larga estancia (≥29 noches, Sep–Jun).
+// _calcLsTotal: tarifa larga estancia (≥31 noches, Sep–Jun).
 // Pro-rata diario: base mensual / días del mes, día a día.
 // Noches de Navidad y Semana Santa: tarifa especial plana.
 const _calcLsTotal = (start, end, guests, withPets, aptId) => {
@@ -3258,7 +3258,7 @@ const DIRECT_PERKS = {
     { id:'respuesta', icon:'⏱',  stat:'Enseguida', t:'Respuesta humana, no un bot.',                    d:'Hablas directamente con Alex o Fran. Respondemos enseguida, de 9:00 a 22:00, y normalmente en minutos.' },
     { id:'cancel',    icon:'🔓', stat:'✓',       t:'Cancelación gratuita hasta 30 días antes.',        d:'Más de 30 días, devolución completa de la señal; de 14 a 30 días, el 50 %. Sin formularios eternos, sin sanciones ocultas.' },
     { id:'pago',      icon:'💳', stat:'✓',       t:'Pago seguro y directo.',                         d:'Sin pre-autorizaciones que bloqueen tu tarjeta. Señal de ~20% al firmar y el resto a la llegada. Pago directo, sin intermediarios.' },
-    { id:'descuento', icon:'🎁', stat:'desde −{PCT}%', t:'Precio cerrado para estancias largas.',             d:'Mínimo 29 noches · septiembre a junio (no disponible en julio ni agosto). Desde {LS} €/mes, sin comisión, con contrato de arrendamiento firmado y trato 100 % directo.', link: { href: 'estancias-largas.html', label: 'Ver tarifas y disponibilidad →' } },
+    { id:'descuento', icon:'🎁', stat:'desde −{PCT}%', t:'Precio cerrado para estancias largas.',             d:'Mínimo 31 noches · septiembre a junio (no disponible en julio ni agosto). Desde {LS} €/mes, sin comisión, con contrato de arrendamiento firmado y trato 100 % directo.', link: { href: 'estancias-largas.html', label: 'Ver tarifas y disponibilidad →' } },
     { id:'guia',      icon:'🗝',  stat:'24/7',   t:'Guía privada y trato cercano.',                   d:'Alex y Fran te preparan la llegada, te acompañan toda la estancia (recomendaciones, restaurantes, calas, rutas e instrucciones de Hestía) y te echan una mano también a la salida si hace falta. Siempre a un mensaje.' },
     { id:'aliados',   icon:'🤝', stat:'10%',     t:'Descuentos con proveedores locales.',             d:'Acabamos de empezar esta iniciativa: de momento, un 10 % en Lunar Cable Park. La lista está en tu guía privada y la iremos ampliando con más proveedores de la zona.' },
     { id:'mascotas',  icon:'🐾', stat:'3/3',     t:'Mascotas bienvenidas.',                           d:'En los tres. Petición previa y un pequeño suplemento, sin tarifas abusivas ni vetos.' },
@@ -3270,7 +3270,7 @@ const DIRECT_PERKS = {
     { id:'respuesta', icon:'⏱',  stat:'Right away', t:'Human reply, not a bot.',                         d:'You talk directly to Alex or Fran. We reply right away, 9:00 to 22:00, and usually within minutes.' },
     { id:'cancel',    icon:'🔓', stat:'✓',       t:'Free cancellation up to 30 days before.',          d:'Over 30 days, full refund of the deposit; 14 to 30 days, 50%. No endless forms, no hidden penalties.' },
     { id:'pago',      icon:'💳', stat:'✓',       t:'Safe, direct payment.',                            d:'No pre-authorisations blocking your card. ~20% deposit when you sign and the balance on arrival. Direct payment, no middleman.' },
-    { id:'descuento', icon:'🎁', stat:'from −{PCT}%', t:'A fixed price for long stays.',                   d:'Minimum 29 nights · September to June (not available July or August). From €{LS}/month, no commission, formal lease signed by both parties, 100% direct contact.', link: { href: 'estancias-largas.html', label: 'See rates and availability →' } },
+    { id:'descuento', icon:'🎁', stat:'from −{PCT}%', t:'A fixed price for long stays.',                   d:'Minimum 31 nights · September to June (not available July or August). From €{LS}/month, no commission, formal lease signed by both parties, 100% direct contact.', link: { href: 'estancias-largas.html', label: 'See rates and availability →' } },
     { id:'guia',      icon:'🗝',  stat:'24/7',   t:'Private guide, personal care.',                   d:'Alex & Fran set up your arrival, stay with you all through the trip (recommendations, restaurants, coves, routes and Hestía instructions) and give you a hand at check-out too if needed. Always one message away.' },
     { id:'aliados',   icon:'🤝', stat:'10%',     t:'Discounts with local providers.',                 d:'We just started this: for now, 10% at Lunar Cable Park. The full list is in your private guide, and we will keep adding more local providers over time.' },
     { id:'mascotas',  icon:'🐾', stat:'3/3',     t:'Pets welcome.',                                   d:'In all three Hestías. On request and with a small supplement: no abusive fees, no blanket bans.' },
@@ -3304,7 +3304,7 @@ const DIRECT_STEPS = {
     { t: 'Pides la reserva',   d: 'Se la pides directamente a Alex y a Fran, con 0 % comisiones.' },
     { t: 'Te respondemos',     d: 'Respondemos enseguida, normalmente en minutos, de 9:00 a 22:00.' },
     { t: 'Contrato y señal',   d: 'Firmas el contrato y pagas una señal de ~20 %. El resto, a la llegada.' },
-    { t: 'Tu hora de llegada', d: 'Nos dices tu hora aproximada con días de antelación y mantienes contacto con Fran y con Leila ese día.' },
+    { t: 'Tu hora de llegada', d: 'Nos dices tu hora aproximada con días de antelación y mantienes contacto con Fran ese día.' },
     { t: 'Llegada',            d: 'Autónoma por defecto, desde las 15:00 y también de noche. Presencial, de 15:00 a 19:00, si lo acordamos.' },
   ],
   en: [
@@ -3312,7 +3312,7 @@ const DIRECT_STEPS = {
     { t: 'Request your booking', d: 'You send it straight to Alex and Fran, with 0% commission.' },
     { t: 'We reply',            d: 'We reply right away, usually within minutes, from 9:00 to 22:00.' },
     { t: 'Contract and deposit', d: 'You sign the contract and pay a ~20% deposit. The rest on arrival.' },
-    { t: 'Your arrival time',   d: 'Tell us your approximate arrival time days ahead and stay in touch with Fran and Leila that day.' },
+    { t: 'Your arrival time',   d: 'Tell us your approximate arrival time days ahead and stay in touch with Fran that day.' },
     { t: 'Arrival',             d: 'Self check-in by default, from 15:00 and also at night. In person, from 15:00 to 19:00, if we agree it.' },
   ],
 };

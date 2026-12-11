@@ -107,11 +107,11 @@ const autoDiscount = (season, daysUntil) => {
 };
 
 // ── AUTO-TROCEO de huecos largos (6+ noches) en piezas de 3–5 noches ─────────
-// No aplica a huecos que podrían ser estancia larga (≥29 noches con check-in
+// No aplica a huecos que podrían ser estancia larga (≥31 noches con check-in
 // fuera de julio/agosto): esos se dejan enteros. Respeta los trozos que ya
 // estén puestos a mano; los suyos (gapSplitsAuto) los regenera cada vez.
 const splitsBefore = JSON.stringify(gapSplits);
-const LS_MIN = 29;
+const LS_MIN = 31;
 const isLsGap = (g) => g.nights >= LS_MIN && ![7, 8].includes(Number(g.start.slice(5, 7)));
 const splitSizes = (N) => {
   const k = Math.min(Math.floor(N / 3), Math.max(Math.ceil(N / 5), Math.round(N / 4)));

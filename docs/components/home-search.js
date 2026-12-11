@@ -442,8 +442,8 @@ const HsResultCard = ({
   const aptName = apt.name;
   // Precio base sin extras (sin mascota), el detalle se ve en /reservas.
   const calc = checkin && checkout && checkout > checkin ? _calcStay(checkin, checkout, apt.id, false, parseInt(guests, 10) || null) : null;
-  // Larga estancia: ≥29 noches, no julio ni agosto
-  const isLsStay = nights > 28 && checkin && +checkin.slice(5, 7) !== 7 && +checkin.slice(5, 7) !== 8;
+  // Larga estancia: ≥31 noches, no julio ni agosto
+  const isLsStay = nights > 30 && checkin && +checkin.slice(5, 7) !== 7 && +checkin.slice(5, 7) !== 8;
   const lsCalc = isLsStay ? _calcLsTotal(checkin, checkout, parseInt(guests, 10) || 1, false, apt.id) : null;
   const fmt = n => new Intl.NumberFormat(lang === 'es' ? 'es-ES' : 'en-GB').format(n) + ' €';
 
@@ -495,7 +495,7 @@ const HsResultCard = ({
     format: fmt
   }), /*#__PURE__*/React.createElement("span", {
     className: "hs-pb-avg"
-  }, isLsStay && lsCalc ? lang === 'es' ? 'tarifa mensual' : 'monthly rate' : `${fmt(calc.avgPerNight)}${lang === 'es' ? '/noche' : '/night'}`)), /*#__PURE__*/React.createElement("div", {
+  }, isLsStay && lsCalc ? lang === 'es' ? 'tarifa mensual' : 'monthly rate' : `${fmt(calc.avgPerNight)}${lang === 'es' ? '/noche · IVA incluido' : '/night · VAT included'}`)), /*#__PURE__*/React.createElement("div", {
     className: "hs-pb-right"
   }, /*#__PURE__*/React.createElement("div", {
     className: "price-guarantee-badge"
@@ -643,9 +643,9 @@ const HomeSearch = ({
         available: _hsAvail(checkin, checkout, blocked)
       };
     });
-    // Detect long-stay searches (>28 nights, not Jul/Aug)
+    // Detect long-stay searches (>30 nights, not Jul/Aug)
     const cinMonth = checkin ? parseInt(checkin.slice(5, 7), 10) : 0;
-    res._isLongStay = nights > 28 && cinMonth !== 7 && cinMonth !== 8;
+    res._isLongStay = nights > 30 && cinMonth !== 7 && cinMonth !== 8;
     setResults(res);
     window.dispatchEvent(new CustomEvent('hs-results-change', {
       detail: true

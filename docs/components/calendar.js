@@ -158,7 +158,7 @@ const RequestPanel = ({
     format: fmt
   }), /*#__PURE__*/React.createElement("span", {
     className: "price-avg-night"
-  }, fmt(calc.avgPerNight), lang === 'es' ? '/noche' : '/night')), /*#__PURE__*/React.createElement("div", {
+  }, fmt(calc.avgPerNight), lang === 'es' ? '/noche · IVA incluido' : '/night · VAT included')), /*#__PURE__*/React.createElement("div", {
     className: "price-right-col"
   }, /*#__PURE__*/React.createElement("div", {
     className: "price-guarantee-badge"
