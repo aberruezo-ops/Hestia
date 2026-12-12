@@ -123,6 +123,13 @@
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
     },
+    "grow-business": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "f15780264c5116b273ca5c49d9ad810a552f80aef46b1c707660f0452ed5a193",
+      "skillPath": "grow-business/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
     "hundred-million-offers": {
       "commit": "436074a61568d7805e94607bdedec4a73784a6da",
       "computedHash": "f0245fb5d2fecbbd8978719ae96b387ccb44e4a111d276f52901617fb4f8372d",
