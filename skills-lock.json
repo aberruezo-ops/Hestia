@@ -109,6 +109,13 @@
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
     },
+    "hundred-million-offers": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "f0245fb5d2fecbbd8978719ae96b387ccb44e4a111d276f52901617fb4f8372d",
+      "skillPath": "hundred-million-offers/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
     "hyperframes": {
       "computedHash": "7356bfdad486317d5acc67a29834242fa2f85a652ffae1f530cf9cc6d39e067e",
       "skillPath": "skills/hyperframes/SKILL.md",
