@@ -36,10 +36,24 @@
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
     },
+    "cold-start-problem": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "b31b6290856cb3523d6d75365cf04a4bec1fc9de63f6b03b8edb6b02d168644f",
+      "skillPath": "cold-start-problem/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
     "contagious": {
       "commit": "436074a61568d7805e94607bdedec4a73784a6da",
       "computedHash": "9ccfafff086d3711e604fac846cf0044a0465164dec79e04751157e7a2d61480",
       "skillPath": "contagious/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "crossing-the-chasm": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "d86fffb37388a5e1875593bbd9a5ff068b75fe26af8b997de75a687146890e86",
+      "skillPath": "crossing-the-chasm/SKILL.md",
       "source": "wondelai/skills",
       "sourceType": "github"
     },
@@ -183,6 +197,13 @@
       "source": "wondelai/skills",
       "sourceType": "github"
     },
+    "lean-analytics": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "8711419143856a53280af497a99489c3df1ce2d18ce0706786885868175ab538",
+      "skillPath": "lean-analytics/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
     "media-use": {
       "computedHash": "0a0edbf7414bf5e6a145f5eafd1dc312c6522c52c5211072f50265b83e116404",
       "skillPath": "skills/media-use/SKILL.md",
@@ -205,6 +226,20 @@
       "computedHash": "",
       "skillPath": "skills/music-to-video/SKILL.md",
       "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "negotiation": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "ea21ae75dc157c52c0559f0f22257a57ebe8c619eec4c3bd38ef569193c13503",
+      "skillPath": "negotiation/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "one-page-marketing": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "7462ab1df6dd7354675eb2b752f934c273e0b5c8f62a24beb911a87c27404e38",
+      "skillPath": "one-page-marketing/SKILL.md",
+      "source": "wondelai/skills",
       "sourceType": "github"
     },
     "oversized-cursor": {
