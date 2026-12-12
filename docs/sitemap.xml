@@ -1928,7 +1928,7 @@
   <!-- landings:start -->
   <url>
     <loc>https://www.hestiayourhome.com/vera-playa/apartamentos-con-mascotas/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/vera-playa/apartamentos-con-mascotas/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/vera-playa/en/pet-friendly-apartments/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/vera-playa/apartamentos-con-mascotas/"/>
@@ -1938,7 +1938,7 @@
 
   <url>
     <loc>https://www.hestiayourhome.com/vera-playa/apartamentos-cerca-de-la-playa/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/vera-playa/apartamentos-cerca-de-la-playa/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/vera-playa/en/apartments-near-the-beach/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/vera-playa/apartamentos-cerca-de-la-playa/"/>
@@ -1948,7 +1948,7 @@
 
   <url>
     <loc>https://www.hestiayourhome.com/vera-playa/apartamentos-con-piscina/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/vera-playa/apartamentos-con-piscina/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/vera-playa/en/apartments-with-pool/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/vera-playa/apartamentos-con-piscina/"/>
@@ -1958,7 +1958,7 @@
 
   <url>
     <loc>https://www.hestiayourhome.com/vera-playa/invierno-en-vera-playa/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/vera-playa/invierno-en-vera-playa/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/vera-playa/en/winter-in-vera-playa/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/vera-playa/invierno-en-vera-playa/"/>
@@ -1967,8 +1967,48 @@
   </url>
 
   <url>
+    <loc>https://www.hestiayourhome.com/vera-playa/teletrabajo-en-vera-playa/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/vera-playa/teletrabajo-en-vera-playa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/vera-playa/en/remote-work-in-vera-playa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/vera-playa/teletrabajo-en-vera-playa/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/vera-playa/apartamentos-para-familias/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/vera-playa/apartamentos-para-familias/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/vera-playa/en/family-apartments/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/vera-playa/apartamentos-para-familias/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/vera-playa/apartamentos-con-padel-y-tenis/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/vera-playa/apartamentos-con-padel-y-tenis/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/vera-playa/en/apartments-with-padel-and-tennis/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/vera-playa/apartamentos-con-padel-y-tenis/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/vera-playa/vera-playa-en-primavera-y-otono/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/vera-playa/vera-playa-en-primavera-y-otono/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/vera-playa/en/vera-playa-in-spring-and-autumn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/vera-playa/vera-playa-en-primavera-y-otono/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://www.hestiayourhome.com/vera-playa/en/pet-friendly-apartments/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/vera-playa/apartamentos-con-mascotas/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/vera-playa/en/pet-friendly-apartments/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/vera-playa/apartamentos-con-mascotas/"/>
@@ -1978,7 +2018,7 @@
 
   <url>
     <loc>https://www.hestiayourhome.com/vera-playa/en/apartments-near-the-beach/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/vera-playa/apartamentos-cerca-de-la-playa/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/vera-playa/en/apartments-near-the-beach/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/vera-playa/apartamentos-cerca-de-la-playa/"/>
@@ -1988,7 +2028,7 @@
 
   <url>
     <loc>https://www.hestiayourhome.com/vera-playa/en/apartments-with-pool/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/vera-playa/apartamentos-con-piscina/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/vera-playa/en/apartments-with-pool/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/vera-playa/apartamentos-con-piscina/"/>
@@ -1998,10 +2038,50 @@
 
   <url>
     <loc>https://www.hestiayourhome.com/vera-playa/en/winter-in-vera-playa/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/vera-playa/invierno-en-vera-playa/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/vera-playa/en/winter-in-vera-playa/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/vera-playa/invierno-en-vera-playa/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/vera-playa/en/remote-work-in-vera-playa/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/vera-playa/teletrabajo-en-vera-playa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/vera-playa/en/remote-work-in-vera-playa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/vera-playa/teletrabajo-en-vera-playa/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/vera-playa/en/family-apartments/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/vera-playa/apartamentos-para-familias/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/vera-playa/en/family-apartments/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/vera-playa/apartamentos-para-familias/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/vera-playa/en/apartments-with-padel-and-tennis/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/vera-playa/apartamentos-con-padel-y-tenis/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/vera-playa/en/apartments-with-padel-and-tennis/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/vera-playa/apartamentos-con-padel-y-tenis/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/vera-playa/en/vera-playa-in-spring-and-autumn/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/vera-playa/vera-playa-en-primavera-y-otono/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/vera-playa/en/vera-playa-in-spring-and-autumn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/vera-playa/vera-playa-en-primavera-y-otono/"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

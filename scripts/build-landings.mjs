@@ -2,7 +2,7 @@
  * build-landings.mjs
  *
  * Páginas de destino estáticas para búsquedas concretas (mascotas, cerca de la
- * playa, piscina, invierno), en español e inglés, con FAQ en JSON-LD:
+ * playa, piscina, invierno, teletrabajo, familias, pádel y tenis, primavera y otoño), en español e inglés, con FAQ en JSON-LD:
  *
  *   /vera-playa/<slug>/        ·  /vera-playa/en/<slug>/
  *
@@ -33,6 +33,11 @@ const PET = prices.rules.petPerNight, PET_MAX = prices.rules.petMax;
 const winter = [12, 1, 2].map(m => climate.months.find(c => c.m === m));
 const wMax = [Math.min(...winter.map(c => c.max)), Math.max(...winter.map(c => c.max))];
 const wMin = [Math.min(...winter.map(c => c.min)), Math.max(...winter.map(c => c.min))];
+
+const spr = [5, 9, 10].map(m => climate.months.find(c => c.m === m));
+const sprMax = [Math.min(...spr.map(c => c.max)), Math.max(...spr.map(c => c.max))];
+const sprMin = [Math.min(...spr.map(c => c.min)), Math.max(...spr.map(c => c.min))];
+const sumMax = Math.max(...[7, 8].map(m => climate.months.find(c => c.m === m).max)) + '°C';
 
 const C = { vm: '#0B7D5E', vt: '#B86A3C', vs: '#B08A24' };
 const APT = {
@@ -245,6 +250,210 @@ const PAGES = [
         ['Are there long stays in summer?', 'No. Long stays run from September to June.'],
         ['Can I work remotely?', 'Yes: fibre WiFi from 300 to 600 Mbps and a work table on request.'],
         ['Is there heating?', 'Yes, air conditioning and heating.'],
+      ],
+    },
+  },
+  {
+    id: 'teletrabajo', slug: { es: 'teletrabajo-en-vera-playa', en: 'remote-work-in-vera-playa' },
+    es: {
+      title: 'Teletrabajo en Vera Playa: apartamento con fibra · Hestía',
+      desc: 'Teletrabaja desde la costa de Almería: fibra de 300 a 600 Mbps, mesa de trabajo bajo petición y estancias largas de septiembre a junio, desde 31 noches.',
+      h1: 'Teletrabajo en Vera Playa',
+      intro: 'Trabajar con el Mediterráneo cerca es posible. Los tres Hestía tienen WiFi de fibra de 300 a 600 Mbps y están pensados para quedarse semanas o meses, de septiembre a junio.',
+      sections: [
+        { h2: 'Lo que necesitas para trabajar', list: [
+          'WiFi de fibra de 300 a 600 Mbps.',
+          'Mesa de trabajo bajo petición.',
+          'Cocina completamente equipada, con lavavajillas y lavadora.',
+          'Aire acondicionado y calefacción para trabajar cómodo todo el año.',
+          'Smart TV con streaming para desconectar al acabar.'] },
+        { h2: 'Para quedarte semanas o meses', p: [
+          'Las estancias largas empiezan en 31 noches, sin máximo, y están disponibles de septiembre a junio. Se firma contrato, con señal de ~20% al firmar y el resto a la llegada.',
+          'La tarifa mensual depende de las fechas y del apartamento: la tienes en la página de estancias largas y te la cerramos por escrito enseguida, de 9:00 a 22:00.'] },
+        { h2: 'Después del trabajo', p: [
+          'La playa de Vera, larga y de arena fina, queda a 300–400 m de Hestía Mar. En Thalassa y Salinas tienes pistas de pádel y tenis, y en Thalassa el SPA comunitario con piscina climatizada, jacuzzi y sauna, que abre en otoño, invierno y primavera.'] },
+      ],
+      apts: { mar: 'El más cercano a la playa, con terraza esquinera de 20 m² para las pausas.', thalassa: 'El ático, con terraza delantera de 18 m², terraza trasera y SPA comunitario abierto en invierno.', salinas: 'El más grande de los tres, con 87 m² y dos terrazas.' },
+      extra: { href: '/estancias-largas.html', es: 'Ver estancias largas', en: 'See long stays' },
+      faqs: [
+        ['¿Qué velocidad de internet hay?', 'WiFi de fibra de 300 a 600 Mbps en los tres Hestía.'],
+        ['¿Hay mesa de trabajo?', 'Sí, bajo petición. Pídela al reservar.'],
+        ['¿Cuántas noches hay que reservar?', 'Desde 31 noches se considera estancia larga. No hay máximo.'],
+        ['¿Se puede teletrabajar en verano?', 'Las estancias largas son de septiembre a junio. En julio y agosto se reserva como estancia normal.'],
+        ['¿Cómo se paga una estancia larga?', 'Con contrato, señal de ~20% al firmar y el resto a la llegada.'],
+      ],
+    },
+    en: {
+      title: 'Remote work in Vera Playa: apartments with fibre · Hestía',
+      desc: 'Work remotely from the Almería coast: fibre from 300 to 600 Mbps, a work table on request and long stays from September to June, from 31 nights.',
+      h1: 'Remote work in Vera Playa',
+      intro: 'Working with the Mediterranean close by is possible. All three Hestías have fibre WiFi from 300 to 600 Mbps and are set up for weeks or months, from September to June.',
+      sections: [
+        { h2: 'What you need to work', list: [
+          'Fibre WiFi from 300 to 600 Mbps.',
+          'Work table on request.',
+          'Fully equipped kitchen, with dishwasher and washing machine.',
+          'Air conditioning and heating so you can work comfortably all year.',
+          'Smart TV with streaming to switch off afterwards.'] },
+        { h2: 'For weeks or months', p: [
+          'Long stays start at 31 nights, with no maximum, and run from September to June. There is a contract, with a ~20% deposit on signing and the rest on arrival.',
+          'The monthly rate depends on your dates and the apartment: you will find it on the long stays page and we confirm it in writing right away, from 9:00 to 22:00.'] },
+        { h2: 'After work', p: [
+          'Vera beach, long and fine-sanded, is 300–400 m from Hestía Mar. Thalassa and Salinas have padel and tennis courts, and Thalassa has the shared spa with heated pool, jacuzzi and sauna, open in autumn, winter and spring.'] },
+      ],
+      apts: { mar: 'The closest to the beach, with a 20 m² corner terrace for breaks.', thalassa: 'The penthouse, with an 18 m² front terrace, a rear terrace and a shared spa open in winter.', salinas: 'The largest of the three, at 87 m², with two terraces.' },
+      extra: { href: '/estancias-largas.html', es: 'Ver estancias largas', en: 'See long stays' },
+      faqs: [
+        ['What internet speed is there?', 'Fibre WiFi from 300 to 600 Mbps in all three Hestías.'],
+        ['Is there a work table?', 'Yes, on request. Ask when you book.'],
+        ['How many nights do I need to book?', 'From 31 nights it counts as a long stay. There is no maximum.'],
+        ['Can I work remotely in summer?', 'Long stays run from September to June. In July and August you book as a normal stay.'],
+        ['How do I pay for a long stay?', 'With a contract, a ~20% deposit on signing and the rest on arrival.'],
+      ],
+    },
+  },
+  {
+    id: 'familias', slug: { es: 'apartamentos-para-familias', en: 'family-apartments' },
+    es: {
+      title: 'Apartamentos para familias en Vera Playa · Hestía',
+      desc: 'Apartamentos para familias en Vera Playa: hasta 6 personas y bebé, 2 habitaciones y 2 baños, piscina comunitaria, cuna y trona en Mar y Salinas. Reserva directa.',
+      h1: 'Apartamentos para familias en Vera Playa',
+      intro: 'Los tres Hestía tienen 2 habitaciones, 2 baños y capacidad para hasta 6 personas más un bebé, con cocina equipada y piscina comunitaria.',
+      sections: [
+        { h2: 'Pensado para ir con niños', list: [
+          'Hasta 6 personas y bebé en cada apartamento, con 2 habitaciones y 2 baños.',
+          'Cuna y trona en Hestía Mar y Hestía Salinas.',
+          'Parque infantil comunitario en Hestía Mar, junto a la piscina y el jacuzzi.',
+          'Cocina completa con lavavajillas y lavadora, para las comidas y la ropa de cada día.',
+          'Aire acondicionado y Smart TV con streaming.'] },
+        { h2: 'Playa y piscina', p: [
+          'Hestía Mar está a 300–400 m de la playa, unos cinco minutos a pie. Los tres tienen piscina comunitaria, y Thalassa dos piscinas exteriores y jardines.',
+          'Si viajáis con perro o gato, también son bienvenidos con petición previa.'] },
+      ],
+      apts: { mar: 'El más cercano a la playa, con parque infantil comunitario, cuna y trona.', thalassa: 'El ático, con dos piscinas exteriores, jardines y parques en el complejo.', salinas: 'El más grande, con 87 m², grandes jardines con riachuelos, cuna y trona.' },
+      faqs: [
+        ['¿Cuántas personas caben?', 'Hasta 6 personas y un bebé en cada apartamento.'],
+        ['¿Hay cuna y trona?', 'Sí, en Hestía Mar y Hestía Salinas.'],
+        ['¿Hay parque infantil?', 'Sí, comunitario, en Hestía Mar.'],
+        ['¿Se puede ir con mascota?', 'Sí, en los tres Hestía, con petición previa y suplemento.'],
+        ['¿Cuántas habitaciones tienen?', 'Los tres tienen 2 habitaciones y 2 baños.'],
+      ],
+    },
+    en: {
+      title: 'Family apartments in Vera Playa · Hestía',
+      desc: 'Family apartments in Vera Playa: up to 6 guests plus a baby, 2 bedrooms and 2 bathrooms, shared pool, cot and high chair at Mar and Salinas. Book direct.',
+      h1: 'Family apartments in Vera Playa',
+      intro: 'All three Hestías have 2 bedrooms, 2 bathrooms and room for up to 6 guests plus a baby, with a fully equipped kitchen and a shared pool.',
+      sections: [
+        { h2: 'Set up for travelling with kids', list: [
+          'Up to 6 guests plus a baby in each apartment, with 2 bedrooms and 2 bathrooms.',
+          'Cot and high chair at Hestía Mar and Hestía Salinas.',
+          'Shared children\'s playground at Hestía Mar, next to the pool and jacuzzi.',
+          'Full kitchen with dishwasher and washing machine, for everyday meals and laundry.',
+          'Air conditioning and Smart TV with streaming.'] },
+        { h2: 'Beach and pool', p: [
+          'Hestía Mar is 300–400 m from the beach, about a five-minute walk. All three have a shared pool, and Thalassa has two outdoor pools and gardens.',
+          'If you travel with a dog or cat, they are welcome too on prior request.'] },
+      ],
+      apts: { mar: 'The closest to the beach, with a shared playground, cot and high chair.', thalassa: 'The penthouse, with two outdoor pools, gardens and parks in the complex.', salinas: 'The largest, at 87 m², with large gardens with streams, cot and high chair.' },
+      faqs: [
+        ['How many people fit?', 'Up to 6 guests and a baby in each apartment.'],
+        ['Are there a cot and high chair?', 'Yes, at Hestía Mar and Hestía Salinas.'],
+        ['Is there a playground?', 'Yes, shared, at Hestía Mar.'],
+        ['Can I bring a pet?', 'Yes, in all three Hestías, on prior request and with a supplement.'],
+        ['How many bedrooms do they have?', 'All three have 2 bedrooms and 2 bathrooms.'],
+      ],
+    },
+  },
+  {
+    id: 'padel', slug: { es: 'apartamentos-con-padel-y-tenis', en: 'apartments-with-padel-and-tennis' },
+    es: {
+      title: 'Apartamentos con pádel y tenis en Vera Playa · Hestía',
+      desc: 'Apartamentos en Vera Playa con pistas de pádel y tenis en el complejo: Hestía Thalassa y Hestía Salinas, con piscina y jardines. Reserva directa.',
+      h1: 'Apartamentos con pádel y tenis en Vera Playa',
+      intro: 'Thalassa y Salinas están en complejos con pistas de pádel y tenis, además de piscina y jardines. Mar no tiene pistas.',
+      sections: [
+        { h2: 'Qué hay en cada complejo', list: [
+          'Hestía Thalassa: pistas de pádel y tenis, dos piscinas exteriores, jardines, parques y SPA comunitario.',
+          'Hestía Salinas: pistas de pádel y tenis, piscina y grandes jardines con riachuelos.',
+          'Hestía Mar: piscina, jacuzzi y parque infantil comunitarios, sin pistas.'] },
+        { h2: 'Para una escapada activa', p: [
+          'Con las pistas en el mismo complejo, el deporte cabe en cualquier hueco del día. En Thalassa, el SPA comunitario (piscina climatizada, jacuzzi, sauna, pediluvio, gimnasio y zona de relax) completa la recuperación: el SPA abre en otoño, invierno y primavera y el gimnasio, todo el año.'] },
+      ],
+      apts: { mar: 'Sin pistas, pero a 300–400 m de la playa, con piscina, jacuzzi y parque infantil comunitarios.', thalassa: 'El ático, con pistas de pádel y tenis, dos piscinas exteriores y SPA comunitario.', salinas: 'El más grande, con 87 m², pistas de pádel y tenis y grandes jardines con riachuelos.' },
+      faqs: [
+        ['¿Qué apartamentos tienen pistas de pádel y tenis?', 'Hestía Thalassa y Hestía Salinas. Hestía Mar no tiene pistas.'],
+        ['¿Hay gimnasio?', 'Sí, en Thalassa, dentro del SPA comunitario. El gimnasio funciona todo el año.'],
+        ['¿Cuándo abre el SPA de Thalassa?', 'En otoño, invierno y primavera.'],
+        ['¿Hay piscina?', 'Sí, en los tres Hestía.'],
+      ],
+    },
+    en: {
+      title: 'Apartments with padel and tennis in Vera Playa · Hestía',
+      desc: 'Apartments in Vera Playa with padel and tennis courts in the complex: Hestía Thalassa and Hestía Salinas, with pool and gardens. Book direct.',
+      h1: 'Apartments with padel and tennis in Vera Playa',
+      intro: 'Thalassa and Salinas are in complexes with padel and tennis courts, plus a pool and gardens. Mar has no courts.',
+      sections: [
+        { h2: 'What each complex has', list: [
+          'Hestía Thalassa: padel and tennis courts, two outdoor pools, gardens, parks and a shared spa.',
+          'Hestía Salinas: padel and tennis courts, a pool and large gardens with streams.',
+          'Hestía Mar: shared pool, jacuzzi and playground, no courts.'] },
+        { h2: 'For an active break', p: [
+          'With the courts in the same complex, sport fits into any gap in the day. At Thalassa, the shared spa (heated pool, jacuzzi, sauna, foot bath, gym and relaxation area) completes the recovery: the spa is open in autumn, winter and spring and the gym all year.'] },
+      ],
+      apts: { mar: 'No courts, but 300–400 m from the beach, with a shared pool, jacuzzi and playground.', thalassa: 'The penthouse, with padel and tennis courts, two outdoor pools and a shared spa.', salinas: 'The largest, at 87 m², with padel and tennis courts and large gardens with streams.' },
+      faqs: [
+        ['Which apartments have padel and tennis courts?', 'Hestía Thalassa and Hestía Salinas. Hestía Mar has no courts.'],
+        ['Is there a gym?', 'Yes, at Thalassa, inside the shared spa. The gym runs all year.'],
+        ['When does the Thalassa spa open?', 'In autumn, winter and spring.'],
+        ['Is there a pool?', 'Yes, at all three Hestías.'],
+      ],
+    },
+  },
+  {
+    id: 'media-estacion', slug: { es: 'vera-playa-en-primavera-y-otono', en: 'vera-playa-in-spring-and-autumn' },
+    es: {
+      title: 'Vera Playa en primavera y otoño: sol sin el calor · Hestía',
+      desc: `Mayo, septiembre y octubre en Vera Playa: máximas de ${sprMax[0]} a ${sprMax[1]}°C, playa tranquila y apartamentos con reserva directa o estancia larga de septiembre a junio.`,
+      h1: 'Vera Playa en primavera y otoño',
+      intro: `En mayo, septiembre y octubre las máximas rondan los ${sprMax[0]} a ${sprMax[1]}°C (media histórica orientativa), frente a los ${sumMax} de julio y agosto. Es una buena época para la playa, el Cabo de Gata y los pueblos de la zona.`,
+      sections: [
+        { h2: 'Cómo es el tiempo', p: [
+          `Las mínimas rondan los ${sprMin[0]} a ${sprMin[1]}°C. La costa de Almería suma unos 320 días de sol al año, y estos meses combinan días largos con temperaturas más suaves que en pleno verano.`] },
+        { h2: 'Qué hacer', p: [
+          'La playa larga y de arena fina de Vera, las calas del Cabo de Gata, Garrucha, Mojácar y las salinas con su reserva de aves están a poca distancia. Cada mes publicamos en el blog los planes y eventos de la zona.'] },
+        { h2: 'Para quedarte más tiempo', p: [
+          'De septiembre a junio puedes reservar una estancia larga, desde 31 noches. Para estancias más cortas, reserva directa en la web, sin comisiones.'] },
+      ],
+      apts: { mar: 'El más cercano a la playa, a 300–400 m, con terraza esquinera de 20 m².', thalassa: 'El ático, con terraza panorámica con vistas al mar y SPA comunitario en otoño y primavera.', salinas: 'El más grande, con 87 m², dos terrazas y la reserva de aves a un paseo corto.' },
+      extra: { href: '/reservas.html', es: 'Comprobar disponibilidad', en: 'Check availability' },
+      faqs: [
+        ['¿Qué temperatura hay en mayo, septiembre y octubre?', `Máximas de ${sprMax[0]} a ${sprMax[1]}°C y mínimas de ${sprMin[0]} a ${sprMin[1]}°C, como media histórica orientativa.`],
+        ['¿Hay estancias largas en esos meses?', 'Sí, de septiembre a junio, desde 31 noches.'],
+        ['¿Se puede reservar directamente?', 'Sí, en la web, sin comisiones y con respuesta humana enseguida, de 9:00 a 22:00.'],
+        ['¿Está abierto el SPA de Thalassa?', 'Sí, el SPA comunitario abre en otoño, invierno y primavera.'],
+      ],
+    },
+    en: {
+      title: 'Vera Playa in spring and autumn: sun without the heat · Hestía',
+      desc: `May, September and October in Vera Playa: highs of ${sprMax[0]} to ${sprMax[1]}°C, a quiet beach and apartments to book direct or as a long stay from September to June.`,
+      h1: 'Vera Playa in spring and autumn',
+      intro: `In May, September and October highs hover around ${sprMax[0]} to ${sprMax[1]}°C (indicative historical average), against ${sumMax} in July and August. It is a good time for the beach, Cabo de Gata and the villages of the area.`,
+      sections: [
+        { h2: 'What the weather is like', p: [
+          `Lows hover around ${sprMin[0]} to ${sprMin[1]}°C. The Almería coast gets about 320 days of sun a year, and these months combine long days with milder temperatures than in high summer.`] },
+        { h2: 'What to do', p: [
+          'Vera\'s long fine-sand beach, the Cabo de Gata coves, Garrucha, Mojácar and the salt flats with their bird reserve are all close. Every month we publish the area\'s plans and events on the blog.'] },
+        { h2: 'To stay longer', p: [
+          'From September to June you can book a long stay, from 31 nights. For shorter stays, book direct on the website, with no commission.'] },
+      ],
+      apts: { mar: 'The closest to the beach, 300–400 m away, with a 20 m² corner terrace.', thalassa: 'The penthouse, with a panoramic terrace with sea views and a shared spa in autumn and spring.', salinas: 'The largest, at 87 m², with two terraces and the bird reserve a short walk away.' },
+      extra: { href: '/reservas.html', es: 'Comprobar disponibilidad', en: 'Check availability' },
+      faqs: [
+        ['What are temperatures like in May, September and October?', `Highs of ${sprMax[0]} to ${sprMax[1]}°C and lows of ${sprMin[0]} to ${sprMin[1]}°C, as an indicative historical average.`],
+        ['Are there long stays in those months?', 'Yes, from September to June, from 31 nights.'],
+        ['Can I book direct?', 'Yes, on the website, with no commission and a human reply right away, from 9:00 to 22:00.'],
+        ['Is the Thalassa spa open?', 'Yes, the shared spa is open in autumn, winter and spring.'],
       ],
     },
   },
