@@ -650,6 +650,26 @@
       "value": 5,
       "lastMinute": true,
       "auto": true
+    },
+    "vt|2027-01-04": {
+      "apt": "vt",
+      "start": "2027-01-04",
+      "end": "2027-01-09",
+      "nights": 5,
+      "type": "discount",
+      "value": 5,
+      "lastMinute": true,
+      "auto": true
+    },
+    "vt|2027-01-09": {
+      "apt": "vt",
+      "start": "2027-01-09",
+      "end": "2027-01-13",
+      "nights": 4,
+      "type": "discount",
+      "value": 5,
+      "lastMinute": true,
+      "auto": true
     }
   },
   "gapSplits": {
@@ -670,6 +690,14 @@
       "2026-12-27",
       "2026-12-31",
       "2027-01-04"
+    ],
+    "vt|2027-01-04": [
+      "2027-01-09",
+      "2027-01-13",
+      "2027-01-17",
+      "2027-01-21",
+      "2027-01-25",
+      "2027-01-29"
     ]
   },
   "longStayConfig": {
@@ -751,6 +779,7 @@
     ]
   },
   "gapSplitsAuto": [
-    "vm|2026-12-14"
+    "vm|2026-12-14",
+    "vt|2027-01-04"
   ]
 }
