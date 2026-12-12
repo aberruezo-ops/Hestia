@@ -217,6 +217,13 @@
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
     },
+    "predictable-revenue": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "a22de296025f080ffe1e440b5de094e23da97025773b45c0a92979110e82751f",
+      "skillPath": "predictable-revenue/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
     "product-launch-video": {
       "computedHash": "74e339ced3dfe42d0fe1a8cdecc71d9c75cd96e45f375061ac113790f74f3cde",
       "skillPath": "skills/product-launch-video/SKILL.md",
