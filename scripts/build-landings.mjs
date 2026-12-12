@@ -259,15 +259,15 @@ const PAGES = [
       title: 'Teletrabajo en Vera Playa: apartamento con fibra · Hestía',
       desc: 'Teletrabaja desde la costa de Almería: fibra de 300 a 600 Mbps, mesa de trabajo bajo petición y estancias largas de septiembre a junio, desde 31 noches.',
       h1: 'Teletrabajo en Vera Playa',
-      intro: 'Trabajar con el Mediterráneo cerca es posible. Los tres Hestía tienen WiFi de fibra de 300 a 600 Mbps y están pensados para quedarse semanas o meses, de septiembre a junio.',
+      intro: 'Trabajar con el Mediterráneo cerca es posible. Los tres Hestía tienen WiFi de fibra de 300 a 600 Mbps y están pensados para quedarse un mes o más, de septiembre a junio.',
       sections: [
         { h2: 'Lo que necesitas para trabajar', list: [
           'WiFi de fibra de 300 a 600 Mbps.',
           'Mesa de trabajo bajo petición.',
           'Cocina completamente equipada, con lavavajillas y lavadora.',
-          'Aire acondicionado y calefacción para trabajar cómodo todo el año.',
+          'Aire acondicionado para trabajar cómodo.',
           'Smart TV con streaming para desconectar al acabar.'] },
-        { h2: 'Para quedarte semanas o meses', p: [
+        { h2: 'Para quedarte un mes o más', p: [
           'Las estancias largas empiezan en 31 noches, sin máximo, y están disponibles de septiembre a junio. Se firma contrato, con señal de ~20% al firmar y el resto a la llegada.',
           'La tarifa mensual depende de las fechas y del apartamento: la tienes en la página de estancias largas y te la cerramos por escrito enseguida, de 9:00 a 22:00.'] },
         { h2: 'Después del trabajo', p: [
@@ -287,15 +287,15 @@ const PAGES = [
       title: 'Remote work in Vera Playa: apartments with fibre · Hestía',
       desc: 'Work remotely from the Almería coast: fibre from 300 to 600 Mbps, a work table on request and long stays from September to June, from 31 nights.',
       h1: 'Remote work in Vera Playa',
-      intro: 'Working with the Mediterranean close by is possible. All three Hestías have fibre WiFi from 300 to 600 Mbps and are set up for weeks or months, from September to June.',
+      intro: 'Working with the Mediterranean close by is possible. All three Hestías have fibre WiFi from 300 to 600 Mbps and are set up for a month or more, from September to June.',
       sections: [
         { h2: 'What you need to work', list: [
           'Fibre WiFi from 300 to 600 Mbps.',
           'Work table on request.',
           'Fully equipped kitchen, with dishwasher and washing machine.',
-          'Air conditioning and heating so you can work comfortably all year.',
+          'Air conditioning so you can work comfortably.',
           'Smart TV with streaming to switch off afterwards.'] },
-        { h2: 'For weeks or months', p: [
+        { h2: 'For a month or more', p: [
           'Long stays start at 31 nights, with no maximum, and run from September to June. There is a contract, with a ~20% deposit on signing and the rest on arrival.',
           'The monthly rate depends on your dates and the apartment: you will find it on the long stays page and we confirm it in writing right away, from 9:00 to 22:00.'] },
         { h2: 'After work', p: [
@@ -316,24 +316,24 @@ const PAGES = [
     id: 'familias', slug: { es: 'apartamentos-para-familias', en: 'family-apartments' },
     es: {
       title: 'Apartamentos para familias en Vera Playa · Hestía',
-      desc: 'Apartamentos para familias en Vera Playa: hasta 6 personas y bebé, 2 habitaciones y 2 baños, piscina comunitaria, cuna y trona en Mar y Salinas. Reserva directa.',
+      desc: 'Apartamentos para familias en Vera Playa: hasta 6 personas y bebé, 2 habitaciones y 2 baños, piscina comunitaria, cuna y trona bajo petición en Mar y Salinas. Reserva directa.',
       h1: 'Apartamentos para familias en Vera Playa',
       intro: 'Los tres Hestía tienen 2 habitaciones, 2 baños y capacidad para hasta 6 personas más un bebé, con cocina equipada y piscina comunitaria.',
       sections: [
         { h2: 'Pensado para ir con niños', list: [
           'Hasta 6 personas y bebé en cada apartamento, con 2 habitaciones y 2 baños.',
-          'Cuna y trona en Hestía Mar y Hestía Salinas.',
+          'Cuna y trona bajo petición en Hestía Mar y Hestía Salinas.',
           'Parque infantil comunitario en Hestía Mar, junto a la piscina y el jacuzzi.',
           'Cocina completa con lavavajillas y lavadora, para las comidas y la ropa de cada día.',
           'Aire acondicionado y Smart TV con streaming.'] },
         { h2: 'Playa y piscina', p: [
           'Hestía Mar está a 300–400 m de la playa, unos cinco minutos a pie. Los tres tienen piscina comunitaria, y Thalassa dos piscinas exteriores y jardines.',
-          'Si viajáis con perro o gato, también son bienvenidos con petición previa.'] },
+          'Si viajas con perro o gato, también son bienvenidos con petición previa.'] },
       ],
-      apts: { mar: 'El más cercano a la playa, con parque infantil comunitario, cuna y trona.', thalassa: 'El ático, con dos piscinas exteriores, jardines y parques en el complejo.', salinas: 'El más grande, con 87 m², grandes jardines con riachuelos, cuna y trona.' },
+      apts: { mar: 'El más cercano a la playa, con parque infantil comunitario y cuna y trona bajo petición.', thalassa: 'El ático, con dos piscinas exteriores, jardines y parques en el complejo.', salinas: 'El más grande, con 87 m², grandes jardines con riachuelos y cuna y trona bajo petición.' },
       faqs: [
         ['¿Cuántas personas caben?', 'Hasta 6 personas y un bebé en cada apartamento.'],
-        ['¿Hay cuna y trona?', 'Sí, en Hestía Mar y Hestía Salinas.'],
+        ['¿Hay cuna y trona?', 'Sí, bajo petición, en Hestía Mar y Hestía Salinas.'],
         ['¿Hay parque infantil?', 'Sí, comunitario, en Hestía Mar.'],
         ['¿Se puede ir con mascota?', 'Sí, en los tres Hestía, con petición previa y suplemento.'],
         ['¿Cuántas habitaciones tienen?', 'Los tres tienen 2 habitaciones y 2 baños.'],
@@ -341,13 +341,13 @@ const PAGES = [
     },
     en: {
       title: 'Family apartments in Vera Playa · Hestía',
-      desc: 'Family apartments in Vera Playa: up to 6 guests plus a baby, 2 bedrooms and 2 bathrooms, shared pool, cot and high chair at Mar and Salinas. Book direct.',
+      desc: 'Family apartments in Vera Playa: up to 6 guests plus a baby, 2 bedrooms and 2 bathrooms, shared pool, cot and high chair on request at Mar and Salinas. Book direct.',
       h1: 'Family apartments in Vera Playa',
       intro: 'All three Hestías have 2 bedrooms, 2 bathrooms and room for up to 6 guests plus a baby, with a fully equipped kitchen and a shared pool.',
       sections: [
         { h2: 'Set up for travelling with kids', list: [
           'Up to 6 guests plus a baby in each apartment, with 2 bedrooms and 2 bathrooms.',
-          'Cot and high chair at Hestía Mar and Hestía Salinas.',
+          'Cot and high chair on request at Hestía Mar and Hestía Salinas.',
           'Shared children\'s playground at Hestía Mar, next to the pool and jacuzzi.',
           'Full kitchen with dishwasher and washing machine, for everyday meals and laundry.',
           'Air conditioning and Smart TV with streaming.'] },
@@ -355,10 +355,10 @@ const PAGES = [
           'Hestía Mar is 300–400 m from the beach, about a five-minute walk. All three have a shared pool, and Thalassa has two outdoor pools and gardens.',
           'If you travel with a dog or cat, they are welcome too on prior request.'] },
       ],
-      apts: { mar: 'The closest to the beach, with a shared playground, cot and high chair.', thalassa: 'The penthouse, with two outdoor pools, gardens and parks in the complex.', salinas: 'The largest, at 87 m², with large gardens with streams, cot and high chair.' },
+      apts: { mar: 'The closest to the beach, with a shared playground and a cot and high chair on request.', thalassa: 'The penthouse, with two outdoor pools, gardens and parks in the complex.', salinas: 'The largest, at 87 m², with large gardens with streams and a cot and high chair on request.' },
       faqs: [
         ['How many people fit?', 'Up to 6 guests and a baby in each apartment.'],
-        ['Are there a cot and high chair?', 'Yes, at Hestía Mar and Hestía Salinas.'],
+        ['Are there a cot and high chair?', 'Yes, on request, at Hestía Mar and Hestía Salinas.'],
         ['Is there a playground?', 'Yes, shared, at Hestía Mar.'],
         ['Can I bring a pet?', 'Yes, in all three Hestías, on prior request and with a supplement.'],
         ['How many bedrooms do they have?', 'All three have 2 bedrooms and 2 bathrooms.'],
@@ -413,7 +413,7 @@ const PAGES = [
   {
     id: 'media-estacion', slug: { es: 'vera-playa-en-primavera-y-otono', en: 'vera-playa-in-spring-and-autumn' },
     es: {
-      title: 'Vera Playa en primavera y otoño: sol sin el calor · Hestía',
+      title: 'Vera Playa en primavera y otoño · Hestía',
       desc: `Mayo, septiembre y octubre en Vera Playa: máximas de ${sprMax[0]} a ${sprMax[1]}°C, playa tranquila y apartamentos con reserva directa o estancia larga de septiembre a junio.`,
       h1: 'Vera Playa en primavera y otoño',
       intro: `En mayo, septiembre y octubre las máximas rondan los ${sprMax[0]} a ${sprMax[1]}°C (media histórica orientativa), frente a los ${sumMax} de julio y agosto. Es una buena época para la playa, el Cabo de Gata y los pueblos de la zona.`,
@@ -431,11 +431,11 @@ const PAGES = [
         ['¿Qué temperatura hay en mayo, septiembre y octubre?', `Máximas de ${sprMax[0]} a ${sprMax[1]}°C y mínimas de ${sprMin[0]} a ${sprMin[1]}°C, como media histórica orientativa.`],
         ['¿Hay estancias largas en esos meses?', 'Sí, de septiembre a junio, desde 31 noches.'],
         ['¿Se puede reservar directamente?', 'Sí, en la web, sin comisiones y con respuesta humana enseguida, de 9:00 a 22:00.'],
-        ['¿Está abierto el SPA de Thalassa?', 'Sí, el SPA comunitario abre en otoño, invierno y primavera.'],
+        ['¿Está abierto el SPA de Thalassa?', 'El SPA comunitario abre en otoño, invierno y primavera. Pregúntanos por tus fechas.'],
       ],
     },
     en: {
-      title: 'Vera Playa in spring and autumn: sun without the heat · Hestía',
+      title: 'Vera Playa in spring and autumn · Hestía',
       desc: `May, September and October in Vera Playa: highs of ${sprMax[0]} to ${sprMax[1]}°C, a quiet beach and apartments to book direct or as a long stay from September to June.`,
       h1: 'Vera Playa in spring and autumn',
       intro: `In May, September and October highs hover around ${sprMax[0]} to ${sprMax[1]}°C (indicative historical average), against ${sumMax} in July and August. It is a good time for the beach, Cabo de Gata and the villages of the area.`,
@@ -453,7 +453,7 @@ const PAGES = [
         ['What are temperatures like in May, September and October?', `Highs of ${sprMax[0]} to ${sprMax[1]}°C and lows of ${sprMin[0]} to ${sprMin[1]}°C, as an indicative historical average.`],
         ['Are there long stays in those months?', 'Yes, from September to June, from 31 nights.'],
         ['Can I book direct?', 'Yes, on the website, with no commission and a human reply right away, from 9:00 to 22:00.'],
-        ['Is the Thalassa spa open?', 'Yes, the shared spa is open in autumn, winter and spring.'],
+        ['Is the Thalassa spa open?', 'The shared spa is open in autumn, winter and spring. Ask us about your dates.'],
       ],
     },
   },
