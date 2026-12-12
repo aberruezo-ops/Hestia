@@ -423,8 +423,8 @@
     }
   },
   "bookingHorizon": {
-    "lastCheckinDate": "2027-06-24",
-    "reason": "Cierre antes de Semana Santa 2027 (Domingo de Ramos: 2027-03-21)"
+    "lastCheckinDate": "2027-12-31",
+    "reason": "Abierto todo 2027 (decisión del propietario, dic 2026). Ampliar cuando se defina el calendario de 2028."
   },
   "manual_blocks": {
     "vm": [
