@@ -176,6 +176,13 @@
       "source": "emilkowalski/skills",
       "sourceType": "github"
     },
+    "influence-psychology": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "7d5b732371be72461f6bfe6194903c96d61bb9117c7bd852c141e00dfeec6a79",
+      "skillPath": "influence-psychology/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
     "media-use": {
       "computedHash": "0a0edbf7414bf5e6a145f5eafd1dc312c6522c52c5211072f50265b83e116404",
       "skillPath": "skills/media-use/SKILL.md",
