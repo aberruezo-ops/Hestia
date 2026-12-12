@@ -26380,3 +26380,35 @@ padding-left: 8px;
 
 /* En la portada, con las luces puestas el título baja un poco para que las bombillas no rocen sus ascendentes. */
 .hero.hero-navidad .hero-content { padding-top: calc(clamp(160px, 18vh, 230px) + 14px); }
+
+/* NAVIDAD: ramillas de pino (render 3D, assets/navidad/ramilla.webp) tendidas sobre la guirnalda en cada unión del cable
+   y atadas al casquillo de cada bola. Decoración pura, sin movimiento propio (las bolas ya se mecen). */
+.navidad-luces .nl-arco::after {
+  content: '';
+  position: absolute;
+  right: -25px;
+  top: -9px;
+  width: 50px;
+  height: 20px;
+  background: url('navidad/ramilla.webp') center / contain no-repeat;
+  transform: rotate(7deg);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+}
+.navidad-luces .nl-arco:nth-child(even)::after { transform: scaleX(-1) rotate(7deg); }
+.navidad-luces .nl-arco:last-child::after { display: none; }
+@media (max-width: 720px) {
+  .navidad-luces .nl-arco:nth-child(5)::after { display: none; }
+}
+.nb-wrap .nb::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(var(--L) + var(--w) * 0.03);
+  width: calc(var(--w) * 0.9);
+  height: calc(var(--w) * 0.37);
+  margin-left: calc(var(--w) * -0.45);
+  background: url('navidad/ramilla.webp') center / contain no-repeat;
+  transform: rotate(-16deg);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+}
+.nb-wrap .nb:nth-child(2)::after { transform: scaleX(-1) rotate(-16deg); }
