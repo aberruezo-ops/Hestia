@@ -105,6 +105,20 @@ const prefix = lang => (lang === 'en' ? '/noticias/en' : '/noticias');
 const monthName = (key, lang) => MONTHS[Number(key.slice(5)) - 1][lang === 'en' ? 1 : 0];
 
 // ── datos ────────────────────────────────────────────────────────────────
+// Google corta el <title> hacia los 60 caracteres: se acorta en la última pausa
+// natural (dos puntos, coma, punto y coma) o, si no hay, en la última palabra entera.
+// El h1 de la ficha conserva el titular completo.
+function tituloSeo(t) {
+  let c = t;
+  if (t.length > 60) {
+    const corte = t.slice(0, 61);
+    const pausa = Math.max(corte.lastIndexOf(': '), corte.lastIndexOf(', '), corte.lastIndexOf('; '));
+    c = pausa >= 30 ? corte.slice(0, pausa)
+      : corte.slice(0, corte.lastIndexOf(' ')).replace(/[\s,;:.(]+$/, '').replace(/\s+(y|e|o|en|de|del|la|el|los|las|a|con|al|and|in|of|the|at|on|to|with)$/i, '') + '…';
+  }
+  return c.length <= 51 ? `${c} · Hestía` : c;
+}
+
 function readNoticiasBlock(txt) {
   const i = txt.indexOf('const NOTICIAS = ');
   let k = txt.indexOf('{', i), depth = 0, inStr = false, esc_ = false;
@@ -263,7 +277,7 @@ ${porCat}
       const { a, cat, slug } = it;
       const ck = it.canonKey, url2 = urlOf(lang, ck, slug), alt2 = urlOf(other, ck, slug);
       const trail = [[t.inicio, `${BASE}/`], [t.blog, urlOf(lang)], [mes, url], [a.titulo[lang], url2]];
-      const title = a.titulo[lang].length > 56 ? a.titulo[lang] : `${a.titulo[lang]} · Hestía`;
+      const title = tituloSeo(a.titulo[lang]);
       const otros = ed.items.filter(o => o !== it).map(o => `<article class="ficha">
   <div class="f-cuerpo"><h3><a href="${prefix(lang)}/${key}/${o.slug}/">${esc(o.a.titulo[lang])}</a></h3></div>
   <span class="dist">${esc(o.a.tag[lang])}</span>
