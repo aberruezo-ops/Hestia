@@ -5214,7 +5214,7 @@ Object.assign(window, { NavidadBolas });
 function NavidadLuces() {
   if (!window.isNavidad()) return null;
   return (
-    <div className="navidad-luces" aria-hidden="true">
+    <div className="navidad-luces no-print" aria-hidden="true">
       {Array.from({ length: 8 }, (_, i) => (
         <span key={i} className="nl-arco">
           {[0, 1, 2].map(k => (

@@ -26409,6 +26409,5 @@ padding-left: 8px;
   margin-left: calc(var(--w) * -0.45);
   background: url('navidad/ramilla.webp') center / contain no-repeat;
   transform: rotate(-16deg);
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
 }
 .nb-wrap .nb:nth-child(2)::after { transform: scaleX(-1) rotate(-16deg); }

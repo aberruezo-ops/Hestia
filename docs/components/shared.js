@@ -8773,7 +8773,7 @@ Object.assign(window, {
 function NavidadLuces() {
   if (!window.isNavidad()) return null;
   return /*#__PURE__*/React.createElement("div", {
-    className: "navidad-luces",
+    className: "navidad-luces no-print",
     "aria-hidden": "true"
   }, Array.from({
     length: 8
