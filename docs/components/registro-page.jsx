@@ -32,8 +32,9 @@ const COUNTRIES = [
 
 const DOC_TYPES = [
   { code: 'NIF', es: 'DNI (español)', en: 'Spanish ID (DNI)' },
-  { code: 'NIE', es: 'NIE', en: 'NIE (foreigner ID)' },
+  { code: 'NIE', es: 'NIE (extranjero residente en España)', en: 'NIE (Spanish foreigner number)' },
   { code: 'PAS', es: 'Pasaporte', en: 'Passport' },
+  { code: 'OTRO', es: 'Documento de identidad de otro país', en: 'National ID card (other country)' },
 ];
 
 // --- Validación ---
@@ -49,6 +50,9 @@ const validNie = (v) => {
   const n = String('XYZ'.indexOf(m[1])) + m[2];
   return DNI_LETTERS[parseInt(n, 10) % 23] === m[3];
 };
+// El número de soporte solo existe en documentos españoles, y el segundo apellido solo es exigible con DNI.
+const needsSoporte = (tipo) => tipo === 'NIF' || tipo === 'NIE';
+const needsApellido2 = (tipo) => tipo === 'NIF';
 const validEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((v || '').trim());
 const ageFrom = (iso) => {
   if (!iso) return null;
@@ -82,7 +86,7 @@ const T = {
     sexo: 'Sexo', hombre: 'Hombre', mujer: 'Mujer',
     tipoDoc: 'Tipo de documento', numDoc: 'Número de documento',
     numSoporte: 'Número de soporte', soporteHelp: '¿Dónde está?',
-    soporteExpl: 'En el DNI es el número que empieza por letras y aparece bajo la foto (DNI nuevo) o en el reverso, junto a "NÚM. SOPORTE" / "IDESP". En el NIE, el número de soporte de la tarjeta. En el pasaporte, déjalo vacío.',
+    soporteExpl: 'En el DNI es el número que empieza por letras y aparece bajo la foto (DNI nuevo) o en el reverso, junto a "NÚM. SOPORTE" / "IDESP". En el NIE, el número de soporte de la tarjeta.',
     nacionalidad: 'Nacionalidad', nacimiento: 'Fecha de nacimiento',
     pais: 'País de residencia', direccion: 'Dirección', municipio: 'Localidad', cp: 'Código postal',
     telefono: 'Teléfono', email: 'Correo electrónico',
@@ -95,7 +99,7 @@ const T = {
     okBody: 'Hemos recibido tus datos para el registro. No tienes que hacer nada más. Nos vemos en Hestía.',
     errRequired: 'Revisa los campos marcados.',
     errDni: 'El DNI no es válido (8 números y letra).',
-    errNie: 'El NIE no es válido (X/Y/Z, 7 números y letra).',
+    errNie: 'El NIE no es válido (X/Y/Z, 7 números y letra). Si es el documento de identidad de tu país, elige «Documento de identidad de otro país».',
     errEmail: 'El correo no es válido.',
     errSend: 'No se pudo enviar. Inténtalo de nuevo o escríbenos por WhatsApp.',
     req: 'obligatorio',
@@ -114,7 +118,7 @@ const T = {
     sexo: 'Sex', hombre: 'Male', mujer: 'Female',
     tipoDoc: 'Document type', numDoc: 'Document number',
     numSoporte: 'Support number', soporteHelp: 'Where is it?',
-    soporteExpl: 'On a Spanish DNI it is the code starting with letters, under the photo (new DNI) or on the back next to "NÚM. SOPORTE" / "IDESP". On a NIE, the card support number. On a passport, leave it empty.',
+    soporteExpl: 'On a Spanish DNI it is the code starting with letters, under the photo (new DNI) or on the back next to "NÚM. SOPORTE" / "IDESP". On a NIE, the card support number.',
     nacionalidad: 'Nationality', nacimiento: 'Date of birth',
     pais: 'Country of residence', direccion: 'Address', municipio: 'Town/City', cp: 'Postcode',
     telefono: 'Phone', email: 'Email',
@@ -127,7 +131,7 @@ const T = {
     okBody: 'We have received your details for the registry. Nothing else to do. See you at Hestía.',
     errRequired: 'Please check the highlighted fields.',
     errDni: 'Invalid DNI (8 digits and a letter).',
-    errNie: 'Invalid NIE (X/Y/Z, 7 digits and a letter).',
+    errNie: 'Invalid NIE (X/Y/Z, 7 digits and a letter). If it is your own country\'s ID card, choose "National ID card (other country)".',
     errEmail: 'Invalid email.',
     errSend: 'Could not send. Try again or message us on WhatsApp.',
     req: 'required',
@@ -175,7 +179,7 @@ const TravelerCard = ({ t, tr, idx, isTitular, onChange, onRemove, onCopy, error
       <div className="reg-grid">
         {field('nombre', t.nombre, { req: true, autoComplete: 'given-name', autoCapitalize: 'words' })}
         {field('apellido1', t.apellido1, { req: true, autoComplete: 'family-name', autoCapitalize: 'words' })}
-        {field('apellido2', t.apellido2, { req: true, autoComplete: 'family-name', autoCapitalize: 'words' })}
+        {field('apellido2', t.apellido2, { req: needsApellido2(tr.tipoDoc), autoComplete: 'family-name', autoCapitalize: 'words' })}
         <div className={`reg-field${err('sexo') ? ' has-err' : ''}`}>
           <label htmlFor={`reg-${idx}-sexo`}>{t.sexo}<span className="reg-req"> *</span></label>
           <select id={`reg-${idx}-sexo`} value={tr.sexo} onChange={(e) => set('sexo', e.target.value)}>
@@ -187,14 +191,15 @@ const TravelerCard = ({ t, tr, idx, isTitular, onChange, onRemove, onCopy, error
         </div>
         <div className="reg-field">
           <label htmlFor={`reg-${idx}-tipoDoc`}>{t.tipoDoc}<span className="reg-req"> *</span></label>
-          <select id={`reg-${idx}-tipoDoc`} value={tr.tipoDoc} onChange={(e) => set('tipoDoc', e.target.value)}>
+          <select id={`reg-${idx}-tipoDoc`} value={tr.tipoDoc} onChange={(e) => { const v = e.target.value; onChange(idx, { ...tr, tipoDoc: v, numSoporte: needsSoporte(v) ? tr.numSoporte : '' }); }}>
             {DOC_TYPES.map(d => <option key={d.code} value={d.code}>{lang === 'es' ? d.es : d.en}</option>)}
           </select>
         </div>
         {field('numDoc', t.numDoc, { req: true, upper: true, autoCapitalize: 'characters', autoComplete: 'off' })}
+        {needsSoporte(tr.tipoDoc) && (
         <div className={`reg-field${err('numSoporte') ? ' has-err' : ''}`}>
           <label htmlFor={`reg-${idx}-numSoporte`}>
-            {t.numSoporte}{tr.tipoDoc !== 'PAS' && <span className="reg-req"> *</span>}
+            {t.numSoporte}<span className="reg-req"> *</span>
             <button type="button" className="reg-help-btn" aria-expanded={showSoporte} onClick={() => setShowSoporte(s => !s)}>{t.soporteHelp}</button>
           </label>
           <input id={`reg-${idx}-numSoporte`} value={tr.numSoporte} className="reg-input-upper" autoCapitalize="characters" spellCheck={false}
@@ -202,6 +207,7 @@ const TravelerCard = ({ t, tr, idx, isTitular, onChange, onRemove, onCopy, error
           {showSoporte && <p className="reg-help-box">{t.soporteExpl}</p>}
           {err('numSoporte') && <span className="reg-err-msg">{err('numSoporte')}</span>}
         </div>
+        )}
         <div className="reg-field">
           <label htmlFor={`reg-${idx}-nacionalidad`}>{t.nacionalidad}<span className="reg-req"> *</span></label>
           <select id={`reg-${idx}-nacionalidad`} value={tr.nacionalidad} onChange={(e) => set('nacionalidad', e.target.value)}>
@@ -339,11 +345,12 @@ const RegistroPage = () => {
     const e = {};
     travelers.forEach((tr, i) => {
       const need = (k) => { if (!String(tr[k] || '').trim()) e[`${i}.${k}`] = t.req; };
-      ['nombre', 'apellido1', 'apellido2', 'sexo', 'numDoc', 'fechaNacimiento', 'direccion', 'municipio', 'cp'].forEach(need);
+      ['nombre', 'apellido1', 'sexo', 'numDoc', 'fechaNacimiento', 'direccion', 'municipio', 'cp'].forEach(need);
       if (i === 0) { need('telefono'); need('email'); }
       if (tr.tipoDoc === 'NIF' && tr.numDoc && !validDni(tr.numDoc)) e[`${i}.numDoc`] = t.errDni;
       if (tr.tipoDoc === 'NIE' && tr.numDoc && !validNie(tr.numDoc)) e[`${i}.numDoc`] = t.errNie;
-      if (tr.tipoDoc !== 'PAS') need('numSoporte');
+      if (needsApellido2(tr.tipoDoc)) need('apellido2');
+      if (needsSoporte(tr.tipoDoc)) need('numSoporte');
       if (tr.email && !validEmail(tr.email)) e[`${i}.email`] = t.errEmail;
       const age = ageFrom(tr.fechaNacimiento);
       if (age != null && age < 18 && !String(tr.parentesco || '').trim()) e[`${i}.parentesco`] = t.req;
