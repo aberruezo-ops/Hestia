@@ -1,0 +1,335 @@
+{
+  "key": "2027-01",
+  "edition": {
+    "es": "Enero 2027",
+    "en": "January 2027"
+  },
+  "voz": [
+    {
+      "num": "01",
+      "apt": "Hestía Mar",
+      "slug": "mar.html",
+      "accent": "var(--vm)",
+      "curiosidad": {
+        "es": "En enero la terraza esquinera de Hestía Mar sigue recibiendo el sol de mediodía, con máximas en torno a los 17°C. Entre palmeras y con vistas parciales al mar, es el sitio para el primer café del año al aire libre. La playa queda a 300–400 m, unos cinco minutos a pie.",
+        "en": "In January the corner terrace at Hestía Mar still gets the midday sun, with highs around 17°C. Among palm trees and with partial sea views, it is the place for the first coffee of the year outdoors. The beach is 300–400 m away, about five minutes on foot."
+      },
+      "reco": {
+        "es": "Empieza el año con un paseo largo por la orilla a media mañana y vuelve a la terraza a comer. Si coincide con el 5 de enero, acércate a ver la cabalgata de Reyes de la comarca por la tarde.",
+        "en": "Start the year with a long walk along the shore mid-morning and come back to the terrace for lunch. If you are here on 5 January, head out in the afternoon to see the Three Kings parade nearby."
+      }
+    },
+    {
+      "num": "02",
+      "apt": "Hestía Thalassa",
+      "slug": "thalassa.html",
+      "accent": "var(--vt)",
+      "curiosidad": {
+        "es": "Enero es el mes del SPA comunitario de Thalassa: piscina climatizada, jacuzzi, sauna, pediluvio, gimnasio y zona de relax. Desde la terraza panorámica, el Mediterráneo y el Salar de los Canos se ven con la luz limpia del invierno.",
+        "en": "January is the month of Thalassa's community SPA: heated pool, jacuzzi, sauna, foot bath, gym and relaxation area. From the panoramic terrace, the Mediterranean and the Salar de los Canos look crisp in the clean winter light."
+      },
+      "reco": {
+        "es": "Mañana de playa o de pádel y tenis en las pistas comunitarias, y tarde de sauna y jacuzzi. Es un plan redondo para los días de después de las fiestas.",
+        "en": "A morning at the beach or on the community padel and tennis courts, and an afternoon of sauna and jacuzzi. It is a perfect plan for the days after the holidays."
+      }
+    },
+    {
+      "num": "03",
+      "apt": "Hestía Salinas",
+      "slug": "salinas.html",
+      "accent": "var(--vs-dk)",
+      "curiosidad": {
+        "es": "Salinas es el más grande de los tres, con 87 m², y en enero se agradece el espacio: cocina equipada, dos terrazas y grandes jardines con riachuelos. A un paseo corto queda la reserva de aves de las Salinas de Puerto Rey.",
+        "en": "Salinas is the largest of the three, at 87 m², and in January the space is welcome: equipped kitchen, two terraces and large gardens with streams. The bird reserve at the Salinas de Puerto Rey is a short walk away."
+      },
+      "reco": {
+        "es": "Sal temprano con prismáticos hacia la reserva de aves y vuelve por los jardines cuando el sol ya templa. Las mascotas son bienvenidas con petición previa, así que el perro también puede venir.",
+        "en": "Head out early with binoculars to the bird reserve and return through the gardens when the sun warms up. Pets are welcome with prior request, so your dog can come along too."
+      }
+    }
+  ],
+  "territorio": [
+    {
+      "cat": {
+        "es": "Vera Playa & alrededores",
+        "en": "Vera Playa & surroundings"
+      },
+      "icon": "🌊",
+      "accent": "var(--sol)",
+      "articles": [
+        {
+          "months": [
+            1
+          ],
+          "tag": {
+            "es": "Reyes Magos",
+            "en": "Three Kings"
+          },
+          "titulo": {
+            "es": "Cabalgatas de Reyes del 5 de enero en Vera, Mojácar y Garrucha",
+            "en": "Three Kings parades on 5 January in Vera, Mojácar and Garrucha"
+          },
+          "cuerpo": {
+            "es": "La tarde del 5 de enero los Reyes Magos recorren los pueblos de la comarca. En Mojácar la cabalgata sale a las 17:30 de la Plaza Nueva, tras la adoración a los Reyes a las 17:00 en la iglesia de Santa María; en Vera y en Garrucha también hay cabalgata esa tarde. Confirma horarios y recorridos en cada Ayuntamiento antes de ir.",
+            "en": "On the afternoon of 5 January the Three Kings tour the towns of the area. In Mojácar the parade leaves Plaza Nueva at 17:30, after the adoration of the Kings at 17:00 in the church of Santa María; Vera and Garrucha also hold a parade that afternoon. Check times and routes with each town hall before you go."
+          },
+          "icon": "ticket"
+        },
+        {
+          "months": [
+            1
+          ],
+          "tag": {
+            "es": "Belenes",
+            "en": "Nativity scenes"
+          },
+          "titulo": {
+            "es": "Belén Monumental de Vera, abierto hasta el 10 de enero",
+            "en": "Vera's Belén Monumental, open until 10 January"
+          },
+          "cuerpo": {
+            "es": "El Convento de la Victoria acoge el Belén Monumental de Vera con la obra «Una parada en el camino», de Antonio de Haro Márquez, que se puede visitar hasta el 10 de enero. El horario cambia en festivos: confirma el programa en el Ayuntamiento.",
+            "en": "The Convento de la Victoria hosts Vera's Belén Monumental with the piece «Una parada en el camino» by Antonio de Haro Márquez, which can be visited until 10 January. Opening hours change on public holidays: check the programme with the town hall."
+          },
+          "icon": "spark"
+        },
+        {
+          "months": [
+            1
+          ],
+          "tag": {
+            "es": "Mojácar",
+            "en": "Mojácar"
+          },
+          "titulo": {
+            "es": "Blanca Navidad en Mojácar, hasta el 6 de enero",
+            "en": "Blanca Navidad in Mojácar, until 6 January"
+          },
+          "cuerpo": {
+            "es": "El programa navideño de Mojácar se alarga hasta el día de Reyes, el 6 de enero, con actividades culturales, gastronómicas y familiares, además del belén municipal de la Plaza del Parterre. Mojácar queda a poco más de 20 minutos en coche de Vera Playa. Confirma el programa en el Ayuntamiento.",
+            "en": "Mojácar's Christmas programme runs until Three Kings Day, 6 January, with cultural, food and family activities, as well as the municipal nativity scene in Plaza del Parterre. Mojácar is a little over 20 minutes by car from Vera Playa. Check the programme with the town hall."
+          },
+          "icon": "spark"
+        },
+        {
+          "months": [
+            1
+          ],
+          "tag": {
+            "es": "Mascotas",
+            "en": "Pets"
+          },
+          "titulo": {
+            "es": "San Antonio Abad, el 17 de enero: hogueras y bendición de animales",
+            "en": "Saint Anthony the Abbot, 17 January: bonfires and blessing of animals"
+          },
+          "cuerpo": {
+            "es": "El 17 de enero varios pueblos de Almería celebran San Antonio Abad con hogueras y la bendición de los animales, una tradición que encaja bien si viajas con tu mascota (permitida en los tres Hestías, con petición previa). Las localidades y los horarios cambian cada año: confirma el programa en el Ayuntamiento de cada pueblo.",
+            "en": "On 17 January several towns in Almería celebrate Saint Anthony the Abbot with bonfires and the blessing of animals, a tradition that suits you well if you travel with a pet (allowed in all three Hestías, with prior request). Towns and times change every year: check the programme with each town hall."
+          },
+          "icon": "walk"
+        },
+        {
+          "months": [
+            1
+          ],
+          "tag": {
+            "es": "Playa",
+            "en": "Beach"
+          },
+          "titulo": {
+            "es": "Enero en Vera Playa: sol de invierno junto al mar",
+            "en": "January in Vera Playa: winter sun by the sea"
+          },
+          "cuerpo": {
+            "es": "Enero trae máximas en torno a los 17°C y mínimas cerca de los 7°C, con días cortos pero luminosos. La playa larga de arena fina se pasea casi en soledad y a mediodía apetece sentarse al sol. Es un mes de chaqueta, no de abrigo grueso.",
+            "en": "January brings highs around 17°C and lows near 7°C, with short but bright days. The long fine-sand beach is almost all yours and at midday it is lovely to sit in the sun. It is a jacket month, not a heavy-coat one."
+          },
+          "icon": "sun"
+        },
+        {
+          "months": [
+            1
+          ],
+          "tag": {
+            "es": "Estancias largas",
+            "en": "Long stays"
+          },
+          "titulo": {
+            "es": "Enero, buen mes para empezar una estancia larga junto al mar",
+            "en": "January, a good month to start a long stay by the sea"
+          },
+          "cuerpo": {
+            "es": "Si quieres arrancar el año trabajando desde la costa, las estancias largas empiezan a partir de 31 noches y están abiertas de septiembre a junio. Fibra de 300 a 600 Mbps, playa a 300–400 m desde Mar y espacio para trabajar con calma. Escríbenos y te contamos.",
+            "en": "If you want to start the year working from the coast, long stays begin at 31 nights and are open from September to June. Fibre from 300 to 600 Mbps, beach 300–400 m from Mar and room to work in peace. Write to us and we will tell you more."
+          },
+          "icon": "book"
+        }
+      ]
+    },
+    {
+      "cat": {
+        "es": "Almería capital & provincia",
+        "en": "Almería city & province"
+      },
+      "icon": "🎤",
+      "accent": "var(--vm)",
+      "articles": [
+        {
+          "months": [
+            1
+          ],
+          "tag": {
+            "es": "Reyes Magos",
+            "en": "Three Kings"
+          },
+          "titulo": {
+            "es": "Cabalgata de Reyes Magos de Almería, el 5 de enero",
+            "en": "Almería Three Kings parade, 5 January"
+          },
+          "cuerpo": {
+            "es": "La Cabalgata de Reyes Magos de Almería capital es el martes 5 de enero, con un recorrido adaptado tras la peatonalización del Paseo de Almería. La hora y el itinerario los publica el Ayuntamiento: confirma el programa antes de ir.",
+            "en": "The Almería city Three Kings parade is on Tuesday 5 January, with a route adapted after the pedestrianisation of the Paseo de Almería. The city council publishes the time and route: check the programme before you go."
+          },
+          "icon": "ticket"
+        },
+        {
+          "months": [
+            1
+          ],
+          "tag": {
+            "es": "Familias",
+            "en": "Families"
+          },
+          "titulo": {
+            "es": "Festival de Teatro Infantil de Almería, del 2 al 4 de enero",
+            "en": "Almería Children's Theatre Festival, 2 to 4 January"
+          },
+          "cuerpo": {
+            "es": "Del 2 al 4 de enero hay espectáculos de teatro infantil en la Plaza de la Constitución y el Teatro Apolo. Es un plan para familias en los días de vacaciones: confirma horarios y entradas en el Ayuntamiento.",
+            "en": "From 2 to 4 January there are children's theatre shows in Plaza de la Constitución and the Teatro Apolo. It is a plan for families during the holidays: check times and tickets with the city council."
+          },
+          "icon": "ticket"
+        },
+        {
+          "months": [
+            1
+          ],
+          "tag": {
+            "es": "Mercado",
+            "en": "Market"
+          },
+          "titulo": {
+            "es": "Mercado de la Rambla y pista de hielo de las Almadrabillas, hasta el 5 de enero",
+            "en": "Rambla market and Las Almadrabillas ice rink, until 5 January"
+          },
+          "cuerpo": {
+            "es": "El mercado navideño de la Rambla y la pista de hielo de la explanada de las Almadrabillas, junto al Cable del Mineral, siguen abiertos hasta el 5 de enero. Confirma horarios y entradas en el Ayuntamiento antes de ir.",
+            "en": "The Christmas market on the Rambla and the ice rink on the Las Almadrabillas esplanade, next to the Cable del Mineral, stay open until 5 January. Check times and tickets with the city council before you go."
+          },
+          "icon": "cart"
+        }
+      ]
+    },
+    {
+      "cat": {
+        "es": "Murcia",
+        "en": "Murcia"
+      },
+      "icon": "⛵",
+      "accent": "var(--vs-dk)",
+      "articles": [
+        {
+          "months": [
+            1
+          ],
+          "tag": {
+            "es": "Reyes Magos",
+            "en": "Three Kings"
+          },
+          "titulo": {
+            "es": "Cabalgata de Reyes de Cartagena: llegada por mar el 5 de enero",
+            "en": "Cartagena Three Kings parade: arrival by sea on 5 January"
+          },
+          "cuerpo": {
+            "es": "El 5 de enero los Reyes Magos llegan a Cartagena en barco por el puerto hacia las 12:30 y recogen las cartas en la plaza del Ayuntamiento. La Gran Cabalgata sale a las 18:00 y termina en la plaza del Ayuntamiento. Antes, el sábado 2 de enero a las 18:30, desfilan los Emisarios Reales. Confirma horarios y calles en navidad.cartagena.es.",
+            "en": "On 5 January the Three Kings arrive in Cartagena by boat at the port around 12:30 and collect letters in the town hall square. The Gran Cabalgata leaves at 18:00 and ends in the town hall square. Before that, on Saturday 2 January at 18:30, the Royal Emissaries parade. Check times and streets at navidad.cartagena.es."
+          },
+          "icon": "ticket"
+        },
+        {
+          "months": [
+            1
+          ],
+          "tag": {
+            "es": "Reyes Magos",
+            "en": "Three Kings"
+          },
+          "titulo": {
+            "es": "Cabalgata de Reyes de Murcia, el 5 de enero",
+            "en": "Murcia Three Kings parade, 5 January"
+          },
+          "cuerpo": {
+            "es": "La cabalgata de Reyes de Murcia sale a las 17:00 del 5 de enero. Si te animas a pasar el día en la ciudad, puedes combinarla con el belén municipal del Palacio Episcopal. Confirma el recorrido en el Ayuntamiento antes de ir.",
+            "en": "The Murcia Three Kings parade leaves at 17:00 on 5 January. If you fancy spending the day in the city, you can combine it with the municipal nativity scene at the Palacio Episcopal. Check the route with the city council before you go."
+          },
+          "icon": "ticket"
+        },
+        {
+          "months": [
+            1
+          ],
+          "tag": {
+            "es": "Belenes",
+            "en": "Nativity scenes"
+          },
+          "titulo": {
+            "es": "Belenes y Jardín de la Luz de Cartagena, hasta principios de enero",
+            "en": "Cartagena nativity scenes and Jardín de la Luz, until early January"
+          },
+          "cuerpo": {
+            "es": "El belén municipal de la plaza San Francisco de Cartagena se puede ver hasta el 10 de enero, y el Jardín de la Luz del Parque de la Rambla permanece abierto hasta el 9 de enero. El mercadillo de la plaza Juan XXIII cierra el 5 de enero. Confirma los horarios en navidad.cartagena.es.",
+            "en": "Cartagena's municipal nativity scene in Plaza San Francisco can be seen until 10 January, and the Jardín de la Luz in Parque de la Rambla stays open until 9 January. The Plaza Juan XXIII market closes on 5 January. Check the times at navidad.cartagena.es."
+          },
+          "icon": "buildings"
+        },
+        {
+          "months": [
+            1
+          ],
+          "tag": {
+            "es": "Belenes",
+            "en": "Nativity scenes"
+          },
+          "titulo": {
+            "es": "Lorca: Belén Monumental del Palacio de Guevara los días 1 y 6 de enero",
+            "en": "Lorca: Belén Monumental at Palacio de Guevara on 1 and 6 January"
+          },
+          "cuerpo": {
+            "es": "En Lorca, a algo más de una hora en coche de Vera Playa, el Belén Monumental del Palacio de Guevara abre los días 1 y 6 de enero solo de 17:00 a 20:30. Confirma el resto de horarios en el Ayuntamiento antes de ir.",
+            "en": "In Lorca, a little over an hour by car from Vera Playa, the Belén Monumental at Palacio de Guevara opens on 1 and 6 January only from 17:00 to 20:30. Check the rest of the times with the town hall before you go."
+          },
+          "icon": "buildings"
+        },
+        {
+          "months": [
+            1
+          ],
+          "tag": {
+            "es": "Navidad",
+            "en": "Christmas"
+          },
+          "titulo": {
+            "es": "Águilas: programa de Navidad hasta el 6 de enero",
+            "en": "Águilas: Christmas programme until 6 January"
+          },
+          "cuerpo": {
+            "es": "El programa de Navidad de Águilas se alarga hasta el 6 de enero con actividades culturales, infantiles y deportivas. El calendario detallado se publica en la web del Ayuntamiento: confirma el programa allí. Águilas queda a unos 40 minutos en coche de Vera Playa.",
+            "en": "Águilas' Christmas programme runs until 6 January with cultural, children's and sports activities. The detailed calendar is published on the town hall website: check the programme there. Águilas is about 40 minutes by car from Vera Playa."
+          },
+          "icon": "sun"
+        }
+      ]
+    }
+  ]
+}

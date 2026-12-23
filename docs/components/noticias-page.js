@@ -222,6 +222,21 @@ const NOTICIAS = {
     }, {
       "months": [12],
       "tag": {
+        "es": "Nochevieja",
+        "en": "New Year's Eve"
+      },
+      "titulo": {
+        "es": "Los 12 Tomates de la Suerte y mini campanadas infantiles en Almería",
+        "en": "The 12 Lucky Tomatoes and children's mini chimes in Almería"
+      },
+      "cuerpo": {
+        "es": "El 30 de diciembre a las 19:00, la Plaza de la Constitución de Almería acoge Los 12 Tomates de la Suerte con una zambombada flamenca, y el 31 siguen las mini campanadas infantiles. Las fuentes no coinciden en la hora de las campanadas del día 31: confirma el programa en el Ayuntamiento.",
+        "en": "On 30 December at 19:00, Plaza de la Constitución in Almería hosts the 12 Lucky Tomatoes with a flamenco zambomba, and on the 31st the children's mini chimes follow. Sources disagree on the time of the chimes on the 31st: check the programme with the city council."
+      },
+      "icon": "ticket"
+    }, {
+      "months": [12],
+      "tag": {
         "es": "Reyes Magos",
         "en": "Three Kings"
       },
