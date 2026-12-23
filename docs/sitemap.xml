@@ -261,7 +261,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/"/>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.8</priority>
   </url>
 
   <url>
@@ -305,11 +305,71 @@
   </url>
 
   <url>
-    <loc>https://www.hestiayourhome.com/noticias/2026-12/mercado-navideno-de-almeria-en-la-rambla-y-el-parque-nicolas-salmeron/</loc>
+    <loc>https://www.hestiayourhome.com/noticias/2026-12/cabalgatas-de-reyes-del-5-de-enero-en-vera-mojacar-y-garrucha/</loc>
     <lastmod>2026-12-01</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/mercado-navideno-de-almeria-en-la-rambla-y-el-parque-nicolas-salmeron/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/mercado-navideno-de-almeria-en-la-rambla-y-el-parque-nicolas-salmeron/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/mercado-navideno-de-almeria-en-la-rambla-y-el-parque-nicolas-salmeron/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/cabalgatas-de-reyes-del-5-de-enero-en-vera-mojacar-y-garrucha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/cabalgatas-de-reyes-del-5-de-enero-en-vera-mojacar-y-garrucha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/cabalgatas-de-reyes-del-5-de-enero-en-vera-mojacar-y-garrucha/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/2026-12/blanca-navidad-en-mojacar-belen-nochevieja-infantil-y-programa-hasta/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/blanca-navidad-en-mojacar-belen-nochevieja-infantil-y-programa-hasta/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/blanca-navidad-en-mojacar-belen-nochevieja-infantil-y-programa-hasta/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/blanca-navidad-en-mojacar-belen-nochevieja-infantil-y-programa-hasta/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/2026-12/navidad-en-almeria-capital-mas-de-220-actividades-hasta-el-6-de-enero/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/navidad-en-almeria-capital-mas-de-220-actividades-hasta-el-6-de-enero/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/navidad-en-almeria-capital-mas-de-220-actividades-hasta-el-6-de-enero/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/navidad-en-almeria-capital-mas-de-220-actividades-hasta-el-6-de-enero/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/2026-12/mercado-navideno-de-la-rambla-y-christmas-food-market-en-almeria-hasta/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/mercado-navideno-de-la-rambla-y-christmas-food-market-en-almeria-hasta/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/mercado-navideno-de-la-rambla-y-christmas-food-market-en-almeria-hasta/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/mercado-navideno-de-la-rambla-y-christmas-food-market-en-almeria-hasta/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/2026-12/pista-de-hielo-en-las-almadrabillas-y-atracciones-infantiles-en-el/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/pista-de-hielo-en-las-almadrabillas-y-atracciones-infantiles-en-el/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/pista-de-hielo-en-las-almadrabillas-y-atracciones-infantiles-en-el/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/pista-de-hielo-en-las-almadrabillas-y-atracciones-infantiles-en-el/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/2026-12/espectaculo-de-drones-en-las-almadrabillas-el-26-de-diciembre/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/espectaculo-de-drones-en-las-almadrabillas-el-26-de-diciembre/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/espectaculo-de-drones-en-las-almadrabillas-el-26-de-diciembre/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/espectaculo-de-drones-en-las-almadrabillas-el-26-de-diciembre/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/2026-12/cabalgata-de-reyes-magos-de-almeria-el-5-de-enero/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/cabalgata-de-reyes-magos-de-almeria-el-5-de-enero/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/cabalgata-de-reyes-magos-de-almeria-el-5-de-enero/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/cabalgata-de-reyes-magos-de-almeria-el-5-de-enero/"/>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -320,6 +380,86 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/calendario-de-adviento-de-turismo-de-almeria-un-plan-cada-dia-hasta-el/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/calendario-de-adviento-de-turismo-de-almeria-un-plan-cada-dia-hasta-el/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/calendario-de-adviento-de-turismo-de-almeria-un-plan-cada-dia-hasta-el/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/2026-12/cabalgata-de-reyes-de-cartagena-llegada-por-mar-el-5-de-enero/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/cabalgata-de-reyes-de-cartagena-llegada-por-mar-el-5-de-enero/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/cabalgata-de-reyes-de-cartagena-llegada-por-mar-el-5-de-enero/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/cabalgata-de-reyes-de-cartagena-llegada-por-mar-el-5-de-enero/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/2026-12/cabalgata-de-reyes-de-murcia-el-5-de-enero/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/cabalgata-de-reyes-de-murcia-el-5-de-enero/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/cabalgata-de-reyes-de-murcia-el-5-de-enero/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/cabalgata-de-reyes-de-murcia-el-5-de-enero/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/2026-12/mercadillo-navideno-de-la-plaza-juan-xxiii-de-cartagena-del-6-de/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/mercadillo-navideno-de-la-plaza-juan-xxiii-de-cartagena-del-6-de/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/mercadillo-navideno-de-la-plaza-juan-xxiii-de-cartagena-del-6-de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/mercadillo-navideno-de-la-plaza-juan-xxiii-de-cartagena-del-6-de/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/2026-12/jardin-de-la-luz-de-cartagena-en-el-parque-de-la-rambla-hasta-el-9-de/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/jardin-de-la-luz-de-cartagena-en-el-parque-de-la-rambla-hasta-el-9-de/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/jardin-de-la-luz-de-cartagena-en-el-parque-de-la-rambla-hasta-el-9-de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/jardin-de-la-luz-de-cartagena-en-el-parque-de-la-rambla-hasta-el-9-de/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/2026-12/belenes-de-cartagena-32-para-visitar-del-municipal-al-de-la-asamblea/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/belenes-de-cartagena-32-para-visitar-del-municipal-al-de-la-asamblea/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/belenes-de-cartagena-32-para-visitar-del-municipal-al-de-la-asamblea/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/belenes-de-cartagena-32-para-visitar-del-municipal-al-de-la-asamblea/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/2026-12/lorca-belen-monumental-del-palacio-de-guevara-y-belen-del-paso/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/lorca-belen-monumental-del-palacio-de-guevara-y-belen-del-paso/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/lorca-belen-monumental-del-palacio-de-guevara-y-belen-del-paso/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/lorca-belen-monumental-del-palacio-de-guevara-y-belen-del-paso/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/2026-12/belen-municipal-de-murcia-en-el-palacio-episcopal/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/belen-municipal-de-murcia-en-el-palacio-episcopal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/belen-municipal-de-murcia-en-el-palacio-episcopal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/belen-municipal-de-murcia-en-el-palacio-episcopal/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/2026-12/navidad-en-aguilas-programa-del-5-de-diciembre-al-6-de-enero/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/navidad-en-aguilas-programa-del-5-de-diciembre-al-6-de-enero/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/navidad-en-aguilas-programa-del-5-de-diciembre-al-6-de-enero/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/navidad-en-aguilas-programa-del-5-de-diciembre-al-6-de-enero/"/>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -351,7 +491,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-11/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-11/"/>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.6</priority>
   </url>
 
   <url>
@@ -1101,7 +1241,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/"/>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.8</priority>
   </url>
 
   <url>
@@ -1145,11 +1285,71 @@
   </url>
 
   <url>
-    <loc>https://www.hestiayourhome.com/noticias/en/2026-12/mercado-navideno-de-almeria-en-la-rambla-y-el-parque-nicolas-salmeron/</loc>
+    <loc>https://www.hestiayourhome.com/noticias/en/2026-12/cabalgatas-de-reyes-del-5-de-enero-en-vera-mojacar-y-garrucha/</loc>
     <lastmod>2026-12-01</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/mercado-navideno-de-almeria-en-la-rambla-y-el-parque-nicolas-salmeron/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/mercado-navideno-de-almeria-en-la-rambla-y-el-parque-nicolas-salmeron/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/mercado-navideno-de-almeria-en-la-rambla-y-el-parque-nicolas-salmeron/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/cabalgatas-de-reyes-del-5-de-enero-en-vera-mojacar-y-garrucha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/cabalgatas-de-reyes-del-5-de-enero-en-vera-mojacar-y-garrucha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/cabalgatas-de-reyes-del-5-de-enero-en-vera-mojacar-y-garrucha/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/en/2026-12/blanca-navidad-en-mojacar-belen-nochevieja-infantil-y-programa-hasta/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/blanca-navidad-en-mojacar-belen-nochevieja-infantil-y-programa-hasta/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/blanca-navidad-en-mojacar-belen-nochevieja-infantil-y-programa-hasta/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/blanca-navidad-en-mojacar-belen-nochevieja-infantil-y-programa-hasta/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/en/2026-12/navidad-en-almeria-capital-mas-de-220-actividades-hasta-el-6-de-enero/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/navidad-en-almeria-capital-mas-de-220-actividades-hasta-el-6-de-enero/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/navidad-en-almeria-capital-mas-de-220-actividades-hasta-el-6-de-enero/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/navidad-en-almeria-capital-mas-de-220-actividades-hasta-el-6-de-enero/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/en/2026-12/mercado-navideno-de-la-rambla-y-christmas-food-market-en-almeria-hasta/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/mercado-navideno-de-la-rambla-y-christmas-food-market-en-almeria-hasta/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/mercado-navideno-de-la-rambla-y-christmas-food-market-en-almeria-hasta/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/mercado-navideno-de-la-rambla-y-christmas-food-market-en-almeria-hasta/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/en/2026-12/pista-de-hielo-en-las-almadrabillas-y-atracciones-infantiles-en-el/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/pista-de-hielo-en-las-almadrabillas-y-atracciones-infantiles-en-el/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/pista-de-hielo-en-las-almadrabillas-y-atracciones-infantiles-en-el/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/pista-de-hielo-en-las-almadrabillas-y-atracciones-infantiles-en-el/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/en/2026-12/espectaculo-de-drones-en-las-almadrabillas-el-26-de-diciembre/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/espectaculo-de-drones-en-las-almadrabillas-el-26-de-diciembre/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/espectaculo-de-drones-en-las-almadrabillas-el-26-de-diciembre/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/espectaculo-de-drones-en-las-almadrabillas-el-26-de-diciembre/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/en/2026-12/cabalgata-de-reyes-magos-de-almeria-el-5-de-enero/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/cabalgata-de-reyes-magos-de-almeria-el-5-de-enero/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/cabalgata-de-reyes-magos-de-almeria-el-5-de-enero/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/cabalgata-de-reyes-magos-de-almeria-el-5-de-enero/"/>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1160,6 +1360,86 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/calendario-de-adviento-de-turismo-de-almeria-un-plan-cada-dia-hasta-el/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/calendario-de-adviento-de-turismo-de-almeria-un-plan-cada-dia-hasta-el/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/calendario-de-adviento-de-turismo-de-almeria-un-plan-cada-dia-hasta-el/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/en/2026-12/cabalgata-de-reyes-de-cartagena-llegada-por-mar-el-5-de-enero/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/cabalgata-de-reyes-de-cartagena-llegada-por-mar-el-5-de-enero/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/cabalgata-de-reyes-de-cartagena-llegada-por-mar-el-5-de-enero/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/cabalgata-de-reyes-de-cartagena-llegada-por-mar-el-5-de-enero/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/en/2026-12/cabalgata-de-reyes-de-murcia-el-5-de-enero/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/cabalgata-de-reyes-de-murcia-el-5-de-enero/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/cabalgata-de-reyes-de-murcia-el-5-de-enero/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/cabalgata-de-reyes-de-murcia-el-5-de-enero/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/en/2026-12/mercadillo-navideno-de-la-plaza-juan-xxiii-de-cartagena-del-6-de/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/mercadillo-navideno-de-la-plaza-juan-xxiii-de-cartagena-del-6-de/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/mercadillo-navideno-de-la-plaza-juan-xxiii-de-cartagena-del-6-de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/mercadillo-navideno-de-la-plaza-juan-xxiii-de-cartagena-del-6-de/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/en/2026-12/jardin-de-la-luz-de-cartagena-en-el-parque-de-la-rambla-hasta-el-9-de/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/jardin-de-la-luz-de-cartagena-en-el-parque-de-la-rambla-hasta-el-9-de/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/jardin-de-la-luz-de-cartagena-en-el-parque-de-la-rambla-hasta-el-9-de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/jardin-de-la-luz-de-cartagena-en-el-parque-de-la-rambla-hasta-el-9-de/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/en/2026-12/belenes-de-cartagena-32-para-visitar-del-municipal-al-de-la-asamblea/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/belenes-de-cartagena-32-para-visitar-del-municipal-al-de-la-asamblea/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/belenes-de-cartagena-32-para-visitar-del-municipal-al-de-la-asamblea/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/belenes-de-cartagena-32-para-visitar-del-municipal-al-de-la-asamblea/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/en/2026-12/lorca-belen-monumental-del-palacio-de-guevara-y-belen-del-paso/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/lorca-belen-monumental-del-palacio-de-guevara-y-belen-del-paso/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/lorca-belen-monumental-del-palacio-de-guevara-y-belen-del-paso/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/lorca-belen-monumental-del-palacio-de-guevara-y-belen-del-paso/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/en/2026-12/belen-municipal-de-murcia-en-el-palacio-episcopal/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/belen-municipal-de-murcia-en-el-palacio-episcopal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/belen-municipal-de-murcia-en-el-palacio-episcopal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/belen-municipal-de-murcia-en-el-palacio-episcopal/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://www.hestiayourhome.com/noticias/en/2026-12/navidad-en-aguilas-programa-del-5-de-diciembre-al-6-de-enero/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.hestiayourhome.com/noticias/2026-12/navidad-en-aguilas-programa-del-5-de-diciembre-al-6-de-enero/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-12/navidad-en-aguilas-programa-del-5-de-diciembre-al-6-de-enero/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-12/navidad-en-aguilas-programa-del-5-de-diciembre-al-6-de-enero/"/>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1191,7 +1471,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.hestiayourhome.com/noticias/en/2026-11/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hestiayourhome.com/noticias/2026-11/"/>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.6</priority>
   </url>
 
   <url>

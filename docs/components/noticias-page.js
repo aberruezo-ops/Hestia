@@ -7,8 +7,8 @@
 
 const NOTICIAS = {
   "edition": {
-    "es": "Noviembre 2026",
-    "en": "November 2026"
+    "es": "Diciembre 2026",
+    "en": "December 2026"
   },
   "updated": {
     "es": "Actualizado cada mes por Hestía",
@@ -20,12 +20,12 @@ const NOTICIAS = {
     "slug": "mar.html",
     "accent": "var(--vm)",
     "curiosidad": {
-      "es": "Noviembre le sienta bien a la terraza esquinera de Hestía Mar. Con máximas en torno a los 20°C y la luz baja del otoño, se desayuna fuera entre palmeras, con vistas parciales al mar, y la playa, a 300–400 m, es un paseo tranquilo de cinco minutos.",
-      "en": "November suits the corner terrace at Hestía Mar. With highs around 20°C and the low autumn light, breakfast outside among the palm trees, with partial sea views, and the beach, 300–400 m away, is a five-minute walk in peace."
+      "es": "En diciembre la terraza esquinera de Hestía Mar recibe el sol de mediodía, con máximas en torno a los 17°C. Entre palmeras y con vistas parciales al mar, es el sitio para comer fuera mientras en casa ya se habla de abrigos. La playa queda a 300–400 m, unos cinco minutos a pie.",
+      "en": "In December the corner terrace at Hestía Mar gets the midday sun, with highs around 17°C. Among the palm trees and with partial sea views, it is the place to eat outside while back home people are talking about coats. The beach is 300–400 m away, about five minutes on foot."
     },
     "reco": {
-      "es": "Baja a la playa a media mañana, cuando el sol ya calienta, y camina la orilla hasta donde te apetezca. Vuelve a comer a la terraza: es el mes de la chaqueta fina y del mar sin prisa.",
-      "en": "Head down to the beach mid-morning, when the sun is warm, and walk the shoreline as far as you feel like. Come back to eat on the terrace: this is the month of the light jacket and the unhurried sea."
+      "es": "Aprovecha las horas centrales: paseo por la orilla a media mañana y comida en la terraza. Por la tarde, acércate a Vera a ver el Belén Monumental y vuelve con la última luz.",
+      "en": "Make the most of the middle of the day: a walk along the shore mid-morning and lunch on the terrace. In the afternoon, drive into Vera to see the Belén Monumental and come back with the last light."
     }
   }, {
     "num": "02",
@@ -33,12 +33,12 @@ const NOTICIAS = {
     "slug": "thalassa.html",
     "accent": "var(--vt)",
     "curiosidad": {
-      "es": "Cuando las tardes refrescan, el SPA comunitario de Thalassa se vuelve el plan: piscina climatizada, jacuzzi, sauna, pediluvio, gimnasio y zona de relax. Y arriba, la terraza con el Mediterráneo de frente y, hacia el interior, el Salar de los Canos.",
-      "en": "When the evenings cool down, the shared spa at Thalassa becomes the plan: heated pool, jacuzzi, sauna, foot bath, gym and relaxation area. And upstairs, the terrace with the Mediterranean ahead and, inland, the Salar de los Canos."
+      "es": "Diciembre es el mes del SPA comunitario de Thalassa: piscina climatizada, jacuzzi, sauna, pediluvio, gimnasio y zona de relax. Arriba, la terraza panorámica mira al Mediterráneo y, hacia el interior, al Salar de los Canos, que en invierno se ve con una luz muy limpia.",
+      "en": "December is the month for the shared spa at Thalassa: heated pool, jacuzzi, sauna, foot bath, gym and relaxation area. Upstairs, the panoramic terrace looks out to the Mediterranean and, inland, to the Salar de los Canos, which in winter you see in very clear light."
     },
     "reco": {
-      "es": "Dedica la mañana a la costa y deja el SPA para después: sauna y jacuzzi al caer la tarde saben distinto en noviembre. Si el mediodía acompaña, las pistas de pádel y tenis comunitarias también están a mano.",
-      "en": "Spend the morning on the coast and keep the spa for later: sauna and jacuzzi at the end of the day feel different in November. If midday is mild, the shared padel and tennis courts are close by too."
+      "es": "Mañana de costa, tarde de sauna y jacuzzi, y cena con la terraza de fondo. Si el día acompaña, las pistas de pádel y tenis comunitarias están a mano para un partido al sol.",
+      "en": "A morning on the coast, an afternoon of sauna and jacuzzi, and dinner with the terrace as a backdrop. If the day is mild, the shared padel and tennis courts are close by for a game in the sun."
     }
   }, {
     "num": "03",
@@ -46,12 +46,12 @@ const NOTICIAS = {
     "slug": "salinas.html",
     "accent": "var(--vs-dk)",
     "curiosidad": {
-      "es": "Noviembre es pleno invierno de estancia larga (de septiembre a junio, a partir de 31 noches) y Salinas, el más grande de los tres con 87 m², lo aprovecha: dos terrazas, grandes jardines con riachuelos, fibra de 300 a 600 Mbps y una mesa de trabajo bajo petición para teletrabajar con sol.",
-      "en": "November is deep into the long-stay season (September to June, from 31 nights) and Salinas, the largest of the three at 87 m², makes the most of it: two terraces, large gardens with streams, fibre from 300 to 600 Mbps and a work desk on request for remote work in the sun."
+      "es": "Salinas es el más grande de los tres, con 87 m² y dos terrazas, y en diciembre se nota: espacio para pasar las fiestas sin agobios, cocina equipada y grandes jardines con riachuelos. A un paseo corto queda la reserva de aves de las Salinas de Puerto Rey.",
+      "en": "Salinas is the largest of the three, at 87 m² with two terraces, and in December you notice it: room to spend the holidays without feeling cramped, a fully equipped kitchen and large gardens with streams. The Salinas de Puerto Rey bird reserve is a short walk away."
     },
     "reco": {
-      "es": "Sal temprano hacia la reserva de aves de las Salinas de Puerto Rey, a un paseo corto, con prismáticos y una capa ligera. A media mañana el sol ya templa y el paseo de vuelta por los jardines cierra la ruta.",
-      "en": "Head out early to the Salinas de Puerto Rey bird reserve, a short walk away, with binoculars and a light layer. By mid-morning the sun is warm and the walk back through the gardens closes the route."
+      "es": "Sal temprano con prismáticos hacia la reserva de aves y vuelve por los jardines cuando el sol ya templa. Las mascotas son bienvenidas con petición previa, así que el perro también puede venir de paseo.",
+      "en": "Head out early with binoculars to the bird reserve and come back through the gardens once the sun has warmed up. Pets are welcome on request, so the dog can come along too."
     }
   }],
   "territorio": [{
@@ -62,35 +62,95 @@ const NOTICIAS = {
     "icon": "🌊",
     "accent": "var(--sol)",
     "articles": [{
-      "months": [11],
+      "months": [12],
+      "tag": {
+        "es": "Belenes",
+        "en": "Nativity scenes"
+      },
+      "titulo": {
+        "es": "Belén Monumental de Vera, del 3 de diciembre al 10 de enero",
+        "en": "Vera's Belén Monumental, from 3 December to 10 January"
+      },
+      "cuerpo": {
+        "es": "El Convento de la Victoria acoge el Belén Monumental de Vera, este año con la obra «Una parada en el camino», de Antonio de Haro Márquez. Se inaugura el jueves 3 de diciembre y se puede visitar hasta el 10 de enero, con horario de mañana y tarde que cambia en festivos. Confirma el programa en el Ayuntamiento.",
+        "en": "The Convento de la Victoria hosts Vera's Belén Monumental, this year with the piece «Una parada en el camino» by Antonio de Haro Márquez. It opens on Thursday 3 December and can be visited until 10 January, with morning and afternoon hours that change on public holidays. Check the programme with the town hall."
+      },
+      "icon": "spark"
+    }, {
+      "months": [12],
+      "tag": {
+        "es": "Navidad",
+        "en": "Christmas"
+      },
+      "titulo": {
+        "es": "Navidades Mágicas de Vera: videomapping, ruta de belenes y El Cascanueces",
+        "en": "Vera's Magical Christmas: projection mapping, a nativity trail and The Nutcracker"
+      },
+      "cuerpo": {
+        "es": "El programa navideño de Vera reúne actividades culturales, musicales y familiares: un videomapping en la Plaza Mayor del 4 al 29 de diciembre, una ruta de belenes repartidos por el pueblo y funciones en el Auditorio Ciudad de Vera, entre ellas el ballet «El Cascanueces» el 11 de diciembre. Confirma el programa en el Ayuntamiento antes de ir.",
+        "en": "Vera's Christmas programme brings together cultural, musical and family activities: projection mapping on the Plaza Mayor, a trail of nativity scenes around the town and shows at the Auditorio Ciudad de Vera, including the ballet «The Nutcracker» on 11 December. Check the programme with the town hall before you go."
+      },
+      "icon": "ticket"
+    }, {
+      "months": [12],
+      "tag": {
+        "es": "Mercadillo",
+        "en": "Market"
+      },
+      "titulo": {
+        "es": "Mercadillo de Navidad en Macenas (Mojácar), el sábado 5 de diciembre",
+        "en": "Christmas market in Macenas (Mojácar), Saturday 5 December"
+      },
+      "cuerpo": {
+        "es": "Macenas estrena mercadillo navideño con más de 40 puestos de artesanía y comida y talleres para niños, como decorar galletas o escribir la carta a Papá Noel. Es el sábado 5 de diciembre, de 11:00 a 18:00, en la costa de Mojácar, a poco más de 20 minutos en coche de Vera Playa.",
+        "en": "Macenas launches its first Christmas market, with more than 40 craft and food stalls and workshops for children, such as decorating biscuits or writing a letter to Father Christmas. It runs on Saturday 5 December, from 11:00 to 18:00, on the Mojácar coast, a little over 20 minutes by car from Vera Playa."
+      },
+      "icon": "cart"
+    }, {
+      "months": [12],
       "tag": {
         "es": "Playa",
         "en": "Beach"
       },
       "titulo": {
-        "es": "Noviembre en Vera Playa: sol de invierno y la playa para ti",
-        "en": "November in Vera Playa: winter sun and the beach to yourself"
+        "es": "Diciembre en Vera Playa: sol de invierno junto al mar",
+        "en": "December in Vera Playa: winter sun by the sea"
       },
       "cuerpo": {
-        "es": "Con 320 días de sol al año, noviembre sigue siendo un mes de salir a la calle: las máximas rondan los 20°C y las mínimas los 12°C. La playa larga, de arena fina, se recorre a pie sin prisa y casi sin gente. Es un mes de abrigo ligero, no de bufanda.",
-        "en": "With 320 days of sunshine a year, November is still a month for being outdoors: highs hover around 20°C and lows around 12°C. The long fine-sand beach is a walk at your own pace, almost empty. A light jacket month, not a scarf one."
+        "es": "Diciembre trae máximas en torno a los 17°C y mínimas cerca de los 9°C, con días cortos pero luminosos. La playa larga de arena fina se pasea casi en soledad y a mediodía apetece sentarse al sol con un café. Es un mes de chaqueta, no de abrigo grueso.",
+        "en": "December brings highs around 17°C and lows close to 9°C, with short but bright days. The long fine-sand beach is almost empty for a walk, and at midday you will want to sit in the sun with a coffee. It is a jacket month, not a heavy-coat one."
       },
-      "icon": "umbrella"
+      "icon": "sun"
     }, {
-      "months": [11],
+      "months": [12],
       "tag": {
-        "es": "Teletrabajo",
-        "en": "Remote work"
+        "es": "Reyes Magos",
+        "en": "Three Kings"
       },
       "titulo": {
-        "es": "Noviembre, buen mes para trabajar desde la costa",
-        "en": "November, a good month to work from the coast"
+        "es": "Cabalgatas de Reyes del 5 de enero en Vera, Mojácar y Garrucha",
+        "en": "Three Kings parades on 5 January in Vera, Mojácar and Garrucha"
       },
       "cuerpo": {
-        "es": "Las estancias largas de Hestía van de septiembre a junio y empiezan en 31 noches. Con fibra de 300 a 600 Mbps y una mesa de trabajo bajo petición, el invierno suave de Vera Playa convierte el teletrabajo en una rutina con sol. Mira las condiciones en la página de estancias largas.",
-        "en": "Hestía long stays run from September to June and start at 31 nights. With fibre from 300 to 600 Mbps and a work desk on request, Vera Playa's mild winter turns remote work into a routine with sunshine. Check the terms on the long stays page."
+        "es": "La tarde del 5 de enero los Reyes Magos recorren los pueblos de la comarca. En Vera, la cabalgata cuenta ya con sus Reyes designados y con la Banda Municipal; en Mojácar sale a las 17:30 de la Plaza Nueva, tras la adoración a los Reyes a las 17:00 en la iglesia de Santa María; en Garrucha también hay cabalgata esa tarde. Confirma horarios y recorridos en cada Ayuntamiento antes de ir.",
+        "en": "On the afternoon of 5 January the Three Kings tour the towns of the area. In Vera the parade already has its Kings chosen and the Municipal Band; in Mojácar it leaves Plaza Nueva at 17:30, after the adoration of the Kings at 17:00 in the church of Santa María; Garrucha also holds a parade that afternoon. Check times and routes with each town hall before you go."
       },
-      "icon": "coffee"
+      "icon": "ticket"
+    }, {
+      "months": [12],
+      "tag": {
+        "es": "Mojácar",
+        "en": "Mojácar"
+      },
+      "titulo": {
+        "es": "Blanca Navidad en Mojácar: belén, Nochevieja Infantil y programa hasta el 6 de enero",
+        "en": "Blanca Navidad in Mojácar: nativity scene, Children's New Year's Eve and a programme until 6 January"
+      },
+      "cuerpo": {
+        "es": "Mojácar celebra su Blanca Navidad con más de treinta propuestas culturales, gastronómicas y familiares del 5 de diciembre al 6 de enero. El belén municipal está en la Plaza del Parterre y el mercado navideño se inauguró el 18 de diciembre en la Plaza del Frontón; el Ayuntamiento no indica hasta cuándo. Para el 31 de diciembre se anuncia una Nochevieja Infantil con campanadas y nevada artificial; la hora y el lugar exactos conviene confirmarlos en el Ayuntamiento. Mojácar queda a poco más de 20 minutos en coche de Vera Playa.",
+        "en": "Mojácar celebrates its Blanca Navidad with more than thirty cultural, food and family activities from 5 December to 6 January. The municipal nativity scene is in Plaza del Parterre and the Christmas market opened on 18 December in Plaza del Frontón; the town hall does not say until when. On 31 December a Children's New Year's Eve with chimes and artificial snow is announced; confirm the exact time and place with the town hall. Mojácar is a little over 20 minutes by car from Vera Playa."
+      },
+      "icon": "spark"
     }]
   }, {
     "cat": {
@@ -100,35 +160,95 @@ const NOTICIAS = {
     "icon": "🎤",
     "accent": "var(--vm)",
     "articles": [{
-      "months": [11],
+      "months": [12],
       "tag": {
-        "es": "Cine",
-        "en": "Film"
+        "es": "Navidad",
+        "en": "Christmas"
       },
       "titulo": {
-        "es": "FICAL, el Festival de Cine de Almería, del 13 al 22 de noviembre",
-        "en": "FICAL, the Almería Film Festival, 13 to 22 November"
+        "es": "Navidad en Almería capital: más de 220 actividades hasta el 6 de enero",
+        "en": "Christmas in Almería city: more than 220 activities until 6 January"
       },
       "cuerpo": {
-        "es": "El Festival Internacional de Cine de Almería llega a su 25.ª edición con sede principal en la Plaza Bendicho, en la capital. Son diez días de proyecciones en una provincia con larga relación con el cine. Las fechas están anunciadas, pero confirma el programa en la web del festival antes de ir.",
-        "en": "The Almería International Film Festival reaches its 25th edition with its main venue at Plaza Bendicho, in the capital. Ten days of screenings in a province with a long relationship with cinema. Dates are announced, but check the programme on the festival website before you go."
+        "es": "La Navidad de Almería capital va del 27 de noviembre al 6 de enero, con más de 220 actividades repartidas por más de treinta espacios de la ciudad, en torno a un millón y medio de luces y dos abetos de 18 metros. El Paseo y el Tinglado del puerto son protagonistas. Es un plan fácil de combinar con una jornada en la capital: confirma horarios de cada actividad en la web del Ayuntamiento.",
+        "en": "Christmas in Almería city runs from 27 November to 6 January, with more than 220 activities across more than thirty spaces, around one and a half million lights and two 18-metre fir trees. The Paseo and the port's Tinglado are the stars. It is an easy plan to combine with a day in the city: check the time of each activity on the city council website."
+      },
+      "icon": "spark"
+    }, {
+      "months": [12],
+      "tag": {
+        "es": "Mercado",
+        "en": "Market"
+      },
+      "titulo": {
+        "es": "Mercado navideño de la Rambla y Christmas Food Market en Almería, hasta el 5 de enero",
+        "en": "Almería Christmas market on the Rambla and Christmas Food Market, until 5 January"
+      },
+      "cuerpo": {
+        "es": "El mercado navideño de la Rambla (avenida Federico García Lorca) reúne unas 70 casetas del 27 de noviembre al 5 de enero. A él se suma el nuevo Christmas Food Market, con 15 puestos de comida en el Parque Nicolás Salmerón, y un carrusel en la Puerta de Purchena. Los listados no coinciden en todos los detalles: confirma el programa en el Ayuntamiento.",
+        "en": "The Christmas market on the Rambla (avenida Federico García Lorca) gathers about 70 stalls from 27 November to 5 January. It is joined by the new Christmas Food Market, with 15 food stalls in Parque Nicolás Salmerón, and a carousel at Puerta de Purchena. Listings do not agree on every detail: check the programme with the city council."
+      },
+      "icon": "cart"
+    }, {
+      "months": [12],
+      "tag": {
+        "es": "Familias",
+        "en": "Families"
+      },
+      "titulo": {
+        "es": "Pista de hielo en las Almadrabillas y atracciones infantiles en el Mirador de la Rambla",
+        "en": "Ice rink at Las Almadrabillas and children's rides at the Mirador de la Rambla"
+      },
+      "cuerpo": {
+        "es": "La pista de hielo se traslada este año de la Rambla a la explanada de las Almadrabillas, junto al Cable del Mineral, y está abierta del 27 de noviembre al 5 de enero. Las atracciones infantiles están en el Mirador de la Rambla desde el 4 de diciembre. Confirma horarios y entradas en el Ayuntamiento antes de ir.",
+        "en": "The ice rink moves this year from the Rambla to the Las Almadrabillas esplanade, next to the Cable del Mineral, and is open from 27 November to 5 January. Children's rides are at the Mirador de la Rambla from 4 December. Check times and tickets with the city council before you go."
+      },
+      "icon": "walk"
+    }, {
+      "months": [12],
+      "tag": {
+        "es": "Espectáculo",
+        "en": "Show"
+      },
+      "titulo": {
+        "es": "Espectáculo de drones en las Almadrabillas, el 26 de diciembre",
+        "en": "Drone show at Las Almadrabillas on 26 December"
+      },
+      "cuerpo": {
+        "es": "El 26 de diciembre a las 20:00 hay un espectáculo de drones en la explanada de las Almadrabillas, coincidiendo con el Día del Pendón. Es un buen cierre de tarde en la capital después de pasear por el mercado de la Rambla. Confirma el programa en el Ayuntamiento.",
+        "en": "On 26 December at 20:00 there is a drone show on the Las Almadrabillas esplanade, coinciding with the Día del Pendón. It is a good way to end an afternoon in the city after strolling through the Rambla market. Check the programme with the city council."
+      },
+      "icon": "camera"
+    }, {
+      "months": [12],
+      "tag": {
+        "es": "Reyes Magos",
+        "en": "Three Kings"
+      },
+      "titulo": {
+        "es": "Cabalgata de Reyes Magos de Almería, el 5 de enero",
+        "en": "Almería Three Kings parade, 5 January"
+      },
+      "cuerpo": {
+        "es": "La Navidad de Almería capital se cierra con la Cabalgata de Reyes Magos del 5 de enero. La hora y el recorrido los publica el Ayuntamiento: confirma el programa antes de ir. Desde Vera Playa conviene salir con margen para aparcar.",
+        "en": "Christmas in Almería city closes with the Three Kings parade on 5 January. The city council publishes the time and route: check the programme before you go. From Vera Playa, leave with time to spare to find parking."
       },
       "icon": "ticket"
     }, {
-      "months": [11],
+      "months": [12],
       "tag": {
-        "es": "Naturaleza",
-        "en": "Nature"
+        "es": "Planes",
+        "en": "Plans"
       },
       "titulo": {
-        "es": "Flamencos en las Salinas de Cabo de Gata: el invierno es su temporada",
-        "en": "Flamingos at the Cabo de Gata salt flats: winter is their season"
+        "es": "Calendario de Adviento de Turismo de Almería: un plan cada día hasta el 24",
+        "en": "Turismo de Almería's Advent calendar: one plan a day until the 24th"
       },
       "cuerpo": {
-        "es": "Las colonias de flamencos se ven en las salinas del Cabo de Gata durante todo el invierno, y algunos se quedan el año entero. Las mejores horas son el amanecer y el atardecer, cuando las aves se mueven más. Lleva prismáticos, una capa ligera y respeta los miradores señalizados.",
-        "en": "Flamingo colonies can be seen on the Cabo de Gata salt flats throughout winter, and some stay all year. The best hours are sunrise and sunset, when the birds are most active. Bring binoculars, a light layer and stay at the marked viewpoints."
+        "es": "Turismo de Almería propone un calendario de Adviento con un plan distinto cada día del 1 al 24 de diciembre por la provincia, pensado para descubrir pueblos, naturaleza y tradiciones navideñas. Es una buena forma de elegir excursión desde Vera Playa: consulta el plan del día en su web antes de salir.",
+        "en": "Turismo de Almería offers an Advent calendar with a different plan each day from 1 to 24 December around the province, designed to discover villages, nature and Christmas traditions. It is a good way to choose a day trip from Vera Playa: check the plan of the day on their website before setting off."
       },
-      "icon": "camera"
+      "icon": "ticket"
     }]
   }, {
     "cat": {
@@ -138,20 +258,155 @@ const NOTICIAS = {
     "icon": "⛵",
     "accent": "var(--vs-dk)",
     "articles": [{
-      "months": [11],
+      "months": [12],
       "tag": {
-        "es": "Fiestas",
-        "en": "Festival"
+        "es": "Reyes Magos",
+        "en": "Three Kings"
       },
       "titulo": {
-        "es": "Fiestas del Milagro y Romería de Bolnuevo, en Mazarrón, del 13 al 22 de noviembre",
-        "en": "Fiestas del Milagro and Bolnuevo Pilgrimage, in Mazarrón, 13 to 22 November"
+        "es": "Cabalgata de Reyes de Cartagena: llegada por mar el 5 de enero",
+        "en": "Cartagena Three Kings parade: arrival by sea on 5 January"
       },
       "cuerpo": {
-        "es": "Mazarrón anuncia sus Fiestas del Milagro con la Romería de Bolnuevo, con entrada libre, del 13 al 22 de noviembre. Bolnuevo es también la playa de Las Gredas que te recomendamos en octubre, así que es buena excusa para volver. Confirma el programa en el ayuntamiento, las fechas y actividades pueden variar.",
-        "en": "Mazarrón announces its Fiestas del Milagro with the Bolnuevo Pilgrimage, free to attend, from 13 to 22 November. Bolnuevo is also home to the Las Gredas beach we recommended in October, so it is a good excuse to return. Check the programme with the town hall, as dates and activities may change."
+        "es": "El 5 de enero los Reyes Magos llegan a Cartagena en barco por el puerto hacia las 12:30 y recogen las cartas en la plaza del Ayuntamiento. La Gran Cabalgata sale a las 18:00 y termina en la plaza del Ayuntamiento. Antes, el sábado 2 de enero a las 18:30, desfilan los Emisarios Reales. Confirma horarios y calles en navidad.cartagena.es.",
+        "en": "On 5 January the Three Kings arrive in Cartagena by boat at the port around 12:30 and collect letters in the town hall square. The Gran Cabalgata leaves at 18:00 and ends in the town hall square. Before that, on Saturday 2 January at 18:30, the Royal Emissaries parade. Check times and streets at navidad.cartagena.es."
+      },
+      "icon": "ticket"
+    }, {
+      "months": [12],
+      "tag": {
+        "es": "Reyes Magos",
+        "en": "Three Kings"
+      },
+      "titulo": {
+        "es": "Cabalgata de Reyes de Murcia, el 5 de enero",
+        "en": "Murcia Three Kings parade, 5 January"
+      },
+      "cuerpo": {
+        "es": "La cabalgata de Reyes de Murcia sale a las 17:00 del 5 de enero. Si te animas a pasar el día en la ciudad, puedes combinarla con el belén municipal del Palacio Episcopal. Confirma el recorrido en el Ayuntamiento antes de ir.",
+        "en": "The Murcia Three Kings parade leaves at 17:00 on 5 January. If you fancy spending the day in the city, you can combine it with the municipal nativity scene at the Palacio Episcopal. Check the route with the city council before you go."
+      },
+      "icon": "ticket"
+    }, {
+      "months": [12],
+      "tag": {
+        "es": "Mercadillo",
+        "en": "Market"
+      },
+      "titulo": {
+        "es": "Mercadillo navideño de la plaza Juan XXIII de Cartagena, del 6 de diciembre al 5 de enero",
+        "en": "Cartagena Christmas market at Plaza Juan XXIII, from 6 December to 5 January"
+      },
+      "cuerpo": {
+        "es": "El mercadillo de artesanía y regalos de la plaza Juan XXIII de Cartagena funciona del 6 de diciembre al 5 de enero, ambos incluidos, y es uno de los cinco mercados navideños de la ciudad. Los horarios varían según la fuente: confirma el programa en navidad.cartagena.es antes de ir.",
+        "en": "The crafts and gifts market in Plaza Juan XXIII in Cartagena runs from 6 December to 5 January, both included, and is one of the city's five Christmas markets. Opening hours vary by source: check the programme at navidad.cartagena.es before you go."
+      },
+      "icon": "cart"
+    }, {
+      "months": [12],
+      "tag": {
+        "es": "Luces",
+        "en": "Lights"
+      },
+      "titulo": {
+        "es": "Jardín de la Luz de Cartagena, en el Parque de la Rambla hasta el 9 de enero",
+        "en": "Cartagena's Jardín de la Luz, in Parque de la Rambla until 9 January"
+      },
+      "cuerpo": {
+        "es": "Cartagena inauguró el 17 de diciembre su Jardín de la Luz en el Parque de la Rambla, que permanece abierto hasta el 9 de enero. Forma parte de una programación de cerca de 300 actividades en nueve espacios, con cinco mercados navideños. Confirma horarios en navidad.cartagena.es.",
+        "en": "Cartagena opened its Jardín de la Luz in Parque de la Rambla on 17 December, and it stays open until 9 January. It is part of a programme of nearly 300 activities in nine spaces, with five Christmas markets. Check times at navidad.cartagena.es."
       },
       "icon": "spark"
+    }, {
+      "months": [12],
+      "tag": {
+        "es": "Belenes",
+        "en": "Nativity scenes"
+      },
+      "titulo": {
+        "es": "Belenes de Cartagena: 32 para visitar, del municipal al de la Asamblea Regional",
+        "en": "Cartagena nativity scenes: 32 to visit, from the municipal one to the Regional Assembly's"
+      },
+      "cuerpo": {
+        "es": "Cartagena propone 32 belenes visitables. El belén municipal de la plaza San Francisco se puede ver del 6 de diciembre al 10 de enero, y el de la Asamblea Regional, con 350 figuras, hasta el 5 de enero, de lunes a sábado por la mañana y con tardes añadidas jueves y viernes. Confirma los horarios antes de ir.",
+        "en": "Cartagena offers 32 nativity scenes to visit. The municipal one in Plaza San Francisco can be seen from 6 December to 10 January, and the Regional Assembly's, with 350 figures, until 5 January, Monday to Saturday mornings with extra afternoons on Thursday and Friday. Check the times before you go."
+      },
+      "icon": "buildings"
+    }, {
+      "months": [12],
+      "tag": {
+        "es": "Belenes",
+        "en": "Nativity scenes"
+      },
+      "titulo": {
+        "es": "Lorca: Belén Monumental del Palacio de Guevara y Belén del Paso Encarnado",
+        "en": "Lorca: the Belén Monumental at Palacio de Guevara and the Paso Encarnado nativity scene"
+      },
+      "cuerpo": {
+        "es": "En Lorca, a algo más de una hora en coche de Vera Playa, el Belén Monumental del Palacio de Guevara abrió el 8 de diciembre y los días 1 y 6 de enero solo abre de 17:00 a 20:30. El Belén del Paso Encarnado se inauguró el 10 de diciembre en la Casa del Paso. Confirma horarios en el Ayuntamiento.",
+        "en": "In Lorca, a little over an hour by car from Vera Playa, the Belén Monumental at Palacio de Guevara opened on 8 December and on 1 and 6 January it only opens from 17:00 to 20:30. The Paso Encarnado nativity scene opened on 10 December at the Casa del Paso. Check times with the town hall."
+      },
+      "icon": "buildings"
+    }, {
+      "months": [12],
+      "tag": {
+        "es": "Belenes",
+        "en": "Nativity scenes"
+      },
+      "titulo": {
+        "es": "Belén municipal de Murcia en el Palacio Episcopal",
+        "en": "Murcia's municipal nativity scene at the Palacio Episcopal"
+      },
+      "cuerpo": {
+        "es": "El belén municipal de Murcia se inauguró el 7 de diciembre en el Palacio Episcopal, junto a la catedral. Es una buena excusa para pasar un día en la ciudad. Las fechas de cierre y los horarios los publica el Ayuntamiento: confírmalos antes de ir.",
+        "en": "Murcia's municipal nativity scene opened on 7 December at the Palacio Episcopal, next to the cathedral. It is a good excuse to spend a day in the city. Closing dates and times are published by the city council: confirm them before you go."
+      },
+      "icon": "buildings"
+    }, {
+      "months": [12],
+      "tag": {
+        "es": "Navidad",
+        "en": "Christmas"
+      },
+      "titulo": {
+        "es": "Navidad en Águilas: programa del 5 de diciembre al 6 de enero",
+        "en": "Christmas in Águilas: programme from 5 December to 6 January"
+      },
+      "cuerpo": {
+        "es": "Águilas reparte durante cinco semanas, del 5 de diciembre al 6 de enero, actividades culturales, infantiles y deportivas. El calendario detallado se publica en la web del Ayuntamiento: confirma el programa allí. Águilas queda a unos 40 minutos en coche de Vera Playa.",
+        "en": "Águilas spreads cultural, children's and sports activities over five weeks, from 5 December to 6 January. The detailed calendar is published on the town hall website: check the programme there. Águilas is about 40 minutes by car from Vera Playa."
+      },
+      "icon": "sun"
+    }, {
+      "months": [12],
+      "tag": {
+        "es": "Música",
+        "en": "Music"
+      },
+      "titulo": {
+        "es": "Concierto de Navidad de la Banda Sinfónica de Águilas, el 26 de diciembre",
+        "en": "Christmas concert by the Águilas Symphonic Band, 26 December"
+      },
+      "cuerpo": {
+        "es": "La Banda Sinfónica del Patronato Musical Aguileño toca el sábado 26 de diciembre a las 20:00 en el Auditorio y Palacio de Congresos Infanta Doña Elena de Águilas, con entrada libre hasta completar aforo. Águilas queda a unos 40 minutos en coche de Vera Playa. Confirma el programa antes de ir.",
+        "en": "The Águilas Symphonic Band (Patronato Musical Aguileño) plays on Saturday 26 December at 20:00 at the Auditorio y Palacio de Congresos Infanta Doña Elena in Águilas, with free entry until the venue is full. Águilas is about 40 minutes by car from Vera Playa. Check the programme before you go."
+      },
+      "icon": "mic"
+    }, {
+      "months": [12],
+      "tag": {
+        "es": "Deporte",
+        "en": "Sport"
+      },
+      "titulo": {
+        "es": "Carrera Popular de Navidad en Águilas, el 20 de diciembre",
+        "en": "Christmas fun run in Águilas, 20 December"
+      },
+      "cuerpo": {
+        "es": "El Patronato Deportivo Municipal de Águilas incluye en su calendario la Carrera Popular de Navidad del domingo 20 de diciembre. Es un plan para correr o animar junto al mar antes de las fiestas. El recorrido, la hora y las inscripciones se publican en la web del Patronato: confirma el programa allí.",
+        "en": "The Águilas municipal sports board lists the Christmas fun run on Sunday 20 December in its calendar. It is a plan to run, or to cheer, by the sea before the holidays. The route, start time and registration are published on the board's website: check the programme there."
+      },
+      "icon": "walk"
     }]
   }]
 };
