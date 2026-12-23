@@ -248,7 +248,26 @@ const Header = ({
       }
     }, 10000);
   };
-  const vitruvio = !vitMin ? ReactDOM.createPortal(/*#__PURE__*/React.createElement("div", {
+
+  // El dibujo de la H no se muestra mientras el aviso de cookies esté pendiente:
+  // aparece al aceptar o rechazar (evento que lanza <Cookies/>).
+  const [cookiesPending, setCookiesPending] = React.useState(() => {
+    try {
+      return !localStorage.getItem('hestia-cookies');
+    } catch (_) {
+      return false;
+    }
+  });
+  React.useEffect(() => {
+    const sync = () => {
+      try {
+        setCookiesPending(!localStorage.getItem('hestia-cookies'));
+      } catch (_) {}
+    };
+    window.addEventListener('hestia:cookies-change', sync);
+    return () => window.removeEventListener('hestia:cookies-change', sync);
+  }, []);
+  const vitruvio = !vitMin && !cookiesPending ? ReactDOM.createPortal(/*#__PURE__*/React.createElement("div", {
     className: `hero-vitruvio${vitHidden ? ' hv-offhero' : ''}`
   }, /*#__PURE__*/React.createElement("div", {
     className: "hv-inner"
@@ -810,6 +829,7 @@ const Cookies = ({
   React.useEffect(() => {
     const reopen = () => {
       localStorage.removeItem('hestia-cookies');
+      window.dispatchEvent(new CustomEvent('hestia:cookies-change'));
       setVisible(true);
     };
     window.addEventListener('hestia:cookies-reopen', reopen);
@@ -832,6 +852,7 @@ const Cookies = ({
   }, []);
   const close = mode => {
     localStorage.setItem('hestia-cookies', mode);
+    window.dispatchEvent(new CustomEvent('hestia:cookies-change'));
     setVisible(false);
   };
   return /*#__PURE__*/React.createElement("div", {
