@@ -110,101 +110,6 @@ const Header = ({ mode, scrolled, lang }) => {
     } catch (_) {}
   }, []);
 
-  // vitMin: se lee de sessionStorage para funcionar en cualquier página.
-  // Por defecto minimizado: su posición fija está calculada para el hero a
-  // pantalla completa de la home (top: 100vh - ...), y en el resto de páginas
-  // (hero mucho más bajo) tapa el H1 y los CTA si arranca expandido.
-  const [vitMin, setVitMin] = React.useState(() => {
-    try {
-      const stored = sessionStorage.getItem('hestia-vit-min');
-      return stored !== '0';
-    } catch (_) { return true; }
-  });
-  React.useEffect(() => {
-    const sync = () => {
-      // Mismo criterio que el lector inicial: minimizado salvo que se haya
-      // guardado explícitamente '0' (expandido). Antes usaba === '1', que era
-      // inconsistente con el default y con la inicialización.
-      try { setVitMin(sessionStorage.getItem('hestia-vit-min') !== '0'); } catch (_) {}
-    };
-    window.addEventListener('hestia-vit-change', sync);
-    return () => window.removeEventListener('hestia-vit-change', sync);
-  }, []);
-
-  const toggleVit = () => {
-    const next = !vitMin;
-    setVitMin(next);
-    try { sessionStorage.setItem('hestia-vit-min', next ? '1' : '0'); } catch (_) {}
-    window.dispatchEvent(new CustomEvent('hestia-vit-change'));
-  };
-  const expandVit = () => {
-    setVitMin(false);
-    try { sessionStorage.setItem('hestia-vit-min', '0'); } catch (_) {}
-    window.dispatchEvent(new CustomEvent('hestia-vit-change'));
-  };
-  const [heroVisible, setHeroVisible] = React.useState(true);
-  React.useEffect(() => {
-    const hero = document.querySelector('.hero');
-    if (!hero || !window.IntersectionObserver) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => setHeroVisible(entry.isIntersecting),
-      { threshold: 0.05 }
-    );
-    obs.observe(hero);
-    return () => obs.disconnect();
-  }, []);
-  const vitHidden = !heroVisible;
-
-  // Vitruvio: al terminar de dibujarse la H, mantenemos el último fotograma
-  // 10 s antes de reiniciar (en vez de loop instantáneo).
-  const vitVidRef = React.useRef(null);
-  const vitTimer = React.useRef(null);
-  React.useEffect(() => () => clearTimeout(vitTimer.current), []);
-  const onVitEnded = () => {
-    clearTimeout(vitTimer.current);
-    vitTimer.current = setTimeout(() => {
-      const v = vitVidRef.current;
-      if (v) { v.currentTime = 0; v.play().catch(() => {}); }
-    }, 10000);
-  };
-
-  // El dibujo de la H no se muestra mientras el aviso de cookies esté pendiente:
-  // aparece al aceptar o rechazar (evento que lanza <Cookies/>).
-  const [cookiesPending, setCookiesPending] = React.useState(() => {
-    try { return !localStorage.getItem('hestia-cookies'); } catch (_) { return false; }
-  });
-  React.useEffect(() => {
-    const sync = () => {
-      try { setCookiesPending(!localStorage.getItem('hestia-cookies')); } catch (_) {}
-    };
-    window.addEventListener('hestia:cookies-change', sync);
-    return () => window.removeEventListener('hestia:cookies-change', sync);
-  }, []);
-
-  const vitruvio = !vitMin && !cookiesPending ? ReactDOM.createPortal(
-    <div className={`hero-vitruvio${vitHidden ? ' hv-offhero' : ''}`}>
-      <div className="hv-inner">
-        <div className="hv-box">
-          <video ref={vitVidRef} autoPlay muted playsInline preload="auto" onEnded={onVitEnded} aria-hidden="true">
-            <source src="assets/hestia-vitruvio.mp4" type="video/mp4"/>
-          </video>
-          <a href={NAV_PAGES.porqueHestia} className="hv-box-link">
-            {lang === 'es' ? 'Nuestra marca' : 'Our brand'}
-          </a>
-        </div>
-      </div>
-      <button
-        type="button"
-        className="hv-toggle"
-        onClick={toggleVit}
-        aria-label={lang === 'es' ? 'Minimizar' : 'Minimise'}
-      >
-        -
-      </button>
-    </div>,
-    document.body
-  ) : null;
-
   // Sync animation across page navigations using absolute time
   React.useEffect(() => {
     const elapsed = (Date.now() / 1000) % CTA_CYCLE_DURATION;
@@ -325,12 +230,6 @@ const Header = ({ mode, scrolled, lang }) => {
             <span className="wordmark">HESTÍA</span>
             <span className="your-home">your home!</span>
           </a>
-          {vitMin && (
-            <button type="button" className="hv-logo-btn" onClick={expandVit}
-              aria-label={lang === 'es' ? 'Expandir animación Vitruvio' : 'Expand Vitruvio animation'}>
-              +
-            </button>
-          )}
         </div>
         <div className="header-sol"><SolChip lang={lang} compact /></div>
         <div className="nav-right-area">
@@ -351,7 +250,6 @@ const Header = ({ mode, scrolled, lang }) => {
           </button>
         </div>
       </header>
-      {vitruvio}
       <div className={`mobile-menu on-dark ${mobileOpen ? 'open' : ''}`} aria-hidden={!mobileOpen}>
         <nav className="mobile-nav">
           <div className="mn-apts">
@@ -585,7 +483,6 @@ const Cookies = ({ lang }) => {
   React.useEffect(() => {
     const reopen = () => {
       localStorage.removeItem('hestia-cookies');
-      window.dispatchEvent(new CustomEvent('hestia:cookies-change'));
       setVisible(true);
     };
     window.addEventListener('hestia:cookies-reopen', reopen);
@@ -609,7 +506,6 @@ const Cookies = ({ lang }) => {
   React.useEffect(() => { loadBeacon(); }, []);
   const close = (mode) => {
     localStorage.setItem('hestia-cookies', mode);
-    window.dispatchEvent(new CustomEvent('hestia:cookies-change'));
     setVisible(false);
   };
   return (
