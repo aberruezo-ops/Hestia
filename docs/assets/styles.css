@@ -26395,3 +26395,6 @@ padding-left: 8px;
   .hero-vitruvio.hv-navidad { display: block; bottom: 12px; left: 8px; width: 104px; }
   .hv-logo-btn.hv-logo-navidad { display: flex; }
 }
+
+.reservas-hero-cta { margin-top: 28px; }
+#solicitar-reserva { scroll-margin-top: calc(var(--chrome-h, 116px) + 12px); }

@@ -5,6 +5,7 @@
 const RESERVAS_COPY = {
   es: {
     eyebrow: 'No solo igualamos, mejoramos · Sin comisiones',
+    hero_cta: 'Elegir fechas',
     title: (<>Reserva tu<br/><em>hogar en Vera.</em></>),
     sub: 'Escríbenos directamente. Alex o Fran te responden normalmente en minutos.',
     form_title: 'Solicitar reserva',
@@ -68,6 +69,7 @@ const RESERVAS_COPY = {
   },
   en: {
     eyebrow: 'We don\'t just match, we beat it · No commissions',
+    hero_cta: 'Choose dates',
     title: (<>Book your<br/><em>home in Vera.</em></>),
     sub: 'Write to us directly. Alex or Fran usually reply in minutes.',
     form_title: 'Request a booking',
@@ -441,6 +443,7 @@ const ReservasHero = ({ lang }) => {
         <div className="eyebrow">{t.eyebrow}</div>
         <h1>{t.title}</h1>
         <p className="page-hero-sub">{t.sub}</p>
+        <a href="#solicitar-reserva" className="btn btn-primary reservas-hero-cta">{t.hero_cta} <span className="arrow">↓</span></a>
       </div>
     </section>
   );
@@ -1041,7 +1044,7 @@ const ReservasForm = ({ lang }) => {
   const fmt = n => n.toLocaleString('es-ES') + ' €';
 
   return (
-    <div className="reservas-form-wrap">
+    <div className="reservas-form-wrap" id="solicitar-reserva">
       <h2 className="reservas-form-title">{t.form_title}</h2>
       <div className="reservas-form-sub">{t.form_sub}</div>
 
