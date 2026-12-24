@@ -39,10 +39,10 @@ const liveKey = () => {
 // slug → inglés
 const PAGES = {
   index: {
-    title: 'Hestía Your Home · Your home in Vera Playa, Almería',
+    title: 'Hestía Your Home · Apartments in Vera Playa, Almería',
     desc: 'Three apartments in Vera Playa, Almería: Mar, Thalassa and Salinas. We run them ourselves, Alex and Fran, since 2016. Book direct, no commissions.',
     ogTitle: 'Hestía Your Home · Three Hestías in Vera Playa, Almería',
-    fb: `<h1>Hestía Your Home · Your home in Vera Playa, Almería</h1>
+    fb: `<h1>Hestía Your Home · Apartments in Vera Playa, Almería</h1>
   <p>Three holiday apartments in Vera Playa (Almería), run directly by Alex and Fran since 2016, with no intermediaries and no platform commissions.</p>
   <h2>The three apartments</h2>
   <p>Hestía Mar is the closest to the beach, 300 metres away, with a 20 m² corner terrace, palm trees and partial sea views. Hestía Thalassa is the penthouse, with panoramic views over the Mediterranean and the Salar de los Canos, a shared spa, pools and padel and tennis courts in the complex. Hestía Salinas is the largest, with two terraces and the Salinas de Puerto Rey bird reserve a short walk away.</p>
@@ -113,8 +113,8 @@ const PAGES = {
   <p>Pets are welcome on prior request. Tell us your dates and we confirm availability and a fixed price.</p>`,
   },
   opiniones: {
-    title: 'Reviews · Hestía Your Home · Vera Playa',
-    desc: 'More than 630 families and 10 years of near-perfect ratings. Hestía Your Home, Vera Playa, Almería.',
+    title: 'Guest reviews · Hestía Your Home · Vera Playa',
+    desc: 'More than 630 families and 10 years of real reviews from Booking, Airbnb, Google and our website, published unfiltered. Hestía Your Home, Vera Playa.',
     fb: `<h1>Reviews · Hestía Your Home · Vera Playa</h1>
   <p>Reviews from guests who have stayed at the three Hestías in Vera Playa, with an outstanding average rating.</p>
   <p>They are collected from Booking, Airbnb, Google and the website's own form, and published as written, without filtering out the ones that point to something to improve.</p>
