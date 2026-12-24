@@ -7,6 +7,7 @@
 const RESERVAS_COPY = {
   es: {
     eyebrow: 'No solo igualamos, mejoramos · Sin comisiones',
+    hero_cta: 'Elegir fechas',
     title: /*#__PURE__*/React.createElement(React.Fragment, null, "Reserva tu", /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("em", null, "hogar en Vera.")),
     sub: 'Escríbenos directamente. Alex o Fran te responden normalmente en minutos.',
     form_title: 'Solicitar reserva',
@@ -64,6 +65,7 @@ const RESERVAS_COPY = {
   },
   en: {
     eyebrow: 'We don\'t just match, we beat it · No commissions',
+    hero_cta: 'Choose dates',
     title: /*#__PURE__*/React.createElement(React.Fragment, null, "Book your", /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("em", null, "home in Vera.")),
     sub: 'Write to us directly. Alex or Fran usually reply in minutes.',
     form_title: 'Request a booking',
@@ -429,7 +431,12 @@ const ReservasHero = ({
     className: "eyebrow"
   }, t.eyebrow), /*#__PURE__*/React.createElement("h1", null, t.title), /*#__PURE__*/React.createElement("p", {
     className: "page-hero-sub"
-  }, t.sub)));
+  }, t.sub), /*#__PURE__*/React.createElement("a", {
+    href: "#solicitar-reserva",
+    className: "btn btn-primary reservas-hero-cta"
+  }, t.hero_cta, " ", /*#__PURE__*/React.createElement("span", {
+    className: "arrow"
+  }, "↓"))));
 };
 
 // Helper: comprueba si un rango está libre dado un array blocked [{start,end}].
@@ -1077,7 +1084,8 @@ const ReservasForm = ({
   }, "+", extrasCount, " ", lang === 'es' ? 'extras' : 'extras'))) : null;
   const fmt = n => n.toLocaleString('es-ES') + ' €';
   return /*#__PURE__*/React.createElement("div", {
-    className: "reservas-form-wrap"
+    className: "reservas-form-wrap",
+    id: "solicitar-reserva"
   }, /*#__PURE__*/React.createElement("h2", {
     className: "reservas-form-title"
   }, t.form_title), /*#__PURE__*/React.createElement("div", {
