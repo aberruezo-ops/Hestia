@@ -9514,6 +9514,7 @@ body[data-apt="salinas"] a.apt-page-reserve-btn:hover {
 @media (max-width: 860px) {
   .reservas-inner { grid-template-columns: 1fr; gap: 56px; }
 }
+.reservas-inner > * { min-width: 0; }
 .reservas-form-wrap {
   background: var(--crema);
   border-radius: 10px 0 10px 0;
