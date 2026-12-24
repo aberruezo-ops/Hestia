@@ -110,6 +110,108 @@ const Header = ({ mode, scrolled, lang }) => {
     } catch (_) {}
   }, []);
 
+  // vitMin: se lee de sessionStorage para funcionar en cualquier página.
+  // Fuera de Navidad arranca minimizado (el dibujo de la H, con posición fija
+  // pensada para el hero de la home, tapa el H1 y los CTA en otras páginas).
+  // En Navidad la esquina lleva la felicitación en vídeo y arranca maximizada,
+  // también en móvil; se minimiza con el menos y queda como "+" sobre el logo.
+  const navidad = !!(window.isNavidad && window.isNavidad());
+  const readVitMin = () => {
+    try {
+      const stored = sessionStorage.getItem('hestia-vit-min');
+      return stored === null ? !navidad : stored !== '0';
+    } catch (_) { return !navidad; }
+  };
+  const [vitMin, setVitMin] = React.useState(readVitMin);
+  React.useEffect(() => {
+    const sync = () => setVitMin(readVitMin());
+    window.addEventListener('hestia-vit-change', sync);
+    return () => window.removeEventListener('hestia-vit-change', sync);
+  }, []);
+
+  const toggleVit = () => {
+    const next = !vitMin;
+    setVitMin(next);
+    try { sessionStorage.setItem('hestia-vit-min', next ? '1' : '0'); } catch (_) {}
+    window.dispatchEvent(new CustomEvent('hestia-vit-change'));
+  };
+  const expandVit = () => {
+    setVitMin(false);
+    try { sessionStorage.setItem('hestia-vit-min', '0'); } catch (_) {}
+    window.dispatchEvent(new CustomEvent('hestia-vit-change'));
+  };
+  const [heroVisible, setHeroVisible] = React.useState(true);
+  React.useEffect(() => {
+    const hero = document.querySelector('.hero');
+    if (!hero || !window.IntersectionObserver) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => setHeroVisible(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    obs.observe(hero);
+    return () => obs.disconnect();
+  }, []);
+  const vitHidden = !heroVisible;
+
+  // Vitruvio: al terminar de dibujarse la H, mantenemos el último fotograma
+  // 10 s antes de reiniciar (en vez de loop instantáneo).
+  const vitVidRef = React.useRef(null);
+  const vitTimer = React.useRef(null);
+  React.useEffect(() => () => clearTimeout(vitTimer.current), []);
+  const onVitEnded = () => {
+    clearTimeout(vitTimer.current);
+    vitTimer.current = setTimeout(() => {
+      const v = vitVidRef.current;
+      if (v) { v.currentTime = 0; v.play().catch(() => {}); }
+    }, 10000);
+  };
+
+  // El dibujo de la H no se muestra mientras el aviso de cookies esté pendiente:
+  // aparece al aceptar o rechazar (evento que lanza <Cookies/>).
+  const [cookiesPending, setCookiesPending] = React.useState(() => {
+    try { return !localStorage.getItem('hestia-cookies'); } catch (_) { return false; }
+  });
+  React.useEffect(() => {
+    const sync = () => {
+      try { setCookiesPending(!localStorage.getItem('hestia-cookies')); } catch (_) {}
+    };
+    window.addEventListener('hestia:cookies-change', sync);
+    return () => window.removeEventListener('hestia:cookies-change', sync);
+  }, []);
+
+  const vitruvio = !vitMin && !cookiesPending ? ReactDOM.createPortal(
+    <div className={`hero-vitruvio${navidad ? ' hv-navidad' : ''}${vitHidden ? ' hv-offhero' : ''}`}>
+      <div className="hv-inner">
+        <div className="hv-box">
+          {navidad ? (
+            <video ref={vitVidRef} autoPlay muted playsInline controls preload="auto" poster="assets/felicitacion-navidad-poster.jpg"
+              aria-label={lang === 'es' ? 'Felicitación de Navidad de Hestía' : 'Hestía Christmas greeting'}>
+              <source src="assets/felicitacion-navidad.mp4" type="video/mp4"/>
+            </video>
+          ) : (
+            <>
+              <video ref={vitVidRef} autoPlay muted playsInline preload="auto" onEnded={onVitEnded} aria-hidden="true">
+                <source src="assets/hestia-vitruvio.mp4" type="video/mp4"/>
+              </video>
+              <a href={NAV_PAGES.porqueHestia} className="hv-box-link">
+                {lang === 'es' ? 'Nuestra marca' : 'Our brand'}
+              </a>
+            </>
+          )}
+        </div>
+      </div>
+      <button
+        type="button"
+        className="hv-toggle"
+        onClick={toggleVit}
+        aria-label={lang === 'es' ? 'Minimizar' : 'Minimise'}
+      >
+        -
+      </button>
+    </div>,
+    document.body
+  ) : null;
+
   // Sync animation across page navigations using absolute time
   React.useEffect(() => {
     const elapsed = (Date.now() / 1000) % CTA_CYCLE_DURATION;
@@ -230,6 +332,12 @@ const Header = ({ mode, scrolled, lang }) => {
             <span className="wordmark">HESTÍA</span>
             <span className="your-home">your home!</span>
           </a>
+          {vitMin && (
+            <button type="button" className={`hv-logo-btn${navidad ? ' hv-logo-navidad' : ''}`} onClick={expandVit}
+              aria-label={navidad ? (lang === 'es' ? 'Ver la felicitación de Navidad' : 'Watch the Christmas greeting') : (lang === 'es' ? 'Expandir animación Vitruvio' : 'Expand Vitruvio animation')}>
+              +
+            </button>
+          )}
         </div>
         <div className="header-sol"><SolChip lang={lang} compact /></div>
         <div className="nav-right-area">
@@ -250,6 +358,7 @@ const Header = ({ mode, scrolled, lang }) => {
           </button>
         </div>
       </header>
+      {vitruvio}
       <div className={`mobile-menu on-dark ${mobileOpen ? 'open' : ''}`} aria-hidden={!mobileOpen}>
         <nav className="mobile-nav">
           <div className="mn-apts">
@@ -483,6 +592,7 @@ const Cookies = ({ lang }) => {
   React.useEffect(() => {
     const reopen = () => {
       localStorage.removeItem('hestia-cookies');
+      window.dispatchEvent(new CustomEvent('hestia:cookies-change'));
       setVisible(true);
     };
     window.addEventListener('hestia:cookies-reopen', reopen);
@@ -506,6 +616,7 @@ const Cookies = ({ lang }) => {
   React.useEffect(() => { loadBeacon(); }, []);
   const close = (mode) => {
     localStorage.setItem('hestia-cookies', mode);
+    window.dispatchEvent(new CustomEvent('hestia:cookies-change'));
     setVisible(false);
   };
   return (

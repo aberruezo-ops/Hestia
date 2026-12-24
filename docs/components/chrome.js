@@ -182,6 +182,126 @@ const Header = ({
     } catch (_) {}
   }, []);
 
+  // vitMin: se lee de sessionStorage para funcionar en cualquier página.
+  // Fuera de Navidad arranca minimizado (el dibujo de la H, con posición fija
+  // pensada para el hero de la home, tapa el H1 y los CTA en otras páginas).
+  // En Navidad la esquina lleva la felicitación en vídeo y arranca maximizada,
+  // también en móvil; se minimiza con el menos y queda como "+" sobre el logo.
+  const navidad = !!(window.isNavidad && window.isNavidad());
+  const readVitMin = () => {
+    try {
+      const stored = sessionStorage.getItem('hestia-vit-min');
+      return stored === null ? !navidad : stored !== '0';
+    } catch (_) {
+      return !navidad;
+    }
+  };
+  const [vitMin, setVitMin] = React.useState(readVitMin);
+  React.useEffect(() => {
+    const sync = () => setVitMin(readVitMin());
+    window.addEventListener('hestia-vit-change', sync);
+    return () => window.removeEventListener('hestia-vit-change', sync);
+  }, []);
+  const toggleVit = () => {
+    const next = !vitMin;
+    setVitMin(next);
+    try {
+      sessionStorage.setItem('hestia-vit-min', next ? '1' : '0');
+    } catch (_) {}
+    window.dispatchEvent(new CustomEvent('hestia-vit-change'));
+  };
+  const expandVit = () => {
+    setVitMin(false);
+    try {
+      sessionStorage.setItem('hestia-vit-min', '0');
+    } catch (_) {}
+    window.dispatchEvent(new CustomEvent('hestia-vit-change'));
+  };
+  const [heroVisible, setHeroVisible] = React.useState(true);
+  React.useEffect(() => {
+    const hero = document.querySelector('.hero');
+    if (!hero || !window.IntersectionObserver) return;
+    const obs = new IntersectionObserver(([entry]) => setHeroVisible(entry.isIntersecting), {
+      threshold: 0.05
+    });
+    obs.observe(hero);
+    return () => obs.disconnect();
+  }, []);
+  const vitHidden = !heroVisible;
+
+  // Vitruvio: al terminar de dibujarse la H, mantenemos el último fotograma
+  // 10 s antes de reiniciar (en vez de loop instantáneo).
+  const vitVidRef = React.useRef(null);
+  const vitTimer = React.useRef(null);
+  React.useEffect(() => () => clearTimeout(vitTimer.current), []);
+  const onVitEnded = () => {
+    clearTimeout(vitTimer.current);
+    vitTimer.current = setTimeout(() => {
+      const v = vitVidRef.current;
+      if (v) {
+        v.currentTime = 0;
+        v.play().catch(() => {});
+      }
+    }, 10000);
+  };
+
+  // El dibujo de la H no se muestra mientras el aviso de cookies esté pendiente:
+  // aparece al aceptar o rechazar (evento que lanza <Cookies/>).
+  const [cookiesPending, setCookiesPending] = React.useState(() => {
+    try {
+      return !localStorage.getItem('hestia-cookies');
+    } catch (_) {
+      return false;
+    }
+  });
+  React.useEffect(() => {
+    const sync = () => {
+      try {
+        setCookiesPending(!localStorage.getItem('hestia-cookies'));
+      } catch (_) {}
+    };
+    window.addEventListener('hestia:cookies-change', sync);
+    return () => window.removeEventListener('hestia:cookies-change', sync);
+  }, []);
+  const vitruvio = !vitMin && !cookiesPending ? ReactDOM.createPortal(/*#__PURE__*/React.createElement("div", {
+    className: `hero-vitruvio${navidad ? ' hv-navidad' : ''}${vitHidden ? ' hv-offhero' : ''}`
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "hv-inner"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "hv-box"
+  }, navidad ? /*#__PURE__*/React.createElement("video", {
+    ref: vitVidRef,
+    autoPlay: true,
+    muted: true,
+    playsInline: true,
+    controls: true,
+    preload: "auto",
+    poster: "assets/felicitacion-navidad-poster.jpg",
+    "aria-label": lang === 'es' ? 'Felicitación de Navidad de Hestía' : 'Hestía Christmas greeting'
+  }, /*#__PURE__*/React.createElement("source", {
+    src: "assets/felicitacion-navidad.mp4",
+    type: "video/mp4"
+  })) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("video", {
+    ref: vitVidRef,
+    autoPlay: true,
+    muted: true,
+    playsInline: true,
+    preload: "auto",
+    onEnded: onVitEnded,
+    "aria-hidden": "true"
+  }, /*#__PURE__*/React.createElement("source", {
+    src: "assets/hestia-vitruvio.mp4",
+    type: "video/mp4"
+  })), /*#__PURE__*/React.createElement("a", {
+    href: NAV_PAGES.porqueHestia,
+    className: "hv-box-link"
+  }, lang === 'es' ? 'Nuestra marca' : 'Our brand')))), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "hv-toggle",
+    onClick: toggleVit,
+    "aria-label": lang === 'es' ? 'Minimizar' : 'Minimise'
+  }, "-")), document.body) : null;
+
   // Sync animation across page navigations using absolute time
   React.useEffect(() => {
     const elapsed = Date.now() / 1000 % CTA_CYCLE_DURATION;
@@ -367,7 +487,12 @@ const Header = ({
     className: "wordmark"
   }, "HESTÍA"), /*#__PURE__*/React.createElement("span", {
     className: "your-home"
-  }, "your home!"))), /*#__PURE__*/React.createElement("div", {
+  }, "your home!")), vitMin && /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: `hv-logo-btn${navidad ? ' hv-logo-navidad' : ''}`,
+    onClick: expandVit,
+    "aria-label": navidad ? lang === 'es' ? 'Ver la felicitación de Navidad' : 'Watch the Christmas greeting' : lang === 'es' ? 'Expandir animación Vitruvio' : 'Expand Vitruvio animation'
+  }, "+")), /*#__PURE__*/React.createElement("div", {
     className: "header-sol"
   }, /*#__PURE__*/React.createElement(SolChip, {
     lang: lang,
@@ -397,7 +522,7 @@ const Header = ({
     onClick: () => setMobileOpen(o => !o),
     "aria-label": mobileOpen ? 'Cerrar menú' : 'Abrir menú',
     "aria-expanded": mobileOpen
-  }, mobileOpen ? /*#__PURE__*/React.createElement(IconClose, null) : /*#__PURE__*/React.createElement(IconHamburger, null)))), /*#__PURE__*/React.createElement("div", {
+  }, mobileOpen ? /*#__PURE__*/React.createElement(IconClose, null) : /*#__PURE__*/React.createElement(IconHamburger, null)))), vitruvio, /*#__PURE__*/React.createElement("div", {
     className: `mobile-menu on-dark ${mobileOpen ? 'open' : ''}`,
     "aria-hidden": !mobileOpen
   }, /*#__PURE__*/React.createElement("nav", {
@@ -712,6 +837,7 @@ const Cookies = ({
   React.useEffect(() => {
     const reopen = () => {
       localStorage.removeItem('hestia-cookies');
+      window.dispatchEvent(new CustomEvent('hestia:cookies-change'));
       setVisible(true);
     };
     window.addEventListener('hestia:cookies-reopen', reopen);
@@ -734,6 +860,7 @@ const Cookies = ({
   }, []);
   const close = mode => {
     localStorage.setItem('hestia-cookies', mode);
+    window.dispatchEvent(new CustomEvent('hestia:cookies-change'));
     setVisible(false);
   };
   return /*#__PURE__*/React.createElement("div", {
