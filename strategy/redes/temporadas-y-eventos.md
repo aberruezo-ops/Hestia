@@ -19,8 +19,12 @@
 - **Enero:** San Antonio Abad (17, hogueras y bendición de animales, encaja con
   el mensaje pet-friendly).
   Cabalgata de Reyes Magos (5, tarde) en Garrucha, Mojácar y Almería capital.
-- **Febrero:** Carnaval de Águilas (Interés Turístico Internacional), Carnaval de
-  Almería (en 2026, del 14 al 22; confirmar fechas) y La Invernal Motorbeach en la
+- **Febrero:** Carnaval de Águilas (Interés Turístico Internacional; en 2027
+  anunciado del 30 de enero al 13 de febrero, confirmar programa), Carnaval de
+  Mojácar (desfile gratuito en Mojácar Playa a mediados de febrero; en 2026 fue
+  del 13 al 18, confirmar fechas), Carnaval de
+  Almería (en 2026, del 14 al 22; en 2027, semanas previas al Miércoles de
+  Ceniza del 10 de febrero, confirmar fechas) y La Invernal Motorbeach en la
   playa de Quitapellejos, Cuevas del Almanzora (26 feb–1 mar de 2027, motos y
   música en directo).
 - **Marzo/Abril:** Semana Santa de Almería (Interés Turístico Nacional) y de

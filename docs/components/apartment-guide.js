@@ -3221,6 +3221,10 @@ const PLACES = [
     when: '28-29 de agosto',
     d: 'Procesión del Indalo, conciertos en Plaza Nueva y verbenas en la playa.'
   }, {
+    name: 'Carnaval de Mojácar',
+    when: 'mediados de febrero',
+    d: 'Desfile por la calle de Mojácar Playa, gratuito. En 2026 fue del 13 al 18 de febrero. Confirma el programa en el ayuntamiento.'
+  }, {
     name: 'Noche de los Museos',
     when: 'mayo',
     d: 'Visitas nocturnas gratuitas a museos y galerías del casco antiguo.'
@@ -3476,7 +3480,7 @@ const PLACES = [
   }, {
     name: 'Carnaval de Almería',
     when: 'febrero',
-    d: 'Carnaval infantil, cabalgata y Entierro de la Sardina (en 2026, del 14 al 22 de febrero). Confirma el programa.'
+    d: 'Carnaval infantil, cabalgata y Entierro de la Sardina (en 2026, del 14 al 22 de febrero; en 2027 caerá en las semanas previas al Miércoles de Ceniza, el 10 de febrero). Confirma el programa.'
   }],
   cat: 'town',
   lat: 36.8350,
@@ -3526,8 +3530,8 @@ const PLACES = [
   tip: 'En invierno (febrero) es imprescindible el Carnaval: uno de los más auténticos de España, con la Musa del Carnaval y comparsas todo el año preparándose.',
   events: [{
     name: 'Carnaval de Águilas',
-    when: 'febrero',
-    d: '⭐ Fiesta de Interés Turístico Internacional. Tres días de comparsas, batalla de flores, entierro de la sardina.'
+    when: 'finales de enero a febrero',
+    d: '⭐ Fiesta de Interés Turístico Internacional. Comparsas, batalla de flores y entierro de la sardina. En 2027 está anunciado del 30 de enero al 13 de febrero. Confirma el programa.'
   }, {
     name: 'Fiestas patronales de la Virgen de los Dolores',
     when: 'segunda semana de septiembre',
