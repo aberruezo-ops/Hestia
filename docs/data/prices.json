@@ -581,16 +581,6 @@
       "minNights": 4,
       "lastMinute": true
     },
-    "vt|2026-12-25": {
-      "apt": "vt",
-      "start": "2026-12-25",
-      "end": "2026-12-27",
-      "nights": 2,
-      "type": "discount",
-      "value": 5,
-      "lastMinute": true,
-      "auto": true
-    },
     "vt|2027-01-04": {
       "apt": "vt",
       "start": "2027-01-04",
@@ -635,6 +625,16 @@
       "apt": "vt",
       "start": "2027-01-21",
       "end": "2027-01-25",
+      "nights": 4,
+      "type": "discount",
+      "value": 5,
+      "lastMinute": true,
+      "auto": true
+    },
+    "vt|2027-01-25": {
+      "apt": "vt",
+      "start": "2027-01-25",
+      "end": "2027-01-29",
       "nights": 4,
       "type": "discount",
       "value": 5,
