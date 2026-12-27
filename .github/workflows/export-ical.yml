@@ -1,0 +1,39 @@
+name: Export iCal (reservas directas)
+
+# Regenera docs/ical/*.ics desde manual_blocks. Airbnb y Booking importan esas URLs.
+on:
+  push:
+    branches: [main]
+    paths: ['docs/data/prices.json']
+  schedule:
+    - cron: '30 */4 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: export-ical
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node scripts/build-ical-export.mjs
+      - name: Commit and push if changed
+        run: |
+          git config user.name  "hestia-bot"
+          git config user.email "bot@hestiayourhome.com"
+          git add docs/ical/
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: exportar iCal de reservas directas [skip ci]"
+            git pull --rebase --autostash origin "$(git rev-parse --abbrev-ref HEAD)" || true
+            git push
+          else
+            echo "iCal al día."
+          fi
