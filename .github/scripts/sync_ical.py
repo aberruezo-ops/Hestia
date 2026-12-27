@@ -213,6 +213,7 @@ def main() -> None:
         all_ranges   = []
         sources_ok   = []
         fetch_errors = {}
+        by_source    = dict(prev_avail.get(apt, {}).get("by_source", {}))
 
         for src in SOURCES:
             key = f"ICAL_{apt.upper()}_{src.upper()}"
@@ -237,6 +238,7 @@ def main() -> None:
             past    = [r for r in raw if r["end"] <= today]
             far     = [r for r in raw if r["start"] > cutoff]
             all_ranges.extend(future)
+            by_source[src] = merge(future)
             print(f"    ✓ {len(raw)} events — {len(future)} kept, "
                   f"{len(past)} past, {len(far)} beyond lookahead ({cutoff})")
 
@@ -258,6 +260,7 @@ def main() -> None:
             "blocked":      final_blocked,
             "ical":         ical_blocks,
             "direct":       prev_direct,
+            "by_source":    by_source,
             "updated":      datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
             "sources":      sources_ok,
             "fetch_errors": fetch_errors,

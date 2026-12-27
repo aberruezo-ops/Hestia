@@ -1,10 +1,10 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Hestia Your Home//Reservas directas//ES
+PRODID:-//Hestia Your Home//Bloqueos//ES
 CALSCALE:GREGORIAN
-X-WR-CALNAME:Hestia Thalassa reservas directas
+X-WR-CALNAME:Hestia Mar bloqueos para booking
 BEGIN:VEVENT
-UID:vt-20270423-20270426@hestiayourhome.com
+UID:vm-booking-20270423-20270426@hestiayourhome.com
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270423
 DTEND;VALUE=DATE:20270426
