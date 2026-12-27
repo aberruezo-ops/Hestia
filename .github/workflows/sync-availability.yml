@@ -61,12 +61,16 @@ jobs:
       - name: Recalcular ofertas de hueco
         run: node scripts/recalc-gap-offers.mjs
 
+      - name: Exportar iCal para Airbnb y Booking
+        run: node scripts/build-ical-export.mjs
+
       - name: Commit and push if changed
         run: |
           git config user.name  "hestia-bot"
           git config user.email "bot@hestiayourhome.com"
           git add docs/assets/availability.json
           git add docs/data/prices.json
+          git add docs/ical/
           git add docs/assets/ical-debug/ 2>/dev/null || true
           if ! git diff --staged --quiet; then
             git commit -m "chore: sync availability + recalcular ofertas de hueco [skip ci]"

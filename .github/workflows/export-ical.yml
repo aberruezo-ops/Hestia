@@ -1,12 +1,10 @@
 name: Export iCal (reservas directas)
 
-# Regenera docs/ical/*.ics desde manual_blocks. Airbnb y Booking importan esas URLs.
+# Regenera docs/ical/*.ics al cambiar manual_blocks. El sync de disponibilidad también los regenera cada 4 h.
 on:
   push:
     branches: [main]
     paths: ['docs/data/prices.json']
-  schedule:
-    - cron: '30 */4 * * *'
   workflow_dispatch:
 
 concurrency:
