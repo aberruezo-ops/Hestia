@@ -202,6 +202,111 @@ const GUIDE_GROUPS = [{
   ids: ['feedback']
 }];
 
+// Atajos de la guía en móvil: botones grandes que saltan directos al capítulo.
+const GUIDE_SHORTCUTS = [{
+  es: 'Lo esencial',
+  en: 'The essentials',
+  items: [{
+    id: 'registro',
+    icon: 'doc',
+    es: 'Registro de viajeros',
+    en: 'Traveller registration'
+  }, {
+    id: 'llegada',
+    icon: 'car',
+    es: 'Cómo llegar',
+    en: 'Getting here'
+  }, {
+    id: 'wifi',
+    icon: 'wifi',
+    es: 'WiFi',
+    en: 'WiFi'
+  }, {
+    id: 'normas',
+    icon: 'clipboard',
+    es: 'Normas',
+    en: 'House rules'
+  }, {
+    id: 'telefonos',
+    icon: 'phone',
+    es: 'Teléfonos',
+    en: 'Useful phones'
+  }, {
+    id: 'feedback',
+    icon: 'luggage',
+    es: 'Tu salida',
+    en: 'Your departure'
+  }]
+}, {
+  es: 'Tu casa',
+  en: 'Your home',
+  items: [{
+    id: 'salon',
+    icon: 'sofa',
+    es: 'Salón',
+    en: 'Living room'
+  }, {
+    id: 'cocina',
+    icon: 'cooktop',
+    es: 'Cocina',
+    en: 'Kitchen'
+  }, {
+    id: 'dormitorios',
+    icon: 'bed',
+    es: 'Dormitorios',
+    en: 'Bedrooms'
+  }, {
+    id: 'banos',
+    icon: 'bath',
+    es: 'Baños',
+    en: 'Bathrooms'
+  }, {
+    id: 'terraza',
+    icon: 'sun',
+    es: 'Terraza',
+    en: 'Terrace'
+  }, {
+    id: 'urbanizacion',
+    icon: 'pool',
+    es: 'Urbanización',
+    en: 'Complex'
+  }]
+}, {
+  es: 'La zona',
+  en: 'The area',
+  items: [{
+    id: 'lugares',
+    icon: 'pin',
+    es: 'Lugares de interés',
+    en: 'Places of interest'
+  }, {
+    id: 'sabores',
+    icon: 'fork',
+    es: 'Dónde comer',
+    en: 'Where to eat'
+  }, {
+    id: 'mar-playas',
+    icon: 'umbrella',
+    es: 'Playas',
+    en: 'Beaches'
+  }, {
+    id: 'planes',
+    icon: 'ticket',
+    es: 'Planes y excursiones',
+    en: 'Things to do'
+  }, {
+    id: 'supermercados',
+    icon: 'cart',
+    es: 'Supermercados',
+    en: 'Supermarkets'
+  }, {
+    id: 'salud',
+    icon: 'cross',
+    es: 'Salud',
+    en: 'Health'
+  }]
+}];
+
 // Fuente única de la numeración parte.capítulo (ej. "03.01"): se calcula
 // una sola vez a partir de GUIDE_GROUPS, para que el índice lateral y la
 // miga de pan (guideCrumb) muestren siempre el mismo número que el
@@ -11490,6 +11595,17 @@ const AptGuideView = ({
   const galleryCaptions = apt[lang].gallery_captions || [];
   const [activeSection, setActiveSection] = React.useState('bienvenida');
   const [navOpen, setNavOpen] = React.useState(false);
+  const shortcutsRef = React.useRef(null);
+  const [shortcutsOut, setShortcutsOut] = React.useState(false);
+  React.useEffect(() => {
+    const el = shortcutsRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setShortcutsOut(!e.isIntersecting && e.boundingClientRect.top < 0), {
+      threshold: 0
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   // Scrollspy: marca la sección visible en el nav lateral
   React.useEffect(() => {
@@ -11882,7 +11998,36 @@ const AptGuideView = ({
     rel: "noopener"
   }, lang === 'es' ? '⇩ Descargar guía (PDF)' : '⇩ Download guide (PDF)')))), /*#__PURE__*/React.createElement("div", {
     className: "ag-content"
-  }, guideCrumb, /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("nav", {
+    className: "ag-shortcuts no-print",
+    ref: shortcutsRef,
+    "aria-label": lang === 'es' ? 'Atajos de la guía' : 'Guide shortcuts'
+  }, /*#__PURE__*/React.createElement("h2", {
+    className: "ag-shortcuts-title"
+  }, lang === 'es' ? '¿Qué necesitas?' : 'What do you need?'), GUIDE_SHORTCUTS.map(g => /*#__PURE__*/React.createElement("div", {
+    key: g.es,
+    className: "ag-shortcuts-group"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "ag-shortcuts-label"
+  }, g[lang]), /*#__PURE__*/React.createElement("ul", {
+    className: "ag-shortcuts-grid"
+  }, g.items.map(it => /*#__PURE__*/React.createElement("li", {
+    key: it.id
+  }, /*#__PURE__*/React.createElement("a", {
+    href: `#ag-${it.id}`,
+    className: "ag-shortcut",
+    onClick: e => handleNavClick(e, it.id)
+  }, /*#__PURE__*/React.createElement(HiIcon, {
+    name: it.icon,
+    size: 26
+  }), /*#__PURE__*/React.createElement("span", null, it[lang])))))))), shortcutsOut && /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "ag-shortcuts-back no-print",
+    onClick: () => shortcutsRef.current && shortcutsRef.current.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    })
+  }, lang === 'es' ? 'Atajos' : 'Shortcuts'), guideCrumb, /*#__PURE__*/React.createElement("div", {
     className: "ag-part-group"
   }, renderPart('bienvenida'), /*#__PURE__*/React.createElement("section", {
     id: "ag-bienvenida",

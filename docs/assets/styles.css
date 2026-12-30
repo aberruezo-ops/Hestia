@@ -26398,3 +26398,43 @@ padding-left: 8px;
 
 .reservas-hero-cta { margin-top: 28px; }
 #solicitar-reserva { scroll-margin-top: calc(var(--chrome-h, 116px) + 12px); }
+
+/* GUÍA · ATAJOS EN MÓVIL: botones grandes que saltan al capítulo. En escritorio ya hay índice lateral. */
+.ag-shortcuts { display: none; }
+@media (max-width: 900px) {
+  .ag-shortcuts {
+    display: block;
+    margin: 0 0 28px;
+    padding: 18px 14px 6px;
+    background: color-mix(in srgb, var(--apt-accent) 5%, var(--crema));
+    border: 1px solid color-mix(in srgb, var(--apt-accent) 22%, transparent);
+    border-radius: 12px 0 12px 0;
+    color: var(--ink);
+    scroll-margin-top: calc(var(--chrome-h, 116px) + 12px);
+  }
+  .ag-shortcuts-title { font-family: var(--serif); font-size: 22px; font-weight: 500; margin: 0 0 14px; color: var(--ink); }
+  .ag-shortcuts-group { margin-bottom: 16px; }
+  .ag-shortcuts-label { display: block; margin-bottom: 8px; font-family: var(--sans); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-soft); }
+  .ag-shortcuts-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .ag-shortcut {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    min-height: 84px; padding: 10px 6px; text-align: center;
+    font-family: var(--sans); font-size: 12.5px; line-height: 1.2; font-weight: 500;
+    color: var(--ink); text-decoration: none;
+    background: var(--crema); border: 1px solid color-mix(in srgb, var(--apt-accent) 28%, transparent);
+    border-radius: 10px 0 10px 0;
+    -webkit-tap-highlight-color: transparent;
+    transition: background var(--dur-fast, 160ms) var(--ease-out), transform var(--dur-fast, 160ms) var(--ease-out);
+  }
+  .ag-shortcut:hover { background: color-mix(in srgb, var(--apt-accent) 10%, var(--crema)); }
+  .ag-shortcut:active { transform: scale(.97); }
+  .ag-shortcut:focus-visible { outline: 2px solid var(--apt-accent); outline-offset: 2px; }
+  .ag-shortcuts-back {
+    position: fixed; right: 14px; bottom: 16px; z-index: 60;
+    padding: 10px 16px; font-family: var(--sans); font-size: 13px; font-weight: 600;
+    color: var(--crema); background: var(--ber-dk); border: 0; border-radius: 10px 0 10px 0;
+    box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  }
+  .apt-guide-view .ag-section, .apt-guide-view [id^="ag-part-"] { scroll-margin-top: 215px; }
+  .ag-shortcuts-back:focus-visible { outline: 2px solid var(--sol-lt); outline-offset: 2px; }
+}
