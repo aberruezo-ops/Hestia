@@ -113,7 +113,7 @@ const Header = ({ mode, scrolled, lang }) => {
   // vitMin: se lee de sessionStorage para funcionar en cualquier página.
   // Fuera de Navidad arranca minimizado (el dibujo de la H, con posición fija
   // pensada para el hero de la home, tapa el H1 y los CTA en otras páginas).
-  // En Navidad la esquina lleva la felicitación en vídeo y arranca maximizada,
+  // En Navidad la esquina lleva la felicitación en vídeo (Año Nuevo) y arranca maximizada,
   // también en móvil; se minimiza con el menos y queda como "+" sobre el logo.
   const navidad = !!(window.isNavidad && window.isNavidad());
   const readVitMin = () => {
@@ -184,9 +184,9 @@ const Header = ({ mode, scrolled, lang }) => {
       <div className="hv-inner">
         <div className="hv-box">
           {navidad ? (
-            <video ref={vitVidRef} autoPlay muted playsInline controls preload="auto" poster="assets/felicitacion-navidad-poster.jpg"
-              aria-label={lang === 'es' ? 'Felicitación de Navidad de Hestía' : 'Hestía Christmas greeting'}>
-              <source src="assets/felicitacion-navidad.mp4" type="video/mp4"/>
+            <video ref={vitVidRef} autoPlay muted playsInline controls preload="auto" poster="assets/felicitacion-ano-nuevo-poster.jpg"
+              aria-label={lang === 'es' ? 'Felicitación de Año Nuevo de Hestía' : 'Hestía New Year greeting'}>
+              <source src="assets/felicitacion-ano-nuevo.mp4" type="video/mp4"/>
             </video>
           ) : (
             <>
@@ -334,7 +334,7 @@ const Header = ({ mode, scrolled, lang }) => {
           </a>
           {vitMin && (
             <button type="button" className={`hv-logo-btn${navidad ? ' hv-logo-navidad' : ''}`} onClick={expandVit}
-              aria-label={navidad ? (lang === 'es' ? 'Ver la felicitación de Navidad' : 'Watch the Christmas greeting') : (lang === 'es' ? 'Expandir animación Vitruvio' : 'Expand Vitruvio animation')}>
+              aria-label={navidad ? (lang === 'es' ? 'Ver la felicitación de Año Nuevo' : 'Watch the New Year greeting') : (lang === 'es' ? 'Expandir animación Vitruvio' : 'Expand Vitruvio animation')}>
               +
             </button>
           )}

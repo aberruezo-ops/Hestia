@@ -26382,14 +26382,14 @@ padding-left: 8px;
 /* En la portada, con las luces puestas el título baja un poco para que las bombillas no rocen sus ascendentes. */
 .hero.hero-navidad .hero-content { padding-top: calc(clamp(160px, 18vh, 230px) + 14px); }
 
-/* NAVIDAD: la esquina del dibujo de la H lleva la felicitación en vídeo (vertical 9:16), también en móvil.
+/* NAVIDAD: la esquina del dibujo de la H lleva la felicitación en vídeo (4:5), también en móvil.
    Maximizada por defecto; el menos la minimiza y queda el "+" sobre el logo. */
 .hero-vitruvio.hv-navidad {
   top: auto;
   bottom: 24px;
   width: clamp(150px, 14vw, 210px);
 }
-.hv-navidad .hv-box { aspect-ratio: 9 / 16; opacity: 1; }
+.hv-navidad .hv-box { aspect-ratio: 4 / 5; opacity: 1; }
 .hv-navidad .hv-box video { pointer-events: auto; }
 @media (max-width: 900px) {
   .hero-vitruvio.hv-navidad { display: block; bottom: 12px; left: 8px; width: 104px; }
