@@ -12004,7 +12004,7 @@ const AptGuideView = ({
     "aria-label": lang === 'es' ? 'Atajos de la guía' : 'Guide shortcuts'
   }, /*#__PURE__*/React.createElement("h2", {
     className: "ag-shortcuts-title"
-  }, lang === 'es' ? '¿Qué necesitas?' : 'What do you need?'), GUIDE_SHORTCUTS.map(g => /*#__PURE__*/React.createElement("div", {
+  }, lang === 'es' ? 'Ir directo a' : 'Go straight to'), GUIDE_SHORTCUTS.map(g => /*#__PURE__*/React.createElement("div", {
     key: g.es,
     className: "ag-shortcuts-group"
   }, /*#__PURE__*/React.createElement("span", {

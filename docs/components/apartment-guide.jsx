@@ -5971,7 +5971,7 @@ const AptGuideView = ({ apt, lang, onClose }) => {
         <div className="ag-content">
 
           <nav className="ag-shortcuts no-print" ref={shortcutsRef} aria-label={lang === 'es' ? 'Atajos de la guía' : 'Guide shortcuts'}>
-            <h2 className="ag-shortcuts-title">{lang === 'es' ? '¿Qué necesitas?' : 'What do you need?'}</h2>
+            <h2 className="ag-shortcuts-title">{lang === 'es' ? 'Ir directo a' : 'Go straight to'}</h2>
             {GUIDE_SHORTCUTS.map(g => (
               <div key={g.es} className="ag-shortcuts-group">
                 <span className="ag-shortcuts-label">{g[lang]}</span>
