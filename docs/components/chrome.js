@@ -185,7 +185,7 @@ const Header = ({
   // vitMin: se lee de sessionStorage para funcionar en cualquier página.
   // Fuera de Navidad arranca minimizado (el dibujo de la H, con posición fija
   // pensada para el hero de la home, tapa el H1 y los CTA en otras páginas).
-  // En Navidad la esquina lleva la felicitación en vídeo y arranca maximizada,
+  // En Navidad la esquina lleva la felicitación en vídeo (Año Nuevo) y arranca maximizada,
   // también en móvil; se minimiza con el menos y queda como "+" sobre el logo.
   const navidad = !!(window.isNavidad && window.isNavidad());
   const readVitMin = () => {
@@ -276,10 +276,10 @@ const Header = ({
     playsInline: true,
     controls: true,
     preload: "auto",
-    poster: "assets/felicitacion-navidad-poster.jpg",
-    "aria-label": lang === 'es' ? 'Felicitación de Navidad de Hestía' : 'Hestía Christmas greeting'
+    poster: "assets/felicitacion-ano-nuevo-poster.jpg",
+    "aria-label": lang === 'es' ? 'Felicitación de Año Nuevo de Hestía' : 'Hestía New Year greeting'
   }, /*#__PURE__*/React.createElement("source", {
-    src: "assets/felicitacion-navidad.mp4",
+    src: "assets/felicitacion-ano-nuevo.mp4",
     type: "video/mp4"
   })) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("video", {
     ref: vitVidRef,
@@ -491,7 +491,7 @@ const Header = ({
     type: "button",
     className: `hv-logo-btn${navidad ? ' hv-logo-navidad' : ''}`,
     onClick: expandVit,
-    "aria-label": navidad ? lang === 'es' ? 'Ver la felicitación de Navidad' : 'Watch the Christmas greeting' : lang === 'es' ? 'Expandir animación Vitruvio' : 'Expand Vitruvio animation'
+    "aria-label": navidad ? lang === 'es' ? 'Ver la felicitación de Año Nuevo' : 'Watch the New Year greeting' : lang === 'es' ? 'Expandir animación Vitruvio' : 'Expand Vitruvio animation'
   }, "+")), /*#__PURE__*/React.createElement("div", {
     className: "header-sol"
   }, /*#__PURE__*/React.createElement(SolChip, {
