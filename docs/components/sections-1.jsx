@@ -170,6 +170,13 @@ const Hero = ({ lang, onScrollDown }) => {
     e.preventDefault();
     if (!hcIn || !hcOut || hcOut <= hcIn) { setHcError(true); return; }
     setHcError(false);
+    // En móvil el buscador completo (Hestía, huéspedes, aviso por WhatsApp) está justo debajo
+    // y ya tiene las fechas del hero por el evento hestia:hero-dates: se baja a él, sin saltar de página.
+    const buscar = document.getElementById('buscar');
+    if (buscar && window.matchMedia && window.matchMedia('(max-width: 768px)').matches) {
+      buscar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
     // Sin apartamento (cualquier Hestía) y 4 huéspedes por defecto: /reservas
     // mostrará la disponibilidad de los 3 Hestías para esas fechas + opciones.
     const p = new URLSearchParams({ checkin: hcIn, checkout: hcOut, guests: '4' });

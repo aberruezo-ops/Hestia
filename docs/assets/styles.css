@@ -26547,8 +26547,8 @@ padding-left: 8px;
   body.has-mtab main#main-content > .hero { order: 0; }
   body.has-mtab main#main-content > .ratings-marquee { order: 1; }
   body.has-mtab main#main-content > .apt-showcase { order: 2; }
-  body.has-mtab main#main-content > .dbt-band { order: 3; }
-  body.has-mtab main#main-content > .home-search { order: 4; }
+  body.has-mtab main#main-content > .home-search { order: 3; }
+  body.has-mtab main#main-content > .dbt-band { order: 4; }
   body.has-mtab main#main-content > .compare { order: 5; }
   body.has-mtab main#main-content > .ratings { order: 6; }
   body.has-mtab main#main-content > .casa-proof { order: 7; }
