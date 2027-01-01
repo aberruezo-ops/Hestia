@@ -38,7 +38,7 @@ export const SHELL = {
     ctaP: 'Reservas directo con Alex y Fran, sin comisiones de plataforma y con respuesta humana enseguida, de 9:00 a 22:00. Mascotas bienvenidas en los tres, con petición previa.',
     apts: [['Hestía Mar', 'Terraza esquinera, a 300–400 m de la playa'], ['Hestía Thalassa', 'Ático con vistas panorámicas y SPA comunitario'], ['Hestía Salinas', 'El más grande, con grandes jardines']],
     pieP1: 'Hestía Your Home: tres apartamentos en Vera Playa (Almería), llevados en persona por Alex y Fran desde 2016. Licencias VFT/AL/01580, VFT/AL/05535 y VFT/AL/07056.',
-    pieNav: '<a href="/">Inicio</a> · <a href="/noticias.html">Noticias</a> · <a href="/guia-vera/">Extracto Guía</a> · <a href="/reservas.html">Reservas</a> · <a href="/opiniones.html">Opiniones</a> · <a href="/nosotros.html">Nosotros</a> · <a href="/contacto.html">Contacto</a>',
+    pieNav: '<a href="/">Inicio</a> · <a href="/noticias.html">Noticias</a> · <a href="/guia-vera/">Extracto Guía</a> · <a href="/guia-vera/playas/">Playas</a> · <a href="/guia-vera/historia/">Historia</a> · <a href="/reservas.html">Reservas</a> · <a href="/estancias-largas.html">Estancias largas</a> · <a href="/empresas.html">Empresas</a> · <a href="/opiniones.html">Opiniones</a> · <a href="/normas.html">Normas</a> · <a href="/nosotros.html">Nosotros</a> · <a href="/contacto.html">Contacto</a>',
     pieLegal: '<a href="/privacidad.html">Privacidad</a> · <a href="/cookies.html">Cookies</a>',
   },
   en: {
@@ -48,7 +48,7 @@ export const SHELL = {
     ctaP: 'Book direct with Alex and Fran: no platform commissions and a human reply right away, from 9:00 to 22:00. Pets welcome in all three, with prior request.',
     apts: [['Hestía Mar', 'Corner terrace, 300–400 m from the beach'], ['Hestía Thalassa', 'Penthouse with panoramic views and shared spa'], ['Hestía Salinas', 'The largest, with large gardens']],
     pieP1: 'Hestía Your Home: three apartments in Vera Playa (Almería), personally run by Alex and Fran since 2016. Licences VFT/AL/01580, VFT/AL/05535 and VFT/AL/07056.',
-    pieNav: '<a href="/">Home</a> · <a href="/noticias.html">News</a> · <a href="/guia-vera/en/">Guide extract</a> · <a href="/reservas.html">Booking</a> · <a href="/opiniones.html">Reviews</a> · <a href="/nosotros.html">About us</a> · <a href="/contacto.html">Contact</a>',
+    pieNav: '<a href="/">Home</a> · <a href="/noticias.html">News</a> · <a href="/guia-vera/en/">Guide extract</a> · <a href="/guia-vera/en/playas/">Beaches</a> · <a href="/guia-vera/en/historia/">History</a> · <a href="/reservas.html">Booking</a> · <a href="/estancias-largas.html">Long stays</a> · <a href="/empresas.html">For companies</a> · <a href="/opiniones.html">Reviews</a> · <a href="/normas.html">House rules</a> · <a href="/nosotros.html">About us</a> · <a href="/contacto.html">Contact</a>',
     pieLegal: '<a href="/privacidad.html">Privacy</a> · <a href="/cookies.html">Cookies</a>',
   },
 };

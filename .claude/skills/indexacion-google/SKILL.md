@@ -80,7 +80,9 @@ lado correcto. Estado actual de Hestía (correcto):
   `escribir-opinion`, `mapa`, `registro`, `cookies`, `privacidad`, `404`,
   `pago`, `pago-prototipo`, `fix-pins`, `territorio`.
 - **Redirigidas** (canonical a otra + meta refresh): `porque-hestia` → `nosotros`
-  (las dos páginas se fusionaron).
+  (las dos páginas se fusionaron), y las direcciones de la web antigua
+  (`docs/home/`, `docs/rental/`, `privacidad-en-es`). Las redirecciones van SIN
+  `noindex`: con él, Google descarta la página sin pasar su valor al destino.
 
 Regla: si una página no aparece en Google, **lo primero** es mirar su meta
 robots. Un `noindex` olvidado es la explicación más común y más tonta.
