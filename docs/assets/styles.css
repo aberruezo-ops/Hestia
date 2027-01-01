@@ -26503,15 +26503,15 @@ padding-left: 8px;
   /* "Más" de la barra inferior abre el menú; la hamburguesa solo reaparece como cierre. */
   body.has-mtab .hamburger-btn:not(.open) { display: none; }
   /* El chip de hora y tiempo de la cabecera ya da esa información. */
-  body.has-mtab .wthr-fab-wrap { display: none; }
+  .wthr-fab-wrap { display: none; }
 }
 
-/* ===== Móvil v2 · un solo botón flotante (chat) en la home ===== */
+/* ===== Móvil v2 · un solo botón flotante (chat) en todas las páginas ===== */
 .contact-row.contact-gift { width: 100%; background: none; border: 0; border-top: 1px solid rgba(42,15,46,.1); text-align: left; font: inherit; color: inherit; cursor: pointer; }
 .mn-sound { display: none; }
 @media (max-width: 768px) {
-  body.has-mtab .float-chat .gift-fab,
-  body.has-mtab .sound-toggle { display: none; }
+  .float-chat .gift-fab,
+  .sound-toggle { display: none; }
   .mn-sound {
     display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
     margin-top: 12px; padding: 13px 16px; border-radius: 10px 0 10px 0;
