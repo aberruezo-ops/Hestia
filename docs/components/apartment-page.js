@@ -359,6 +359,7 @@ const AptEquipamiento = ({
   apt,
   lang
 }) => {
+  const [eqOpen, setEqOpen] = React.useState(false);
   const equip = APT_EQUIP[apt.id];
   if (!equip) return null;
   const d = equip[lang];
@@ -399,7 +400,7 @@ const AptEquipamiento = ({
   // de preparación que va detrás de cada llegada).
   const daily = equip[`daily_${lang}`];
   return /*#__PURE__*/React.createElement("section", {
-    className: "apt-equip"
+    className: `apt-equip${eqOpen ? ' eq-open' : ''}`
   }, /*#__PURE__*/React.createElement("div", {
     className: "container"
   }, daily && /*#__PURE__*/React.createElement("div", {
@@ -500,7 +501,12 @@ const AptEquipamiento = ({
     size: 20
   }) : icon), /*#__PURE__*/React.createElement("span", {
     className: "aei-label"
-  }, label)))))))));
+  }, label))))))), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "apt-equip-more",
+    "aria-expanded": eqOpen,
+    onClick: () => setEqOpen(o => !o)
+  }, eqOpen ? lang === 'es' ? 'Ver menos' : 'Show less' : lang === 'es' ? 'Ver todo el equipamiento' : 'Show all amenities')));
 };
 
 // --- Hero de la página de Hestía ---
