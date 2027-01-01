@@ -99,6 +99,14 @@ const Header = ({ mode, scrolled, lang }) => {
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [accessOpen, setAccessOpen] = React.useState(false);
   const close = () => setMobileOpen(false);
+  const [soundOnMenu, setSoundOnMenu] = React.useState(false);
+  React.useEffect(() => {
+    if (mobileOpen) { try { setSoundOnMenu(localStorage.getItem('hestia-sound') === 'on'); } catch (_) {} }
+  }, [mobileOpen]);
+  const toggleSoundFromMenu = () => {
+    window.dispatchEvent(new Event('hestia-toggle-sound'));
+    setSoundOnMenu(v => !v);
+  };
   React.useEffect(() => { close(); }, [lang]);
   React.useEffect(() => {
     const open = () => setMobileOpen(true);
@@ -409,6 +417,12 @@ const Header = ({ mode, scrolled, lang }) => {
               {lang === 'es' ? 'Rincón del huésped' : 'Guest corner'}
             </button>
           </div>
+          {document.body.classList.contains('has-mtab') && (
+            <button type="button" className="mn-sound" onClick={toggleSoundFromMenu} aria-pressed={soundOnMenu}>
+              <HiIcon name={soundOnMenu ? 'sound' : 'mute'} size={18} />
+              {lang === 'es' ? (soundOnMenu ? 'Silenciar sonido de mar' : 'Activar sonido de mar') : (soundOnMenu ? 'Mute sea sound' : 'Play sea sound')}
+            </button>
+          )}
           <div className="mn-contacts">
             <a href="https://wa.me/34620316370" target="_blank" rel="noopener">
               <span className="tl-dot"/>Alex · +34 620 316 370
@@ -622,6 +636,13 @@ const FloatingChat = ({ lang }) => {
             </div>
           </div>
         ))}
+        <button type="button" className="contact-row contact-gift" onClick={() => { setOpen(false); setGiftOpen(true); }}>
+          <div className="avatar" style={{background: 'var(--arena)', color: 'var(--ber)'}}><HiIcon name="gift" size={18} /></div>
+          <div className="info">
+            <div className="name">{lang === 'es' ? 'Regala Hestía' : 'Gift Hestía'}</div>
+            <div className="sub">{lang === 'es' ? 'Una estancia como regalo' : 'A stay as a gift'}</div>
+          </div>
+        </button>
         <a className="contact-row contact-email" href="mailto:info@hestiayourhome.com">
           <div className="avatar" style={{background: 'var(--arena)', color: 'var(--ber)'}}>@</div>
           <div className="info">

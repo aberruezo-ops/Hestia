@@ -137,6 +137,12 @@ const App = () => {
     if (wanted()) audio.play().then(() => { done = true; cleanup(); _fadeTo(audio, _SEA_VOL, 2000); }).catch(() => {});
     return () => { cleanup(); if (audio._raf) cancelAnimationFrame(audio._raf); audio.pause(); };
   }, []);
+  const toggleSoundRef = React.useRef(null);
+  React.useEffect(() => {
+    const h = () => toggleSoundRef.current && toggleSoundRef.current();
+    window.addEventListener('hestia-toggle-sound', h);
+    return () => window.removeEventListener('hestia-toggle-sound', h);
+  }, []);
   const toggleSound = () => {
     setSoundOn(prev => {
       const next = !prev;
@@ -150,6 +156,7 @@ const App = () => {
     });
   };
 
+  toggleSoundRef.current = toggleSound;
   return (
     <>
       <Topbar lang={lang} setLang={setLang} />

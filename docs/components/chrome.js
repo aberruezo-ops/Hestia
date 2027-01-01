@@ -169,6 +169,18 @@ const Header = ({
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [accessOpen, setAccessOpen] = React.useState(false);
   const close = () => setMobileOpen(false);
+  const [soundOnMenu, setSoundOnMenu] = React.useState(false);
+  React.useEffect(() => {
+    if (mobileOpen) {
+      try {
+        setSoundOnMenu(localStorage.getItem('hestia-sound') === 'on');
+      } catch (_) {}
+    }
+  }, [mobileOpen]);
+  const toggleSoundFromMenu = () => {
+    window.dispatchEvent(new Event('hestia-toggle-sound'));
+    setSoundOnMenu(v => !v);
+  };
   React.useEffect(() => {
     close();
   }, [lang]);
@@ -611,7 +623,15 @@ const Header = ({
   }, /*#__PURE__*/React.createElement(HiIcon, {
     name: "spark",
     size: "1em"
-  })), lang === 'es' ? 'Rincón del huésped' : 'Guest corner')), /*#__PURE__*/React.createElement("div", {
+  })), lang === 'es' ? 'Rincón del huésped' : 'Guest corner')), document.body.classList.contains('has-mtab') && /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "mn-sound",
+    onClick: toggleSoundFromMenu,
+    "aria-pressed": soundOnMenu
+  }, /*#__PURE__*/React.createElement(HiIcon, {
+    name: soundOnMenu ? 'sound' : 'mute',
+    size: 18
+  }), lang === 'es' ? soundOnMenu ? 'Silenciar sonido de mar' : 'Activar sonido de mar' : soundOnMenu ? 'Mute sea sound' : 'Play sea sound'), /*#__PURE__*/React.createElement("div", {
     className: "mn-contacts"
   }, /*#__PURE__*/React.createElement("a", {
     href: "https://wa.me/34620316370",
@@ -888,7 +908,29 @@ const FloatingChat = ({
     className: "cp-btn cp-btn-tel",
     href: p.telHref,
     "aria-label": `${lang === 'es' ? 'Llamar a' : 'Call'} ${p.name}`
-  }, /*#__PURE__*/React.createElement(TelIcon, null), " ", lang === 'es' ? 'Llamar' : 'Call'))))), /*#__PURE__*/React.createElement("a", {
+  }, /*#__PURE__*/React.createElement(TelIcon, null), " ", lang === 'es' ? 'Llamar' : 'Call'))))), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "contact-row contact-gift",
+    onClick: () => {
+      setOpen(false);
+      setGiftOpen(true);
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "avatar",
+    style: {
+      background: 'var(--arena)',
+      color: 'var(--ber)'
+    }
+  }, /*#__PURE__*/React.createElement(HiIcon, {
+    name: "gift",
+    size: 18
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "info"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "name"
+  }, lang === 'es' ? 'Regala Hestía' : 'Gift Hestía'), /*#__PURE__*/React.createElement("div", {
+    className: "sub"
+  }, lang === 'es' ? 'Una estancia como regalo' : 'A stay as a gift'))), /*#__PURE__*/React.createElement("a", {
     className: "contact-row contact-email",
     href: "mailto:info@hestiayourhome.com"
   }, /*#__PURE__*/React.createElement("div", {
