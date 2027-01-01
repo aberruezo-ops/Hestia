@@ -53,14 +53,14 @@ export const SHELL = {
   },
 };
 
-export const cabecera = ({ lang, title, desc, canonical, altHref, jsonld, navHref, navLabel, extraCss = '', ogType = 'article' }) => `<!DOCTYPE html>
+export const cabecera = ({ lang, title, desc, canonical, altHref, jsonld, navHref, navLabel, extraCss = '', ogType = 'article', robots = 'index, follow' }) => `<!DOCTYPE html>
 <html lang="${SHELL[lang].htmlLang}">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="theme-color" content="#2A0F2E"/>
 <title>${esc(title)}</title>
-<meta name="robots" content="index, follow"/>
+<meta name="robots" content="${robots}"/>
 <meta name="description" content="${esc(desc)}"/>
 <link rel="canonical" href="${canonical}"/>
 <link rel="alternate" hreflang="es" href="${lang === 'es' ? canonical : altHref}"/>

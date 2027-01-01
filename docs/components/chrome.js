@@ -1787,7 +1787,15 @@ const Footer = ({
     href: lang === 'es' ? '/vera-playa/apartamentos-con-piscina/' : '/vera-playa/en/apartments-with-pool/'
   }, lang === 'es' ? 'Con piscina' : 'With a pool')), /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("a", {
     href: lang === 'es' ? '/vera-playa/invierno-en-vera-playa/' : '/vera-playa/en/winter-in-vera-playa/'
-  }, lang === 'es' ? 'Invierno en Vera Playa' : 'Winter in Vera Playa')))), /*#__PURE__*/React.createElement("div", {
+  }, lang === 'es' ? 'Invierno en Vera Playa' : 'Winter in Vera Playa')), /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("a", {
+    href: lang === 'es' ? '/vera-playa/apartamentos-para-familias/' : '/vera-playa/en/family-apartments/'
+  }, lang === 'es' ? 'Para familias' : 'For families')), /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("a", {
+    href: lang === 'es' ? '/vera-playa/apartamentos-con-padel-y-tenis/' : '/vera-playa/en/apartments-with-padel-and-tennis/'
+  }, lang === 'es' ? 'Con pádel y tenis' : 'With padel and tennis')), /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("a", {
+    href: lang === 'es' ? '/vera-playa/teletrabajo-en-vera-playa/' : '/vera-playa/en/remote-work-in-vera-playa/'
+  }, lang === 'es' ? 'Teletrabajo' : 'Remote work')), /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("a", {
+    href: lang === 'es' ? '/vera-playa/vera-playa-en-primavera-y-otono/' : '/vera-playa/en/vera-playa-in-spring-and-autumn/'
+  }, lang === 'es' ? 'Primavera y otoño' : 'Spring and autumn')))), /*#__PURE__*/React.createElement("div", {
     className: "col"
   }, /*#__PURE__*/React.createElement("h3", null, t.footer_hestia), /*#__PURE__*/React.createElement("ul", null, /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("a", {
     href: "nosotros.html"

@@ -33,7 +33,7 @@
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" as="style"/>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="/assets/color-scroll.js"></script>
-<link rel="stylesheet" href="assets/styles.css?v=1331"/>          <!-- GA4: cuando tengas el Measurement ID, descomenta y reemplaza G-XXXXXXXXXX
+<link rel="stylesheet" href="assets/styles.min.css?v=1332"/>          <!-- GA4: cuando tengas el Measurement ID, descomenta y reemplaza G-XXXXXXXXXX
        Google Analytics → Admin → Propiedad → Flujos de datos → tu dominio → Measurement ID
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
   <script>
@@ -63,7 +63,7 @@
   <p>Web3Forms (formularios), Brevo (correos informativos), Google Gmail (buzón), Cloudflare (reenvío de correo y analíticas sin datos identificables) y WhatsApp (Meta Platforms Ireland Limited). Algunos pueden tratar datos fuera del EEE con las garantías del RGPD.</p>
   <h2>Conservación y tus derechos</h2>
   <p>Hasta 5 años para la relación contigo y las obligaciones fiscales y de registro; los datos de información comercial, hasta tu baja u oposición y como máximo 3 años desde tu última estancia. Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad en info@hestiayourhome.com, o reclamar ante la AEPD (www.aepd.es).</p>
-  <nav aria-label="Hestía"><a href="/">Inicio</a> · <a href="/nosotros.html">Nosotros</a> · <a href="/contacto.html">Contacto</a> · <a href="/reservas.html">Reservas</a> · <a href="/cookies.html">Cookies</a> · <a href="/normas.html">Normas</a></nav>
+  <nav aria-label="Hestía"><a href="/">Inicio</a> · <a href="/nosotros.html">Nosotros</a> · <a href="/empresas.html">Para empresas</a> · <a href="/normas.html">Normas</a> · <a href="/contacto.html">Contacto</a> · <a href="/reservas.html">Reservas</a> · <a href="/cookies.html">Cookies</a> · <a href="/normas.html">Normas</a></nav>
 </div></div>
 
 <script src="/assets/react.production.min.js?v=18.3.1"></script>
@@ -104,7 +104,7 @@
     } catch (e) { console.warn('prices.json fetch failed; using fallback', e); }
 
     for (const file of COMPONENT_FILES) {
-      const res = await fetch(file + '?cv=12f3e12ca3');
+      const res = await fetch(file + '?cv=7ef28e4ad4');
       if (!res.ok) throw new Error(`Failed to load ${file}: ${res.status}`);
       const code = await res.text();
       // eslint-disable-next-line no-eval

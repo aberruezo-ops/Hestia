@@ -38,7 +38,7 @@
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" as="style"/>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="/assets/color-scroll.js"></script>
-<link rel="stylesheet" href="assets/styles.css?v=1331"/>          <script type="application/ld+json">  {
+<link rel="stylesheet" href="assets/styles.min.css?v=1332"/>          <script type="application/ld+json">  {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
@@ -74,11 +74,16 @@
   <h1>Contacto · Hestía Your Home · Vera Playa</h1>
   <p>Habla directamente con Alex y Fran, que gestionan los tres apartamentos de Hestía en Vera Playa (Almería).</p>
   <p>Respondemos enseguida, de 9:00 a 22:00, y normalmente en minutos. No hay centralita ni formulario que se pierda: escribe y te contesta una persona.</p>
-  <p>Correo: info@hestiayourhome.com. Teléfono y WhatsApp: +34 620 316 370.</p>
+  <p>Correo: info@hestiayourhome.com. Teléfono y WhatsApp: +34 620 316 370 (Alex, español) y +34 654 138 251 (Fran, inglés).</p>
   <p>Escríbenos para consultar disponibilidad y precio, resolver dudas antes de reservar, pedir cuna, trona o plaza de garaje, avisar de que viajas con mascota, o preguntar cualquier cosa sobre la zona.</p>
   <p>Estamos en Vera, Almería (04621), en la costa del Levante almeriense, entre Garrucha y Villaricos.</p>
   <p>Puedes consultar nuestras licencias turísticas VFT/AL/01580, VFT/AL/05535 y VFT/AL/07056 o nuestra política de privacidad antes de reservar.</p>
-  <nav aria-label="Hestía"><a href="/">Inicio</a> · <a href="/mar.html">Hestía Mar</a> · <a href="/thalassa.html">Hestía Thalassa</a> · <a href="/salinas.html">Hestía Salinas</a> · <a href="/reservas.html">Reservas</a> · <a href="/estancias-largas.html">Estancias largas</a> · <a href="/opiniones.html">Opiniones</a> · <a href="/nosotros.html">Nosotros</a> · <a href="/contacto.html">Contacto</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/guia-vera/">Extracto Guía</a></nav>
+  <p>Nuestra dirección es Calle Islas Canarias 7, 04621 Vera Playa, Almería.</p>
+  <h2>Preguntas frecuentes</h2>
+  <p>¿Puedo llamar o solo WhatsApp? Puedes llamar, aunque el WhatsApp es más rápido. Alex responde en español y Fran, en inglés.</p>
+  <p>¿Cómo hago una reserva? Rellena el formulario de la página de reservas o escríbenos por WhatsApp con las fechas y el apartamento que te interesa.</p>
+  <p>¿Cómo es el proceso? Te enviamos un borrador de contrato con precios, pagos, cancelación y normas. Lo revisas, lo firmas y pagas una señal de alrededor del 20 %; el resto se abona a la llegada.</p>
+  <nav aria-label="Hestía"><a href="/">Inicio</a> · <a href="/mar.html">Hestía Mar</a> · <a href="/thalassa.html">Hestía Thalassa</a> · <a href="/salinas.html">Hestía Salinas</a> · <a href="/reservas.html">Reservas</a> · <a href="/estancias-largas.html">Estancias largas</a> · <a href="/opiniones.html">Opiniones</a> · <a href="/nosotros.html">Nosotros</a> · <a href="/empresas.html">Para empresas</a> · <a href="/normas.html">Normas</a> · <a href="/contacto.html">Contacto</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/guia-vera/">Extracto Guía</a></nav>
 </div></div>
 
 
@@ -119,7 +124,7 @@
     } catch (e) { console.warn('prices.json fetch failed; using fallback', e); }
 
     for (const file of COMPONENT_FILES) {
-      const res = await fetch(file + '?cv=12f3e12ca3');
+      const res = await fetch(file + '?cv=7ef28e4ad4');
       if (!res.ok) throw new Error(`Failed to load ${file}: ${res.status}`);
       const code = await res.text();
       // eslint-disable-next-line no-eval

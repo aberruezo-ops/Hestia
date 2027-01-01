@@ -37,7 +37,7 @@
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" as="style"/>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="/assets/color-scroll.js"></script>
-<link rel="stylesheet" href="assets/styles.css?v=1331"/>          <script type="application/ld+json">  {
+<link rel="stylesheet" href="assets/styles.min.css?v=1332"/>          <script type="application/ld+json">  {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
@@ -116,7 +116,12 @@
   <p>Puedes filtrarlas por apartamento y ver la valoración de Hestía Mar, Hestía Thalassa y Hestía Salinas por separado.</p>
   <p>Lo que más repiten los huéspedes: la limpieza al llegar, la rapidez de respuesta durante la estancia y las terrazas. Nos hacemos responsables de que el apartamento esté impecable, de que todo funcione y de estar disponibles mientras estás aquí.</p>
   <p>Si te has alojado con nosotros, puedes dejar tu opinión desde la web.</p>
-  <nav aria-label="Hestía"><a href="/">Inicio</a> · <a href="/mar.html">Hestía Mar</a> · <a href="/thalassa.html">Hestía Thalassa</a> · <a href="/salinas.html">Hestía Salinas</a> · <a href="/reservas.html">Reservas</a> · <a href="/estancias-largas.html">Estancias largas</a> · <a href="/opiniones.html">Opiniones</a> · <a href="/nosotros.html">Nosotros</a> · <a href="/contacto.html">Contacto</a> · <a href="/guia-vera/">Extracto Guía</a></nav>
+  <p>Más de 630 familias han vivido Hestía desde 2016. En Airbnb somos Superhost desde 2018.</p>
+  <h2>Se sintieron en casa</h2>
+  <p>«Si lo tuviera que describir con una única palabra, sería excelente. Hestía Vera Salinas es un hogar, no un apartamento vacacional. Es entrar en él y sentirte como en casa. Decorado con mucho gusto y al detalle.» Imelda D., Hestía Salinas · Google.</p>
+  <p>«Hemos pasado mi mujer, mi hija y yo una semana fantástica. El apartamento totalmente acondicionado, como si estuvieras en tu casa, tal y como se ve en las fotos y más.» Hèctor B., Hestía Mar · Google.</p>
+  <p>«Hace un mes que estuvimos en Hestía Thalassa y si el del año pasado fue estupendo, este es fabuloso y te sientes como en casa.» Dolores M., Hestía Thalassa · Google.</p>
+  <nav aria-label="Hestía"><a href="/">Inicio</a> · <a href="/mar.html">Hestía Mar</a> · <a href="/thalassa.html">Hestía Thalassa</a> · <a href="/salinas.html">Hestía Salinas</a> · <a href="/reservas.html">Reservas</a> · <a href="/estancias-largas.html">Estancias largas</a> · <a href="/opiniones.html">Opiniones</a> · <a href="/nosotros.html">Nosotros</a> · <a href="/empresas.html">Para empresas</a> · <a href="/normas.html">Normas</a> · <a href="/contacto.html">Contacto</a> · <a href="/guia-vera/">Extracto Guía</a></nav>
 </div></div>
 
 
@@ -163,7 +168,7 @@
     } catch (e) { console.warn('reviews.json fetch failed', e); }
 
     for (const file of COMPONENT_FILES) {
-      const res = await fetch(file + '?cv=12f3e12ca3');
+      const res = await fetch(file + '?cv=7ef28e4ad4');
       if (!res.ok) throw new Error(`Failed to load ${file}: ${res.status}`);
       const code = await res.text();
       // eslint-disable-next-line no-eval

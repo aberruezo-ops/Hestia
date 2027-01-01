@@ -9,7 +9,7 @@
   <script src="assets/vera-sol.js?v=1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="theme-color" content="#2A0F2E"/>
-  <title>Hestía Thalassa · Apartment in Vera Playa, Almería</title>
+  <title>Penthouse with shared spa in Vera Playa · Hestía Thalassa</title>
   <meta name="robots" content="index, follow"/>
   <meta name="description" content="Penthouse in Vera Playa with a panoramic sea-view terrace and a shared spa with heated pool. Book direct with Alex and Fran, no commission."/>
   <link rel="manifest" href="/site.webmanifest"/>
@@ -39,7 +39,8 @@
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" as="style"/>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="/assets/color-scroll.js"></script>
-<link rel="stylesheet" href="assets/styles.css?v=1331"/>          <link rel="preload" as="image" type="image/webp" href="assets/apt-vt-gallery-33.webp" fetchpriority="high"/>  <script type="application/ld+json">{
+<link rel="stylesheet" href="assets/styles.min.css?v=1332"/>
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": [
     "Accommodation",
@@ -74,7 +75,8 @@
     }
   ],
   "sameAs": [
-    "https://maps.app.goo.gl/daGi8o2Uh32avqhP6"
+    "https://maps.app.goo.gl/daGi8o2Uh32avqhP6",
+    "https://www.airbnb.es/rooms/40813709"
   ],
   "numberOfRooms": 2,
   "occupancy": {
@@ -202,7 +204,15 @@
   <p>It is the apartment with the most streaming platforms: SkyShowtime, HBO Max, Prime Video, Netflix, Movistar Plus and Disney+, all active.</p>
   <p>The beach is 1.5 kilometres away. Pets are welcome on prior request, with a moderate supplement per night. There is a minimum stay, a little higher in peak season.</p>
   <p>Tourist licence VFT/AL/05535.</p>
-  <nav aria-label="Hestía"><a href="/en/">Home</a> · <a href="/en/mar.html">Hestía Mar</a> · <a href="/en/thalassa.html">Hestía Thalassa</a> · <a href="/en/salinas.html">Hestía Salinas</a> · <a href="/en/reservas.html">Book</a> · <a href="/en/estancias-largas.html">Long stays</a> · <a href="/en/opiniones.html">Reviews</a> · <a href="/en/nosotros.html">About us</a> · <a href="/en/contacto.html">Contact</a> · <a href="/guia-vera/en/">Guide extract</a></nav>
+  <h2>Inside the apartment</h2>
+  <p>It is on the third floor counting from the garage and the highest of the three: living room with panoramic terrace, separate kitchen, two bedrooms and two bathrooms. On one side is the sea and, inland, the Salar de los Canos.</p>
+  <p>Before each arrival we prepare the sheets, the towels, the welcome kit and the air conditioning set to the season.</p>
+  <h2>Frequently asked questions</h2>
+  <p>Is the spa private? No, it is shared and belongs to the complex. It opens in autumn, winter and spring (the gym, all year); in summer the two outdoor pools are open.</p>
+  <p>Are there padel and tennis courts? Yes, inside the complex.</p>
+  <h2>Direct booking</h2>
+  <p>You book direct with Alex and Fran, with no commissions: a deposit of around 20% when you sign the contract and the rest on arrival. If you cancel more than 30 days ahead it is free and the full deposit is returned; between 14 and 30 days, 50% is returned, and with less than 14 days the deposit is non-refundable unless those dates are rented again. Check-in from 15:00 and check-out before 11:00.</p>
+  <nav aria-label="Hestía"><a href="/en/">Home</a> · <a href="/en/mar.html">Hestía Mar</a> · <a href="/en/thalassa.html">Hestía Thalassa</a> · <a href="/en/salinas.html">Hestía Salinas</a> · <a href="/en/reservas.html">Book</a> · <a href="/en/estancias-largas.html">Long stays</a> · <a href="/en/opiniones.html">Reviews</a> · <a href="/en/nosotros.html">About us</a> · <a href="/en/empresas.html">For companies</a> · <a href="/en/normas.html">House rules</a> · <a href="/en/contacto.html">Contact</a> · <a href="/guia-vera/en/">Guide extract</a></nav>
 </div></div>
 
 
@@ -261,7 +271,7 @@
     try { guideNow = guideNow || Object.keys(sessionStorage).some(k => k.indexOf('hestia-guide-unlock') === 0); } catch (e) {}
     const files = guideNow ? COMPONENT_FILES.slice(0, -1).concat(GUIDE, COMPONENT_FILES.slice(-1)) : COMPONENT_FILES;
     for (const file of files) {
-      const res = await fetch(file + '?cv=12f3e12ca3');
+      const res = await fetch(file + '?cv=7ef28e4ad4');
       if (!res.ok) throw new Error(`Failed to load ${file}: ${res.status}`);
       const code = await res.text();
       // eslint-disable-next-line no-eval
@@ -269,7 +279,7 @@
     }
     if (!guideNow) {
       const late = async () => {
-        const res = await fetch(GUIDE + '?cv=12f3e12ca3');
+        const res = await fetch(GUIDE + '?cv=7ef28e4ad4');
         if (!res.ok) throw new Error('No cargó ' + GUIDE);
         eval(await res.text());
         window.dispatchEvent(new Event('hestia:guide-ready'));

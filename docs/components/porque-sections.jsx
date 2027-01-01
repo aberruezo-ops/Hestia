@@ -23,7 +23,7 @@ const PORQUE_COPY = {
     logo_sym_2_t: 'La hoja de olivo',
     logo_sym_2_d: 'El campo de olivos almeriense. Lo que rodea la casa antes de llegar al mar.',
     logo_sym_3_t: 'La cresta de ola',
-    logo_sym_3_d: 'El Mediterráneo a 300 m. El destino. Lo que ves desde la terraza al despertar.',
+    logo_sym_3_d: 'El Mediterráneo a 300–400 m. El destino. Lo que ves desde la terraza al despertar.',
 
     name_eyebrow: 'El nombre',
     name_title: (<>Hestía, la diosa<br/><em>que guarda el fuego de casa.</em></>),
@@ -81,7 +81,7 @@ const PORQUE_COPY = {
     logo_sym_2_t: 'The olive leaf',
     logo_sym_2_d: 'The Almerían olive grove. What surrounds the house before you reach the sea.',
     logo_sym_3_t: 'The wave crest',
-    logo_sym_3_d: 'The Mediterranean 300 m away. The destination. What you see from the terrace when you wake.',
+    logo_sym_3_d: 'The Mediterranean 300–400 m away. The destination. What you see from the terrace when you wake.',
 
     name_eyebrow: 'The name',
     name_title: (<>Hestía, the goddess<br/><em>who keeps the home fire.</em></>),

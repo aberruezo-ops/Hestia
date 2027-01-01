@@ -52,29 +52,12 @@
     }
   ]
 }</script>
-  <script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "Hestía Your Home long stay · Vera Playa",
-  "description": "Apartments equipped for remote workers, companies and extended stays in Vera Playa. Available September to June.",
-  "offers": [
-    {
-      "@type": "Offer",
-      "priceCurrency": "EUR",
-      "availability": "https://schema.org/InStock"
-    }
-  ],
-  "brand": {
-    "@type": "Brand",
-    "name": "Hestía Your Home"
-  }
-}</script>
   
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
   <script src="/assets/color-scroll.js"></script>
-<link rel="stylesheet" href="assets/styles.css?v=1331"/>
+<link rel="stylesheet" href="assets/styles.min.css?v=1332"/>
   <!-- GA4: cuando tengas el Measurement ID, descomenta y reemplaza G-XXXXXXXXXX
        Google Analytics → Admin → Propiedad → Flujos de datos → tu dominio → Measurement ID
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
@@ -96,7 +79,15 @@
   <p>It includes fibre WiFi, a full kitchen, washing machine, heating and cooling air conditioning, and access to the shared areas of each complex: a pool in all three and, at Thalassa, a shared spa with sauna and gym.</p>
   <p>Vera Playa has services all year, a mild winter climate and good connections to Almería, Murcia and the airports in the area, which makes it comfortable for spending the cold season.</p>
   <p>Pets are welcome on prior request. Tell us your dates and we confirm availability and a fixed price.</p>
-  <nav aria-label="Hestía"><a href="/en/">Home</a> · <a href="/en/mar.html">Hestía Mar</a> · <a href="/en/thalassa.html">Hestía Thalassa</a> · <a href="/en/salinas.html">Hestía Salinas</a> · <a href="/en/reservas.html">Book</a> · <a href="/en/estancias-largas.html">Long stays</a> · <a href="/en/opiniones.html">Reviews</a> · <a href="/en/nosotros.html">About us</a> · <a href="/en/contacto.html">Contact</a> · <a href="/guia-vera/en/">Guide extract</a></nav>
+  <h2>Who it is for</h2>
+  <p>For remote workers: fibre from 300 to 600 Mbps and a work desk on request. For companies posting a team for several weeks. And for anyone who wants to spend the winter in the south or live by the sea for a season before deciding.</p>
+  <h2>What is included</h2>
+  <p>Bed linen and towels, terrace, heating and air conditioning, parking and a formal rental contract, with no agency fees.</p>
+  <h2>Frequently asked questions</h2>
+  <p>What is the minimum number of nights? 31 nights. Anything shorter is a standard stay.</p>
+  <p>Is it available in summer? Not in July or August.</p>
+  <p>Do I have to pay everything when I book? No: a deposit of around 20% when you sign the contract and the rest on arrival.</p>
+  <nav aria-label="Hestía"><a href="/en/">Home</a> · <a href="/en/mar.html">Hestía Mar</a> · <a href="/en/thalassa.html">Hestía Thalassa</a> · <a href="/en/salinas.html">Hestía Salinas</a> · <a href="/en/reservas.html">Book</a> · <a href="/en/estancias-largas.html">Long stays</a> · <a href="/en/opiniones.html">Reviews</a> · <a href="/en/nosotros.html">About us</a> · <a href="/en/empresas.html">For companies</a> · <a href="/en/normas.html">House rules</a> · <a href="/en/contacto.html">Contact</a> · <a href="/guia-vera/en/">Guide extract</a></nav>
 </div></div>
 
 
@@ -136,7 +127,7 @@
     } catch (e) { console.warn('prices.json fetch failed', e); }
 
     for (const file of COMPONENT_FILES) {
-      const res = await fetch(file + '?cv=12f3e12ca3');
+      const res = await fetch(file + '?cv=7ef28e4ad4');
       if (!res.ok) throw new Error(`Failed to load ${file}: ${res.status}`);
       eval(await res.text());
     }

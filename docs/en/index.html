@@ -39,7 +39,7 @@
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" as="style"/>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="/assets/color-scroll.js"></script>
-<link rel="stylesheet" href="assets/styles.css?v=1331"/>          <script type="application/ld+json">{
+<link rel="stylesheet" href="assets/styles.min.css?v=1332"/>          <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "LodgingBusiness",
   "@id": "https://www.hestiayourhome.com/#org",
@@ -114,8 +114,8 @@
   },
   "geo": {
     "@type": "GeoCoordinates",
-    "latitude": "37.230",
-    "longitude": "-1.812"
+    "latitude": "37.22883",
+    "longitude": "-1.80385"
   },
   "founder": [
     {
@@ -138,7 +138,6 @@
   "foundingDate": "2016",
   "sameAs": [
     "https://www.booking.com/hotel/es/hestia-vera-mar.es.html",
-    "https://www.airbnb.es/users/show/hestia",
     "https://www.instagram.com/hestiayourhome",
     "https://www.facebook.com/hestiayourhome",
     "https://maps.app.goo.gl/MQg8XvUxAqPGLr6W9"
@@ -253,14 +252,17 @@
   <h1>Hestía Your Home · Apartments in Vera Playa, Almería</h1>
   <p>Three holiday apartments in Vera Playa (Almería), run directly by Alex and Fran since 2016, with no intermediaries and no platform commissions.</p>
   <h2>The three apartments</h2>
-  <p>Hestía Mar is the closest to the beach, 300 metres away, with a 20 m² corner terrace, palm trees and partial sea views. Hestía Thalassa is the penthouse, with panoramic views over the Mediterranean and the Salar de los Canos, a shared spa, pools and padel and tennis courts in the complex. Hestía Salinas is the largest, with two terraces and the Salinas de Puerto Rey bird reserve a short walk away.</p>
+  <p>Hestía Mar is the closest to the beach, 300–400 metres away, with a 20 m² corner terrace, palm trees and partial sea views. Hestía Thalassa is the penthouse, with panoramic views over the Mediterranean and the Salar de los Canos, a shared spa, pools and padel and tennis courts in the complex. Hestía Salinas is the largest, with two terraces and the Salinas de Puerto Rey bird reserve a short walk away.</p>
   <p>All three have 2 bedrooms, space for 6 guests plus a baby, a pool, a full kitchen, air conditioning, fibre WiFi and a Smart TV with streaming platforms included. Pets are welcome in all three, on prior request and with a supplement.</p>
   <h2>The area: Vera Playa and the Almería Levante</h2>
   <p>Vera Playa is the base for exploring the Almería Levante: Mojácar, Garrucha, the Cabo de Gata Natural Park, the Tabernas Desert and the beaches of Villaricos and Palomares.</p>
   <h2>Direct booking</h2>
   <p>When you book direct we don't just match the price you find on another portal, we improve on it, with 0% commission and a human reply right away. Hundreds of guest reviews with an outstanding average.</p>
   <p>Tourist licences VFT/AL/01580, VFT/AL/05535 and VFT/AL/07056.</p>
-  <nav aria-label="Hestía"><a href="/en/">Home</a> · <a href="/en/mar.html">Hestía Mar</a> · <a href="/en/thalassa.html">Hestía Thalassa</a> · <a href="/en/salinas.html">Hestía Salinas</a> · <a href="/en/reservas.html">Book</a> · <a href="/en/estancias-largas.html">Long stays</a> · <a href="/en/opiniones.html">Reviews</a> · <a href="/en/nosotros.html">About us</a> · <a href="/en/contacto.html">Contact</a> · <a href="/guia-vera/en/">Guide extract</a></nav>
+  <p>The deposit is around 20% when you sign the contract and the rest is paid on arrival. The saving compared with the platforms is up to 10% approx.: the exact amount depends on the discounts each one applies at the time.</p>
+  <h2>Search by what you need</h2>
+  <a href="/vera-playa/en/pet-friendly-apartments/">Pet-friendly</a> · <a href="/vera-playa/en/apartments-near-the-beach/">Near the beach</a> · <a href="/vera-playa/en/apartments-with-pool/">With a pool</a> · <a href="/vera-playa/en/family-apartments/">For families</a> · <a href="/vera-playa/en/apartments-with-padel-and-tennis/">With padel and tennis</a> · <a href="/vera-playa/en/remote-work-in-vera-playa/">Remote work</a> · <a href="/vera-playa/en/winter-in-vera-playa/">Winter in Vera Playa</a> · <a href="/vera-playa/en/vera-playa-in-spring-and-autumn/">Spring and autumn</a>
+  <nav aria-label="Hestía"><a href="/en/">Home</a> · <a href="/en/mar.html">Hestía Mar</a> · <a href="/en/thalassa.html">Hestía Thalassa</a> · <a href="/en/salinas.html">Hestía Salinas</a> · <a href="/en/reservas.html">Book</a> · <a href="/en/estancias-largas.html">Long stays</a> · <a href="/en/opiniones.html">Reviews</a> · <a href="/en/nosotros.html">About us</a> · <a href="/en/empresas.html">For companies</a> · <a href="/en/normas.html">House rules</a> · <a href="/en/contacto.html">Contact</a> · <a href="/guia-vera/en/">Guide extract</a></nav>
 </div></div>
 
 
@@ -309,7 +311,7 @@
     } catch (e) { console.warn('reviews.json fetch failed', e); }
 
     for (const file of COMPONENT_FILES) {
-      const res = await fetch(file + '?cv=12f3e12ca3');
+      const res = await fetch(file + '?cv=7ef28e4ad4');
       if (!res.ok) throw new Error(`Failed to load ${file}: ${res.status}`);
       const code = await res.text();
       // eslint-disable-next-line no-eval

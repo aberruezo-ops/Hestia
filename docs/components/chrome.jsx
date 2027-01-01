@@ -1041,6 +1041,10 @@ const Footer = ({ lang }) => {
             <li><a href={lang === 'es' ? '/vera-playa/apartamentos-cerca-de-la-playa/' : '/vera-playa/en/apartments-near-the-beach/'}>{lang === 'es' ? 'Cerca de la playa' : 'Near the beach'}</a></li>
             <li><a href={lang === 'es' ? '/vera-playa/apartamentos-con-piscina/' : '/vera-playa/en/apartments-with-pool/'}>{lang === 'es' ? 'Con piscina' : 'With a pool'}</a></li>
             <li><a href={lang === 'es' ? '/vera-playa/invierno-en-vera-playa/' : '/vera-playa/en/winter-in-vera-playa/'}>{lang === 'es' ? 'Invierno en Vera Playa' : 'Winter in Vera Playa'}</a></li>
+            <li><a href={lang === 'es' ? '/vera-playa/apartamentos-para-familias/' : '/vera-playa/en/family-apartments/'}>{lang === 'es' ? 'Para familias' : 'For families'}</a></li>
+            <li><a href={lang === 'es' ? '/vera-playa/apartamentos-con-padel-y-tenis/' : '/vera-playa/en/apartments-with-padel-and-tennis/'}>{lang === 'es' ? 'Con pádel y tenis' : 'With padel and tennis'}</a></li>
+            <li><a href={lang === 'es' ? '/vera-playa/teletrabajo-en-vera-playa/' : '/vera-playa/en/remote-work-in-vera-playa/'}>{lang === 'es' ? 'Teletrabajo' : 'Remote work'}</a></li>
+            <li><a href={lang === 'es' ? '/vera-playa/vera-playa-en-primavera-y-otono/' : '/vera-playa/en/vera-playa-in-spring-and-autumn/'}>{lang === 'es' ? 'Primavera y otoño' : 'Spring and autumn'}</a></li>
           </ul>
         </div>
         <div className="col">

@@ -1738,9 +1738,6 @@ const ReservasPageApp = () => {
   React.useEffect(() => {
     localStorage.setItem('hestia-lang', lang);
     document.documentElement.lang = lang;
-    document.title = lang === 'es'
-      ? 'Reservas · Hestía Your Home · Vera Playa'
-      : 'Book · Hestía Your Home · Vera Playa';
   }, [lang]);
 
   // Abrir modal de ventajas directamente si se llega con #ventajas en la URL

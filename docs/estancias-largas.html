@@ -43,16 +43,6 @@
   }</script>
   <script type="application/ld+json">{
     "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Estancia larga Hestía Your Home · Vera Playa",
-    "description": "Apartamentos equipados para teletrabajadores, empresas y estancias prolongadas en Vera Playa. Disponible septiembre–junio.",
-    "offers": [
-      { "@type": "Offer", "priceCurrency": "EUR", "availability": "https://schema.org/InStock" }
-    ],
-    "brand": { "@type": "Brand", "name": "Hestía Your Home" }
-  }</script>
-  <script type="application/ld+json">{
-    "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
       {
@@ -96,7 +86,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
   <script src="/assets/color-scroll.js"></script>
-<link rel="stylesheet" href="assets/styles.css?v=1331"/>
+<link rel="stylesheet" href="assets/styles.min.css?v=1332"/>
   <!-- GA4: cuando tengas el Measurement ID, descomenta y reemplaza G-XXXXXXXXXX
        Google Analytics → Admin → Propiedad → Flujos de datos → tu dominio → Measurement ID
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
@@ -118,7 +108,15 @@
   <p>Incluye WiFi de fibra, cocina completa, lavadora, aire acondicionado frío y calor, y acceso a las zonas comunes de cada urbanización: piscina en los tres y, en Thalassa, SPA comunitario con sauna y gimnasio.</p>
   <p>Vera Playa tiene servicios todo el año, clima suave en invierno y buena conexión con Almería, Murcia y los aeropuertos de la zona, lo que la hace cómoda para pasar la temporada fría.</p>
   <p>Mascotas bienvenidas con petición previa. Consúltanos fechas y te confirmamos disponibilidad y precio cerrado.</p>
-  <nav aria-label="Hestía"><a href="/">Inicio</a> · <a href="/mar.html">Hestía Mar</a> · <a href="/thalassa.html">Hestía Thalassa</a> · <a href="/salinas.html">Hestía Salinas</a> · <a href="/reservas.html">Reservas</a> · <a href="/estancias-largas.html">Estancias largas</a> · <a href="/opiniones.html">Opiniones</a> · <a href="/nosotros.html">Nosotros</a> · <a href="/contacto.html">Contacto</a> · <a href="/guia-vera/">Extracto Guía</a></nav>
+  <h2>Para quién es</h2>
+  <p>Para quien teletrabaja: fibra de 300 a 600 Mbps y mesa de trabajo bajo petición. Para empresas que desplazan a un equipo durante semanas. Y para quien quiere pasar el invierno en el sur o vivir una temporada junto al mar antes de decidir.</p>
+  <h2>Qué incluye</h2>
+  <p>Ropa de cama y toallas, terraza, calefacción y aire acondicionado, parking y contrato de arrendamiento formal, sin gastos de agencia.</p>
+  <h2>Preguntas frecuentes</h2>
+  <p>¿Cuántas noches es el mínimo? 31 noches. Con menos, es una estancia normal.</p>
+  <p>¿Está disponible en verano? No en julio ni en agosto.</p>
+  <p>¿Hay que pagar todo al reservar? No: una señal de alrededor del 20 % al firmar el contrato y el resto a la llegada.</p>
+  <nav aria-label="Hestía"><a href="/">Inicio</a> · <a href="/mar.html">Hestía Mar</a> · <a href="/thalassa.html">Hestía Thalassa</a> · <a href="/salinas.html">Hestía Salinas</a> · <a href="/reservas.html">Reservas</a> · <a href="/estancias-largas.html">Estancias largas</a> · <a href="/opiniones.html">Opiniones</a> · <a href="/nosotros.html">Nosotros</a> · <a href="/empresas.html">Para empresas</a> · <a href="/normas.html">Normas</a> · <a href="/contacto.html">Contacto</a> · <a href="/guia-vera/">Extracto Guía</a></nav>
 </div></div>
 
 
@@ -158,7 +156,7 @@
     } catch (e) { console.warn('prices.json fetch failed', e); }
 
     for (const file of COMPONENT_FILES) {
-      const res = await fetch(file + '?cv=12f3e12ca3');
+      const res = await fetch(file + '?cv=7ef28e4ad4');
       if (!res.ok) throw new Error(`Failed to load ${file}: ${res.status}`);
       eval(await res.text());
     }

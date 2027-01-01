@@ -726,7 +726,6 @@ const OpinionesPageApp = () => {
   React.useEffect(() => {
     localStorage.setItem('hestia-lang', lang);
     document.documentElement.lang = lang;
-    document.title = lang === 'es' ? 'Opiniones · Hestía Your Home · Vera Playa' : 'Reviews · Hestía Your Home · Vera Playa';
   }, [lang]);
   return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Topbar, {
     lang: lang,

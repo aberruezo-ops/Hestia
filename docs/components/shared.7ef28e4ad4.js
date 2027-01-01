@@ -2437,7 +2437,7 @@ const QUICK_FAQ = {
         href: "thalassa.html"
       }, "Thalassa"), " is the penthouse with shared SPA and panoramic sea views. ", /*#__PURE__*/React.createElement("a", {
         href: "salinas.html"
-      }, "Salinas"), " is the largest, with large gardens with streams and the Nature Park a short walk away.")
+      }, "Salinas"), " is the largest, with large gardens with streams and the Salinas de Puerto Rey bird reserve a short walk away.")
     }, {
       q: 'Who are Alex and Fran?',
       a: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("a", {
@@ -2457,7 +2457,7 @@ const QUICK_FAQ = {
       a: /*#__PURE__*/React.createElement(React.Fragment, null, "El jacuzzi es comunitario y está abierto durante la temporada de verano, igual que la piscina. Si tienes dudas sobre tus fechas concretas, pregúntanos antes de reservar.")
     }, {
       q: '¿A qué distancia está la playa?',
-      a: /*#__PURE__*/React.createElement(React.Fragment, null, "Unos 300 metros a pie desde la salida de la urbanización, cinco minutos máximo hasta pisar la arena. La playa de Vera Playa es larga, tranquila y de arena fina.")
+      a: /*#__PURE__*/React.createElement(React.Fragment, null, "Unos 300–400 metros a pie desde la salida de la urbanización, cinco minutos máximo hasta pisar la arena. La playa de Vera Playa es larga, tranquila y de arena fina.")
     }],
     en: [{
       q: 'Why would I choose Hestía Mar over the other two?',
@@ -2470,7 +2470,7 @@ const QUICK_FAQ = {
       a: /*#__PURE__*/React.createElement(React.Fragment, null, "The jacuzzi is a shared facility, open during the summer season, just like the pool. If you have doubts about your specific dates, ask us before booking.")
     }, {
       q: 'How far is the beach?',
-      a: /*#__PURE__*/React.createElement(React.Fragment, null, "About 300 metres on foot from the complex exit, five minutes at most to reach the sand. Vera Playa beach is long, quiet and fine-sand.")
+      a: /*#__PURE__*/React.createElement(React.Fragment, null, "About 300–400 metres on foot from the complex exit, five minutes at most to reach the sand. Vera Playa beach is long, quiet and fine-sand.")
     }]
   },
   vt: {
@@ -2519,7 +2519,7 @@ const QUICK_FAQ = {
       q: 'Why would I choose Hestía Salinas over the other two?',
       a: /*#__PURE__*/React.createElement(React.Fragment, null, "Salinas is the most spacious of the three, at 87 m². Two terraces, a shared pool and padel and tennis courts, large gardens with streams and the Puerto Rey salt-flat bird reserve a short walk away. Almería's golden afternoon light fills every room, with nature always close by.")
     }, {
-      q: 'What is the Puerto Rey Nature Park?',
+      q: 'What is the Salinas de Puerto Rey bird reserve?',
       a: /*#__PURE__*/React.createElement(React.Fragment, null, "The Salinas de Puerto Rey bird reserve, a short walk away, with flamingos and migratory birds. At sunrise, the light over the salt flats is golden.")
     }, {
       q: 'What does the Salinas complex have?',
@@ -2599,7 +2599,7 @@ const QUICK_FAQ = {
       }, "Reserva aquí."))
     }, {
       q: '¿Y si veo un precio más barato en una plataforma?',
-      a: /*#__PURE__*/React.createElement(React.Fragment, null, "Puede pasar en momentos puntuales: Booking o Airbnb lanzan sus propios descuentos y programas (ofertas de última hora, niveles de fidelidad, cupones…) que nosotros no controlamos, así que a veces su precio baja del que damos por defecto. No es que te cobremos de más: es su promoción, no nuestro precio real. Si te ocurre, escríbenos con el precio que ves: nos adaptamos y hacemos todo lo posible por mejorarlo.")
+      a: /*#__PURE__*/React.createElement(React.Fragment, null, "Puede pasar en momentos puntuales: Booking o Airbnb lanzan sus propios descuentos y programas (ofertas de última hora, niveles de fidelidad, cupones…) que nosotros no controlamos, así que a veces su precio baja del que damos por defecto. No es que te cobremos de más: es su promoción, no nuestro precio real. Si te ocurre, escríbenos con el precio que ves: no solo te lo igualamos, te lo mejoramos.")
     }, {
       q: '¿Cuánto tardáis en confirmar la reserva?',
       a: /*#__PURE__*/React.createElement(React.Fragment, null, "Respondemos enseguida, de 9:00 a 22:00, y normalmente en minutos.")
@@ -2617,7 +2617,7 @@ const QUICK_FAQ = {
       }, "Book here."))
     }, {
       q: 'What if I see a cheaper price on a platform?',
-      a: /*#__PURE__*/React.createElement(React.Fragment, null, "It can happen at certain moments: Booking or Airbnb run their own discounts and programs (last-minute deals, loyalty tiers, coupons…) that we don't control, so sometimes their price dips below our default one. It doesn't mean we're overcharging, it's their promotion, not our real price. If it happens, write to us with the price you see: we'll adapt and do everything we can to beat it.")
+      a: /*#__PURE__*/React.createElement(React.Fragment, null, "It can happen at certain moments: Booking or Airbnb run their own discounts and programs (last-minute deals, loyalty tiers, coupons…) that we don't control, so sometimes their price dips below our default one. It doesn't mean we're overcharging, it's their promotion, not our real price. If it happens, write to us with the price you see: we don't just match it, we improve on it.")
     }, {
       q: 'How long does confirmation take?',
       a: /*#__PURE__*/React.createElement(React.Fragment, null, "Right away, 9:00 to 22:00, usually within minutes.")
@@ -3074,7 +3074,7 @@ const SABIAS_QUE_FACTS = [/* ── Almería y Vera Playa ── */
 }, {
   type: 'fact',
   es: 'Hestía Vera Salinas está cerca de la reserva de aves de las Salinas de Puerto Rey: un paseo corto y estás entre flamencos.',
-  en: 'Hestía Vera Salinas is close to the Puerto Rey Salt Flats Natural Park: a short walk puts you among flamingos.'
+  en: 'Hestía Vera Salinas is close to the Salinas de Puerto Rey bird reserve: a short walk puts you among flamingos.'
 }, {
   type: 'fact',
   es: 'La Alcazaba de Almería es el segundo conjunto fortificado musulmán más grande de España, solo por detrás de la Alhambra.',
@@ -7487,8 +7487,8 @@ const HESTIA_APT_META = {
     name: 'Hestía Mar',
     slug: 'mar',
     accent: '#0B7D5E',
-    concept_es: 'A 300 m de la playa',
-    concept_en: '300 m from the beach'
+    concept_es: 'A 300–400 m de la playa',
+    concept_en: '300–400 m from the beach'
   },
   vt: {
     name: 'Hestía Thalassa',

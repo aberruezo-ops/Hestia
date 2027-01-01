@@ -8,7 +8,7 @@
   <script src="assets/vera-sol.js?v=1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="theme-color" content="#2A0F2E"/>
-  <title>Hestía Salinas · Apartamento en Vera Playa, Almería</title>
+  <title>Apartamento de 87 m² en Vera Playa · Hestía Salinas</title>
   <meta name="robots" content="index, follow"/>
   <meta name="description" content="El más grande de los tres, 87 m², con piscina, pistas de pádel y tenis y grandes jardines con riachuelos, en Vera Playa. Reserva directa con Alex y Fran."/>
   <link rel="manifest" href="/site.webmanifest"/>
@@ -38,11 +38,13 @@
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" as="style"/>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="/assets/color-scroll.js"></script>
-<link rel="stylesheet" href="assets/styles.css?v=1331"/>          <link rel="preload" as="image" type="image/webp" href="assets/apt-vs-gallery-33.webp" fetchpriority="high"/>  <script type="application/ld+json">
+<link rel="stylesheet" href="assets/styles.min.css?v=1332"/>
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": ["Accommodation", "LodgingBusiness"],
     "name": "Hestía Salinas",
+    "alternateName": ["Hestía Vera Salinas"],
     "alternateName": "Hestía Salinas, Urbanización Pueblo Salinas",
     "description": "Hestía Salinas, cerca de las Salinas de Puerto Rey. 87 m², piscina comunitaria, pistas de pádel y tenis, dos terrazas y grandes jardines con riachuelos. Urbanización Pueblo Salinas. 2 habitaciones, 6 plazas + bebé. Vera Playa, Almería.",
     "url": "https://www.hestiayourhome.com/salinas.html",
@@ -58,7 +60,7 @@
       {"@type": "Place", "name": "Vera"},
       {"@type": "AdministrativeArea", "name": "Almería"}
     ],
-    "sameAs": ["https://maps.app.goo.gl/Mi3z2kKjjaDqNLT98"],
+    "sameAs": ["https://maps.app.goo.gl/Mi3z2kKjjaDqNLT98", "https://www.airbnb.es/rooms/51707917"],
     "numberOfRooms": 2,
     "occupancy": {"@type": "QuantitativeValue", "maxValue": 7},
     "amenityFeature": [
@@ -180,7 +182,15 @@
   <p>La urbanización tiene piscina, pistas de pádel y tenis y grandes jardines con riachuelos. En el dormitorio principal hay nórdico de plumas y alternativa antialérgica.</p>
   <p>Mascotas bienvenidas con petición previa y un suplemento moderado por noche. Hay una estancia mínima, algo más alta en temporada crítica.</p>
   <p>Licencia turística VFT/AL/07056.</p>
-  <nav aria-label="Hestía"><a href="/">Inicio</a> · <a href="/mar.html">Hestía Mar</a> · <a href="/thalassa.html">Hestía Thalassa</a> · <a href="/salinas.html">Hestía Salinas</a> · <a href="/reservas.html">Reservas</a> · <a href="/estancias-largas.html">Estancias largas</a> · <a href="/opiniones.html">Opiniones</a> · <a href="/nosotros.html">Nosotros</a> · <a href="/contacto.html">Contacto</a> · <a href="/guia-vera/">Extracto Guía</a></nav>
+  <h2>Cómo es por dentro</h2>
+  <p>Tiene 87 m² en una primera planta de la urbanización Pueblo Salinas: salón-comedor, cocina equipada, dos dormitorios, dos baños y dos terrazas. La principal mira al sur, a los jardines y la piscina. Cada terraza tiene su momento: una para el café de la mañana y otra para la cena.</p>
+  <p>Uno de los dormitorios tiene dos camas iguales, pensado para hermanos o amigos. La bañera se agradece en una estancia larga.</p>
+  <h2>Preguntas frecuentes</h2>
+  <p>¿Qué lo distingue de los otros dos? Es el más amplio, el que mejor encaja con una familia o con varias semanas de estancia.</p>
+  <p>¿Hay gimnasio o sauna? No. El que los tiene en su urbanización es Hestía Thalassa, para quienes se alojan allí.</p>
+  <h2>Reserva directa</h2>
+  <p>Reservas directo con Alex y Fran, sin comisiones: una señal de alrededor del 20 % al firmar el contrato y el resto a la llegada. Si cancelas con más de 30 días de antelación, es gratis y se devuelve la señal completa; entre 14 y 30 días se devuelve el 50 %, y con menos de 14 días la señal no es reembolsable, salvo que esas fechas se vuelvan a alquilar. Entrada desde las 15:00 y salida antes de las 11:00.</p>
+  <nav aria-label="Hestía"><a href="/">Inicio</a> · <a href="/mar.html">Hestía Mar</a> · <a href="/thalassa.html">Hestía Thalassa</a> · <a href="/salinas.html">Hestía Salinas</a> · <a href="/reservas.html">Reservas</a> · <a href="/estancias-largas.html">Estancias largas</a> · <a href="/opiniones.html">Opiniones</a> · <a href="/nosotros.html">Nosotros</a> · <a href="/empresas.html">Para empresas</a> · <a href="/normas.html">Normas</a> · <a href="/contacto.html">Contacto</a> · <a href="/guia-vera/">Extracto Guía</a></nav>
 </div></div>
 
 
@@ -239,7 +249,7 @@
     try { guideNow = guideNow || Object.keys(sessionStorage).some(k => k.indexOf('hestia-guide-unlock') === 0); } catch (e) {}
     const files = guideNow ? COMPONENT_FILES.slice(0, -1).concat(GUIDE, COMPONENT_FILES.slice(-1)) : COMPONENT_FILES;
     for (const file of files) {
-      const res = await fetch(file + '?cv=12f3e12ca3');
+      const res = await fetch(file + '?cv=7ef28e4ad4');
       if (!res.ok) throw new Error(`Failed to load ${file}: ${res.status}`);
       const code = await res.text();
       // eslint-disable-next-line no-eval
@@ -247,7 +257,7 @@
     }
     if (!guideNow) {
       const late = async () => {
-        const res = await fetch(GUIDE + '?cv=12f3e12ca3');
+        const res = await fetch(GUIDE + '?cv=7ef28e4ad4');
         if (!res.ok) throw new Error('No cargó ' + GUIDE);
         eval(await res.text());
         window.dispatchEvent(new Event('hestia:guide-ready'));

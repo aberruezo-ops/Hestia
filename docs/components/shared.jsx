@@ -659,7 +659,7 @@ const QUICK_FAQ = {
       { q: 'Can I bring my dog?',
         a: <>Yes, in all three Hestías. Pets are welcome on request and with a supplement, as long as basic conditions are respected inside the Hestía, in the communal areas and in public spaces. Just let us know when booking.</> },
       { q: 'Which Hestía suits me best?',
-        a: <>Compare all three on <a href="/">our home page</a>. <a href="mar.html">Mar</a> is first floor with garden, sunrise terrace. <a href="thalassa.html">Thalassa</a> is the penthouse with shared SPA and panoramic sea views. <a href="salinas.html">Salinas</a> is the largest, with large gardens with streams and the Nature Park a short walk away.</> },
+        a: <>Compare all three on <a href="/">our home page</a>. <a href="mar.html">Mar</a> is first floor with garden, sunrise terrace. <a href="thalassa.html">Thalassa</a> is the penthouse with shared SPA and panoramic sea views. <a href="salinas.html">Salinas</a> is the largest, with large gardens with streams and the Salinas de Puerto Rey bird reserve a short walk away.</> },
       { q: 'Who are Alex and Fran?',
         a: <><a href="nosotros.html">We are the owners</a>, not an agency. We have run the three Hestías in person since 2016. Over 630 families back us.</> },
     ],
@@ -673,7 +673,7 @@ const QUICK_FAQ = {
       { q: '¿El jacuzzi está disponible durante mi estancia?',
         a: <>El jacuzzi es comunitario y está abierto durante la temporada de verano, igual que la piscina. Si tienes dudas sobre tus fechas concretas, pregúntanos antes de reservar.</> },
       { q: '¿A qué distancia está la playa?',
-        a: <>Unos 300 metros a pie desde la salida de la urbanización, cinco minutos máximo hasta pisar la arena. La playa de Vera Playa es larga, tranquila y de arena fina.</> },
+        a: <>Unos 300–400 metros a pie desde la salida de la urbanización, cinco minutos máximo hasta pisar la arena. La playa de Vera Playa es larga, tranquila y de arena fina.</> },
     ],
     en: [
       { q: 'Why would I choose Hestía Mar over the other two?',
@@ -683,7 +683,7 @@ const QUICK_FAQ = {
       { q: 'Is the jacuzzi available during my stay?',
         a: <>The jacuzzi is a shared facility, open during the summer season, just like the pool. If you have doubts about your specific dates, ask us before booking.</> },
       { q: 'How far is the beach?',
-        a: <>About 300 metres on foot from the complex exit, five minutes at most to reach the sand. Vera Playa beach is long, quiet and fine-sand.</> },
+        a: <>About 300–400 metres on foot from the complex exit, five minutes at most to reach the sand. Vera Playa beach is long, quiet and fine-sand.</> },
     ],
   },
   vt: {
@@ -722,7 +722,7 @@ const QUICK_FAQ = {
     en: [
       { q: 'Why would I choose Hestía Salinas over the other two?',
         a: <>Salinas is the most spacious of the three, at 87 m². Two terraces, a shared pool and padel and tennis courts, large gardens with streams and the Puerto Rey salt-flat bird reserve a short walk away. Almería's golden afternoon light fills every room, with nature always close by.</> },
-      { q: 'What is the Puerto Rey Nature Park?',
+      { q: 'What is the Salinas de Puerto Rey bird reserve?',
         a: <>The Salinas de Puerto Rey bird reserve, a short walk away, with flamingos and migratory birds. At sunrise, the light over the salt flats is golden.</> },
       { q: 'What does the Salinas complex have?',
         a: <>A shared pool, padel and tennis courts and very large gardens with streams, birds and paths to wander. And a short walk away, the Puerto Rey salt-flat bird reserve.</> },
@@ -779,7 +779,7 @@ const QUICK_FAQ = {
       { q: '¿Es mejor reservar directo que por Booking o Airbnb?',
         a: <>Sí: reservando directo no pagas las comisiones que cobran las plataformas, así que casi siempre sale más barato. A veces lanzan promociones que no controlamos; si ves un precio más bajo, tráenoslo: no solo te lo igualamos, te lo mejoramos. Sin intermediarios, hablando con los propietarios. <a href="reservas.html">Reserva aquí.</a></> },
       { q: '¿Y si veo un precio más barato en una plataforma?',
-        a: <>Puede pasar en momentos puntuales: Booking o Airbnb lanzan sus propios descuentos y programas (ofertas de última hora, niveles de fidelidad, cupones…) que nosotros no controlamos, así que a veces su precio baja del que damos por defecto. No es que te cobremos de más: es su promoción, no nuestro precio real. Si te ocurre, escríbenos con el precio que ves: nos adaptamos y hacemos todo lo posible por mejorarlo.</> },
+        a: <>Puede pasar en momentos puntuales: Booking o Airbnb lanzan sus propios descuentos y programas (ofertas de última hora, niveles de fidelidad, cupones…) que nosotros no controlamos, así que a veces su precio baja del que damos por defecto. No es que te cobremos de más: es su promoción, no nuestro precio real. Si te ocurre, escríbenos con el precio que ves: no solo te lo igualamos, te lo mejoramos.</> },
       { q: '¿Cuánto tardáis en confirmar la reserva?',
         a: <>Respondemos enseguida, de 9:00 a 22:00, y normalmente en minutos.</> },
       { q: '¿Qué pasa si necesito cambiar las fechas?',
@@ -791,7 +791,7 @@ const QUICK_FAQ = {
       { q: 'Is it better to book directly than through Booking or Airbnb?',
         a: <>Yes: booking direct you skip the commissions platforms charge, so it's almost always cheaper. They sometimes run promos we don't control; if you find a lower price, bring it to us: we don't just match it, we beat it. No middlemen, straight with the owners. <a href="reservas.html">Book here.</a></> },
       { q: 'What if I see a cheaper price on a platform?',
-        a: <>It can happen at certain moments: Booking or Airbnb run their own discounts and programs (last-minute deals, loyalty tiers, coupons…) that we don't control, so sometimes their price dips below our default one. It doesn't mean we're overcharging, it's their promotion, not our real price. If it happens, write to us with the price you see: we'll adapt and do everything we can to beat it.</> },
+        a: <>It can happen at certain moments: Booking or Airbnb run their own discounts and programs (last-minute deals, loyalty tiers, coupons…) that we don't control, so sometimes their price dips below our default one. It doesn't mean we're overcharging, it's their promotion, not our real price. If it happens, write to us with the price you see: we don't just match it, we improve on it.</> },
       { q: 'How long does confirmation take?',
         a: <>Right away, 9:00 to 22:00, usually within minutes.</> },
       { q: 'What if I need to change my dates?',
@@ -1053,7 +1053,7 @@ const SABIAS_QUE_FACTS = [
   { type:'fact', es:'Hestía está más cerca de Mojácar (10 min) que del centro de Vera pueblo (15 min), una buena base para conocer ambos sin moverte de Hestía.', en:'Hestía is closer to Mojácar (10 min) than to Vera town centre (15 min), the best way to know both without leaving Hestía.' },
   { type:'fact', es:'Desde la terraza de Hestía Thalassa se ve el Mediterráneo, el Salar de los Canos y, en días limpios, las cumbres nevadas de Sierra Nevada.', en:'From Hestía Thalassa\'s terrace you can see the Mediterranean, the Salar de los Canos and, on clear days, snow-capped Sierra Nevada.' },
   { type:'fact', es:'A 30 min de Hestía empieza el Parque Natural de Cabo de Gata-Níjar y a 90 min el Parque Natural de Sierra María-Los Vélez. Dos parques en un día son posibles.', en:'30 min from Hestía starts the Cabo de Gata-Níjar Natural Park; 90 min to Sierra María-Los Vélez. Two parks in one day is possible.' },
-  { type:'fact', es:'Hestía Vera Salinas está cerca de la reserva de aves de las Salinas de Puerto Rey: un paseo corto y estás entre flamencos.', en:'Hestía Vera Salinas is close to the Puerto Rey Salt Flats Natural Park: a short walk puts you among flamingos.' },
+  { type:'fact', es:'Hestía Vera Salinas está cerca de la reserva de aves de las Salinas de Puerto Rey: un paseo corto y estás entre flamencos.', en:'Hestía Vera Salinas is close to the Salinas de Puerto Rey bird reserve: a short walk puts you among flamingos.' },
   { type:'fact', es:'La Alcazaba de Almería es el segundo conjunto fortificado musulmán más grande de España, solo por detrás de la Alhambra.', en:'Almería\'s Alcazaba is the second-largest Muslim fortress in Spain, after the Alhambra.' },
   { type:'fact', es:'La Catedral de Almería es la única catedral fortaleza de España: cuatro torres y muros gruesos para defenderse de los ataques berberiscos del siglo XVI.', en:'Almería\'s Cathedral is the only fortified cathedral in Spain, four towers and thick walls built to repel Barbary corsair raids in the 16th century.' },
   { type:'fact', es:'Los Refugios de la Guerra Civil de Almería son los más grandes de Europa abiertos al público: 4,5 km bajo el suelo, con quirófano y dispensario.', en:'Almería\'s Civil War Shelters are the largest in Europe open to the public: 4.5 km of tunnels with operating room and dispensary.' },
@@ -4241,7 +4241,7 @@ async function submitGuidePin(inputRef, pinState, aptId) {
 }
 Object.assign(window, { validateGuidePin, hestiaSha256Hex, logGuideAccess, submitGuidePin });
 const HESTIA_APT_META = {
-  vm: { name: 'Hestía Mar',      slug: 'mar',      accent: '#0B7D5E', concept_es: 'A 300 m de la playa', concept_en: '300 m from the beach' },
+  vm: { name: 'Hestía Mar',      slug: 'mar',      accent: '#0B7D5E', concept_es: 'A 300–400 m de la playa', concept_en: '300–400 m from the beach' },
   vt: { name: 'Hestía Thalassa', slug: 'thalassa', accent: '#B86A3C', concept_es: 'Ático panorámico',  concept_en: 'Panoramic penthouse' },
   vs: { name: 'Hestía Salinas',  slug: 'salinas',  accent: '#D4A84A', concept_es: 'Cerca de las salinas', concept_en: 'Near the salt flats' },
 };

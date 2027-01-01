@@ -35,7 +35,7 @@
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" as="style"/>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="/assets/color-scroll.js"></script>
-<link rel="stylesheet" href="assets/styles.css?v=1331"/>
+<link rel="stylesheet" href="assets/styles.min.css?v=1332"/>
 </head><body>
 <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 <div id="root"><div class="container seo-fallback">
@@ -57,7 +57,7 @@
   <h2>Retention and your rights</h2>
   <p>Up to 5 years for our relationship and tax and registration obligations; commercial-information data until you unsubscribe or object and at most 3 years after your last stay. You can exercise your rights of access, rectification, erasure, objection, restriction and portability at info@hestiayourhome.com, or complain to the Spanish DPA (www.aepd.es).</p>
   <p>Spanish version: <a href="/privacidad.html">/privacidad.html</a>.</p>
-  <nav aria-label="Hestía"><a href="/">Inicio</a> · <a href="/nosotros.html">Nosotros</a> · <a href="/contacto.html">Contacto</a> · <a href="/reservas.html">Reservas</a> · <a href="/cookies.html">Cookies</a> · <a href="/normas.html">Normas</a></nav>
+  <nav aria-label="Hestía"><a href="/">Inicio</a> · <a href="/nosotros.html">Nosotros</a> · <a href="/empresas.html">Para empresas</a> · <a href="/normas.html">Normas</a> · <a href="/contacto.html">Contacto</a> · <a href="/reservas.html">Reservas</a> · <a href="/cookies.html">Cookies</a> · <a href="/normas.html">Normas</a></nav>
 </div></div>
 
 <script src="/assets/react.production.min.js?v=18.3.1"></script>
@@ -98,7 +98,7 @@
     } catch (e) { console.warn('prices.json fetch failed; using fallback', e); }
 
     for (const file of COMPONENT_FILES) {
-      const res = await fetch(file + '?cv=12f3e12ca3');
+      const res = await fetch(file + '?cv=7ef28e4ad4');
       if (!res.ok) throw new Error(`Failed to load ${file}: ${res.status}`);
       const code = await res.text();
       // eslint-disable-next-line no-eval

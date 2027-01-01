@@ -17,7 +17,7 @@
  *
  * Uso:  node scripts/build-noticias-static.mjs
  */
-import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cabecera as cabeceraBase, hero as heroBase, pie as pieBase, cta, migas, migasHtml, esc, clip, localize } from './lib/pagina-estatica.mjs';
@@ -172,6 +172,22 @@ for (const ed of [...EDITIONS].sort((a, b) => a.key.localeCompare(b.key)))
   for (const it of ed.items) ultima.set(it.slug, ed.key);
 for (const ed of EDITIONS) for (const it of ed.items) it.canonKey = ultima.get(it.slug);
 
+// Un artículo entra en Google mientras su edición es la vigente o la anterior. Después
+// solo siguen los que valen cualquier año: los de esta lista o los que lleven
+// "perenne": true en el JSON del mes. El resto queda publicado con noindex y fuera del sitemap.
+const PERENNES = [
+  '2026-05/cabo-de-gata-en-mayo', '2026-05/mojacar-entre-los-pueblos', '2026-05/sierra-espuna-mayo',
+  '2026-06/noche-de-san-juan-hogueras', '2026-06/noche-de-san-juan-en-aguilas', '2026-06/cabo-de-gata-en-junio',
+  '2026-07/temporada-plena-de-snorkel', '2026-07/virgen-del-carmen', '2026-07/cabo-de-gata-en-julio', '2026-07/perseidas-y-cielos-oscuros',
+  '2026-08/agosto-el-mes', '2026-08/cabo-de-gata-en-agosto',
+  '2026-09/septiembre-en-vera-playa', '2026-09/chiringuito-manaca', '2026-09/las-calas-de-cabo-de-gata', '2026-09/asador-martin-fierro', '2026-09/cala-cortina',
+  '2026-10/octubre-en-vera-playa', '2026-10/el-mercado-de-abastos', '2026-10/asador-la-chumbera', '2026-10/mesa-roldan', '2026-10/el-faro-en-aguilas', '2026-10/las-gredas',
+  '2026-11/noviembre-en-vera-playa', '2026-11/noviembre-buen-mes', '2026-11/flamencos-en-las-salinas',
+];
+const RECIENTES = EDITIONS.map(e => e.key).filter(k => k <= LIVE_KEY).slice(0, 2);
+const indexable = (it, key) => RECIENTES.includes(key) || key > LIVE_KEY || it.a.perenne === true || PERENNES.some(p => `${key}/${it.slug}`.startsWith(p));
+for (const p of PERENNES) if (!EDITIONS.some(e => e.items.some(i => `${e.key}/${i.slug}`.startsWith(p)))) console.warn(`PERENNES sin artículo: ${p}`);
+
 // ── plantilla ────────────────────────────────────────────────────────────
 const urlOf = (lang, key, slug) => `${BASE}${prefix(lang)}/${key ? key + '/' : ''}${slug ? slug + '/' : ''}`;
 
@@ -189,6 +205,14 @@ function escribe(rel, html) {
 const entries = []; // para el sitemap
 
 // ── generación ───────────────────────────────────────────────────────────
+// La dirección sale del título: si se retitula una noticia ya publicada, la antigua daría 404
+// en Google. Cada cambio se anota aquí y se publica una redirección.
+const MOVIDAS = {
+  '2026-12/mercado-navideno-de-almeria-en-la-rambla-y-el-parque-nicolas-salmeron': '2026-12/mercado-navideno-de-la-rambla-y-christmas-food-market-en-almeria-hasta',
+};
+const articulos = () => !existsSync(OUT) ? [] : readdirSync(OUT, { withFileTypes: true }).filter(d => d.isDirectory() && /^\d{4}-\d{2}$/.test(d.name))
+  .flatMap(d => readdirSync(join(OUT, d.name), { withFileTypes: true }).filter(x => x.isDirectory()).map(x => `${d.name}/${x.name}`));
+const antes = articulos();
 rmSync(OUT, { recursive: true, force: true });
 
 for (const lang of ['es', 'en']) {
@@ -283,6 +307,7 @@ ${porCat}
   <span class="dist">${esc(o.a.tag[lang])}</span>
 </article>`).join('');
       const html = cabecera({ lang, title, desc: clip(a.cuerpo[lang], 158), canonical: url2, altHref: alt2,
+        robots: indexable(it, ck) ? 'index, follow' : 'noindex, follow',
         jsonld: [migas(lang, trail), {
           '@context': 'https://schema.org', '@type': 'BlogPosting', headline: a.titulo[lang], description: a.cuerpo[lang],
           inLanguage: lang, datePublished: `${key}-01`, dateModified: `${key}-01`,
@@ -297,7 +322,7 @@ ${clim ? `<div class="datos"><b>${esc(t.monthFigures)}.</b> ${esc(t.climate(m, c
 ${otros ? `<section class="grupo"><div class="grupo-head"><h2>${esc(t.moreThisMonth)}</h2></div><div class="rejilla">${otros}</div></section>` : ''}
 <div class="pager"><a href="${prefix(lang)}/${key}/">← ${esc(t.thisEdition)} ${esc(mes)}</a><a href="${prefix(lang)}/">${esc(t.allEditions)}</a></div>${cta(lang)}${pie(lang)}`;
       escribe(rel(`${key}/${slug}`), html);
-      if (ck === key) entries.push({ lang, loc: url2, alt: alt2, last: `${key}-01`, prio: '0.5' });
+      if (ck === key && indexable(it, key)) entries.push({ lang, loc: url2, alt: alt2, last: `${key}-01`, prio: '0.5' });
     }
   }
 }
@@ -320,6 +345,27 @@ let sm = readFileSync(SITEMAP, 'utf8');
 const wrapped = `  ${START}\n${block}  ${END}\n`;
 if (sm.includes(START)) sm = sm.replace(new RegExp(`  ${START}[\\s\\S]*?${END}\\n`), wrapped);
 else sm = sm.replace('</urlset>', `${wrapped}\n</urlset>`);
+for (const [vieja, nueva] of Object.entries(MOVIDAS)) for (const lang of ['es', 'en']) {
+  const [key, slug] = nueva.split('/'), url = urlOf(lang, key, slug), dir = join(OUT, lang === 'en' ? 'en' : '', vieja);
+  if (!existsSync(join(OUT, nueva, 'index.html'))) throw new Error(`MOVIDAS apunta a una noticia que no existe: ${nueva}`);
+  const aviso = lang === 'es' ? 'Esta noticia ha cambiado de dirección' : 'This story has moved';
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'index.html'), `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${aviso} · Hestía Your Home</title>
+<link rel="canonical" href="${url}">
+<meta http-equiv="refresh" content="0; url=${url}">
+</head>
+<body><p><a href="${url}">${aviso}</a></p></body>
+</html>
+`);
+}
+const perdidas = antes.filter(a => !articulos().includes(a));
+if (perdidas.length) console.warn(`⚠ Noticias publicadas que dejan de existir (añádelas a MOVIDAS):\n  ${perdidas.join('\n  ')}`);
+
 writeFileSync(SITEMAP, sm);
 
 
@@ -340,7 +386,7 @@ ${arts}
   </ul>
   <p><a href="/noticias/${cur.key}/">Edición de ${mes} completa</a> · <a href="/noticias/">Archivo de ediciones</a> · <a href="/noticias/en/">Archive in English</a></p>
   <p>Escrito por Alex y Fran, que conocen la zona de primera mano y no copian la información de otras webs.</p>
-  <nav aria-label="Hestía"><a href="/">Inicio</a> · <a href="/mar.html">Hestía Mar</a> · <a href="/thalassa.html">Hestía Thalassa</a> · <a href="/salinas.html">Hestía Salinas</a> · <a href="/reservas.html">Reservas</a> · <a href="/estancias-largas.html">Estancias largas</a> · <a href="/opiniones.html">Opiniones</a> · <a href="/nosotros.html">Nosotros</a> · <a href="/contacto.html">Contacto</a> · <a href="/guia-vera/">Extracto Guía</a></nav>
+  <nav aria-label="Hestía"><a href="/">Inicio</a> · <a href="/mar.html">Hestía Mar</a> · <a href="/thalassa.html">Hestía Thalassa</a> · <a href="/salinas.html">Hestía Salinas</a> · <a href="/reservas.html">Reservas</a> · <a href="/estancias-largas.html">Estancias largas</a> · <a href="/opiniones.html">Opiniones</a> · <a href="/nosotros.html">Nosotros</a> · <a href="/empresas.html">Para empresas</a> · <a href="/normas.html">Normas</a> · <a href="/contacto.html">Contacto</a> · <a href="/guia-vera/">Extracto Guía</a></nav>
 </div>`;
   const html = readFileSync(file, 'utf8');
   const re = /<div class="container seo-fallback">[\s\S]*?<\/nav>\s*<\/div>/;

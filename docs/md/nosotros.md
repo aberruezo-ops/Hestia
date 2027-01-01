@@ -12,7 +12,7 @@ En la mitología griega, Hestía era la diosa del hogar y del fuego sagrado, la 
 
 Fran es filólogo clásico y Alex ingeniero informático. Cuando llegó el momento de bautizar el proyecto, el nombre ya existía: Hestía, la que transforma un lugar en hogar.
 
-El monograma es una H trabajada en teal vidriado. Las dos columnas son la casa, la doble curva es a la vez hoja de olivo (el olivar almeriense) y cresta de ola (el Mediterráneo a 300 metros), y en el trazo queda la silueta del tejado del logo anterior, el que nos acompañó casi una década.
+El monograma es una H trabajada en teal vidriado. Las dos columnas son la casa, la doble curva es a la vez hoja de olivo (el olivar almeriense) y cresta de ola (el Mediterráneo a 300–400 metros), y en el trazo queda la silueta del tejado del logo anterior, el que nos acompañó casi una década.
 
 ## Nuestros valores
 

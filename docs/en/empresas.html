@@ -37,7 +37,7 @@
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" as="style"/>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="/assets/color-scroll.js"></script>
-<link rel="stylesheet" href="assets/styles.css?v=1331"/>
+<link rel="stylesheet" href="assets/styles.min.css?v=1332"/>
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -65,7 +65,13 @@
   <p>We work with invoices, a contract and terms agreed in writing. For long stays, from one month onwards, we apply a fixed monthly rate.</p>
   <p>The area concentrates intensive agriculture, energy and construction, as well as film shoots in the Tabernas Desert, about 30 minutes by car.</p>
   <p>Direct management with Alex and Fran, no intermediaries, with a reply right away. Tell us your dates, number of people and needs and we will prepare a proposal.</p>
-  <nav aria-label="Hestía"><a href="/en/">Home</a> · <a href="/en/mar.html">Hestía Mar</a> · <a href="/en/thalassa.html">Hestía Thalassa</a> · <a href="/en/salinas.html">Hestía Salinas</a> · <a href="/en/reservas.html">Book</a> · <a href="/en/estancias-largas.html">Long stays</a> · <a href="/en/opiniones.html">Reviews</a> · <a href="/en/nosotros.html">About us</a> · <a href="/en/contacto.html">Contact</a> · <a href="/guia-vera/en/">Guide extract</a></nav>
+  <h2>Three ways to work with us</h2>
+  <p>Teams and projects: an apartment with a kitchen, a washing machine and independence instead of a hotel room, several units close to each other, a monthly rate (September to June, from 31 nights) and self check-in.</p>
+  <p>Professionals and clients: for a new hire, a patient, a home buyer or an athlete, accommodation ready to move into and a local guide from day one.</p>
+  <p>Team days: three two-bedroom apartments, less than 2 km apart, with up to 6 people in each, fibre from 300 to 600 Mbps and a work desk on request. We do not have a meeting room; the local guide lists the library and cafés nearby where you can work, and the coworking spaces in the city of Almería, about 45 min away.</p>
+  <h2>Tailored services</h2>
+  <p>Extra cleaning, ironing and laundry, additional towel and sheet changes, cot and help with airport transfers.</p>
+  <nav aria-label="Hestía"><a href="/en/">Home</a> · <a href="/en/mar.html">Hestía Mar</a> · <a href="/en/thalassa.html">Hestía Thalassa</a> · <a href="/en/salinas.html">Hestía Salinas</a> · <a href="/en/reservas.html">Book</a> · <a href="/en/estancias-largas.html">Long stays</a> · <a href="/en/opiniones.html">Reviews</a> · <a href="/en/nosotros.html">About us</a> · <a href="/en/empresas.html">For companies</a> · <a href="/en/normas.html">House rules</a> · <a href="/en/contacto.html">Contact</a> · <a href="/guia-vera/en/">Guide extract</a></nav>
 </div></div>
 
 
@@ -107,7 +113,7 @@
     } catch (e) { console.warn('prices.json fetch failed; using fallback', e); }
 
     for (const file of COMPONENT_FILES) {
-      const res = await fetch(file + '?cv=12f3e12ca3');
+      const res = await fetch(file + '?cv=7ef28e4ad4');
       if (!res.ok) throw new Error(`Failed to load ${file}: ${res.status}`);
       const code = await res.text();
       // eslint-disable-next-line no-eval

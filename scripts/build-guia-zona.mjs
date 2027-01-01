@@ -195,13 +195,13 @@ const HUBS = [
     video: 'hero-piscina-verano.mp4', slug: 'donde-comer', cats: ['restaurant', 'michelin', 'celiac', 'bar'],
     es: {
       h1: 'Las mesas que recomendamos',
-      title: 'Dónde comer en Vera, Garrucha y Mojácar · Guía Hestía',
+      title: 'Dónde comer en Vera pueblo, Vera Playa y Garrucha · Guía Hestía',
       desc: 'Restaurantes, chiringuitos y estrellas Michelin del Levante almeriense y alrededores, con lo que pedir en cada uno.',
       intro: 'De la gamba roja de Garrucha a las estrellas Michelin de Almería, Murcia y Cartagena. Aquí no está todo lo que hay: está donde nosotros comemos y a dónde mandamos a los huéspedes. Ordenado por distancia desde los apartamentos.',
     },
     en: {
       h1: 'The tables we recommend',
-      title: 'Where to eat in Vera, Garrucha and Mojácar · Hestía Guide',
+      title: 'Where to eat in Vera, Vera Playa and Garrucha · Hestía Guide',
       desc: 'Restaurants, beach bars and Michelin stars from the Almería Levante and beyond, with what to order at each one.',
       intro: "From Garrucha's red prawns to the Michelin stars of Almería, Murcia and Cartagena. This is not everything there is: it is where we eat and where we send our guests. Sorted by distance from the apartments.",
     },
@@ -300,7 +300,7 @@ llevar sin cobertura. Incluye:
     ctaDatos: [['30', 'capítulos'], ['314', 'puntos en el mapa'], ['2016', 'con casa aquí'], ['PDF', 'para ir sin cobertura']],
     ctaP3: 'Se entrega unos días antes de la llegada, junto con todo lo del apartamento: del wifi a la farmacia de guardia. Tres casas en Vera Playa, llevadas por nosotros, sin comisiones de plataforma.',
     apts: [
-      ['Hestía Mar', 'A 300 m de la playa'],
+      ['Hestía Mar', 'A 300–400 m de la playa'],
       ['Hestía Thalassa', 'Ático con SPA y sauna'],
       ['Hestía Salinas', 'Dos terrazas y las salinas'],
     ],
@@ -353,7 +353,7 @@ can use without signal. It includes:
     ctaDatos: [['30', 'chapters'], ['314', 'points on the map'], ['2016', 'with a home here'], ['PDF', 'for when there is no signal']],
     ctaP3: "Handed over a few days before arrival, along with everything about the apartment: from the wifi to the on-call pharmacy. Three homes in Vera Playa, run by us, with no platform commissions.",
     apts: [
-      ['Hestía Mar', '300 m from the beach'],
+      ['Hestía Mar', '300–400 m from the beach'],
       ['Hestía Thalassa', 'Penthouse with spa and sauna'],
       ['Hestía Salinas', 'Two terraces and the salt flats'],
     ],

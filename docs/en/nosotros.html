@@ -38,7 +38,7 @@
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" as="style"/>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="/assets/color-scroll.js"></script>
-<link rel="stylesheet" href="assets/styles.css?v=1331"/>          <link rel="preload" as="image" href="assets/photo-nosotros-hero.jpg" fetchpriority="high"/>  <script type="application/ld+json">{
+<link rel="stylesheet" href="assets/styles.min.css?v=1332"/>          <link rel="preload" as="image" href="assets/photo-nosotros-hero.jpg" fetchpriority="high"/>  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "ItemList",
   "itemListElement": [
@@ -134,14 +134,14 @@
   <h2>Why Hestía is called Hestía</h2>
   <p>In Greek mythology, Hestia was the goddess of the hearth and the sacred fire, the one who kept the flame at the centre of the house while the rest of Olympus divided up war, love and power. That fire turned a house into a home, and it was honoured before leaving on a journey and on returning.</p>
   <p>Fran is a classical philologist and Alex a computer engineer. When it was time to name the project, the name already existed: Hestía, the one who turns a place into a home.</p>
-  <p>The monogram is an H worked in glazed teal. The two columns are the house, the double curve is at once an olive leaf (the Almería olive grove) and a wave crest (the Mediterranean 300 metres away), and in the stroke remains the silhouette of the roof of the previous logo, the one that accompanied us for almost a decade.</p>
+  <p>The monogram is an H worked in glazed teal. The two columns are the house, the double curve is at once an olive leaf (the Almería olive grove) and a wave crest (the Mediterranean 300–400 metres away), and in the stroke remains the silhouette of the roof of the previous logo, the one that accompanied us for almost a decade.</p>
   <h2>Our values</h2>
   <p>Each letter of Hestía names a value: Hospitality, Listening, Simplicity, Transparency, Integrity and Roots. Six ideas that add up to one: trust.</p>
   <h2>Our bond with Almería</h2>
   <p>We do not live in Vera Playa, but we have been tied to Almería all our lives. It is the sunniest province in Europe, with more than 320 days of sun a year, and it is still not the best known: that is precisely what protects it. Every Hestía looks out on the same Mediterranean.</p>
   <p>We prepare every arrival the same way: ironed 200-thread-count sheets, 600 g/m² towels, feather duvets, a welcome kit, air conditioning set to the season, and a cot and high chair set up if you asked for them.</p>
   <p>All three apartments are registered with the Andalusian tourism register under licences VFT/AL/01580, VFT/AL/05535 and VFT/AL/07056.</p>
-  <nav aria-label="Hestía"><a href="/en/">Home</a> · <a href="/en/mar.html">Hestía Mar</a> · <a href="/en/thalassa.html">Hestía Thalassa</a> · <a href="/en/salinas.html">Hestía Salinas</a> · <a href="/en/reservas.html">Book</a> · <a href="/en/estancias-largas.html">Long stays</a> · <a href="/en/opiniones.html">Reviews</a> · <a href="/en/nosotros.html">About us</a> · <a href="/en/contacto.html">Contact</a> · <a href="/guia-vera/en/">Guide extract</a></nav>
+  <nav aria-label="Hestía"><a href="/en/">Home</a> · <a href="/en/mar.html">Hestía Mar</a> · <a href="/en/thalassa.html">Hestía Thalassa</a> · <a href="/en/salinas.html">Hestía Salinas</a> · <a href="/en/reservas.html">Book</a> · <a href="/en/estancias-largas.html">Long stays</a> · <a href="/en/opiniones.html">Reviews</a> · <a href="/en/nosotros.html">About us</a> · <a href="/en/empresas.html">For companies</a> · <a href="/en/normas.html">House rules</a> · <a href="/en/contacto.html">Contact</a> · <a href="/guia-vera/en/">Guide extract</a></nav>
 </div></div>
 
 
@@ -184,7 +184,7 @@
     } catch (e) { console.warn('prices.json fetch failed; using fallback', e); }
 
     for (const file of COMPONENT_FILES) {
-      const res = await fetch(file + '?cv=12f3e12ca3');
+      const res = await fetch(file + '?cv=7ef28e4ad4');
       if (!res.ok) throw new Error(`Failed to load ${file}: ${res.status}`);
       const code = await res.text();
       // eslint-disable-next-line no-eval

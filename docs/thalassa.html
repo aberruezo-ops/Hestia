@@ -8,7 +8,7 @@
   <script src="assets/vera-sol.js?v=1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="theme-color" content="#2A0F2E"/>
-  <title>Hestía Thalassa · Apartamento en Vera Playa, Almería</title>
+  <title>Ático con spa comunitario en Vera Playa · Hestía Thalassa</title>
   <meta name="robots" content="index, follow"/>
   <meta name="description" content="Ático en Vera Playa con terraza panorámica sobre el mar y SPA comunitario con piscina climatizada. Reserva directa con Alex y Fran, sin comisiones."/>
   <link rel="manifest" href="/site.webmanifest"/>
@@ -38,11 +38,13 @@
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" as="style"/>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="/assets/color-scroll.js"></script>
-<link rel="stylesheet" href="assets/styles.css?v=1331"/>          <link rel="preload" as="image" type="image/webp" href="assets/apt-vt-gallery-33.webp" fetchpriority="high"/>  <script type="application/ld+json">
+<link rel="stylesheet" href="assets/styles.min.css?v=1332"/>
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": ["Accommodation", "LodgingBusiness"],
     "name": "Hestía Thalassa",
+    "alternateName": ["Hestía Vera Thalassa", "Hestía Vera Thalassa Spa"],
     "alternateName": "Hestía Thalassa, Urbanización Al Andalus Thalassa",
     "description": "Hestía Thalassa, ático con terraza panorámica sobre el mar y SPA comunitario. 2 habitaciones, 6 plazas + bebé. Urbanización Al Andalus Thalassa, Vera Playa, Almería.",
     "url": "https://www.hestiayourhome.com/thalassa.html",
@@ -58,7 +60,7 @@
       {"@type": "Place", "name": "Vera"},
       {"@type": "AdministrativeArea", "name": "Almería"}
     ],
-    "sameAs": ["https://maps.app.goo.gl/daGi8o2Uh32avqhP6"],
+    "sameAs": ["https://maps.app.goo.gl/daGi8o2Uh32avqhP6", "https://www.airbnb.es/rooms/40813709"],
     "numberOfRooms": 2,
     "occupancy": {"@type": "QuantitativeValue", "maxValue": 7},
     "amenityFeature": [
@@ -180,7 +182,15 @@
   <p>Es el apartamento con más plataformas de streaming: SkyShowtime, HBO Max, Prime Video, Netflix, Movistar Plus y Disney+, todas activas.</p>
   <p>La playa está a 1,5 kilómetros. Mascotas bienvenidas con petición previa y un suplemento moderado por noche. Hay una estancia mínima, algo más alta en temporada crítica.</p>
   <p>Licencia turística VFT/AL/05535.</p>
-  <nav aria-label="Hestía"><a href="/">Inicio</a> · <a href="/mar.html">Hestía Mar</a> · <a href="/thalassa.html">Hestía Thalassa</a> · <a href="/salinas.html">Hestía Salinas</a> · <a href="/reservas.html">Reservas</a> · <a href="/estancias-largas.html">Estancias largas</a> · <a href="/opiniones.html">Opiniones</a> · <a href="/nosotros.html">Nosotros</a> · <a href="/contacto.html">Contacto</a> · <a href="/guia-vera/">Extracto Guía</a></nav>
+  <h2>Cómo es por dentro</h2>
+  <p>Es la tercera planta contando desde el garaje y el más alto de los tres: salón con terraza panorámica, cocina independiente, dos dormitorios y dos baños. Hacia un lado queda el mar y hacia el interior, el Salar de los Canos.</p>
+  <p>Antes de cada llegada dejamos preparadas las sábanas, las toallas, el kit de bienvenida y el aire acondicionado ajustado a la estación.</p>
+  <h2>Preguntas frecuentes</h2>
+  <p>¿El SPA es privado? No, es comunitario, de la urbanización. Abre en otoño, invierno y primavera (el gimnasio, todo el año); en verano funcionan las dos piscinas exteriores.</p>
+  <p>¿Hay pistas de pádel y tenis? Sí, dentro de la urbanización.</p>
+  <h2>Reserva directa</h2>
+  <p>Reservas directo con Alex y Fran, sin comisiones: una señal de alrededor del 20 % al firmar el contrato y el resto a la llegada. Si cancelas con más de 30 días de antelación, es gratis y se devuelve la señal completa; entre 14 y 30 días se devuelve el 50 %, y con menos de 14 días la señal no es reembolsable, salvo que esas fechas se vuelvan a alquilar. Entrada desde las 15:00 y salida antes de las 11:00.</p>
+  <nav aria-label="Hestía"><a href="/">Inicio</a> · <a href="/mar.html">Hestía Mar</a> · <a href="/thalassa.html">Hestía Thalassa</a> · <a href="/salinas.html">Hestía Salinas</a> · <a href="/reservas.html">Reservas</a> · <a href="/estancias-largas.html">Estancias largas</a> · <a href="/opiniones.html">Opiniones</a> · <a href="/nosotros.html">Nosotros</a> · <a href="/empresas.html">Para empresas</a> · <a href="/normas.html">Normas</a> · <a href="/contacto.html">Contacto</a> · <a href="/guia-vera/">Extracto Guía</a></nav>
 </div></div>
 
 
@@ -239,7 +249,7 @@
     try { guideNow = guideNow || Object.keys(sessionStorage).some(k => k.indexOf('hestia-guide-unlock') === 0); } catch (e) {}
     const files = guideNow ? COMPONENT_FILES.slice(0, -1).concat(GUIDE, COMPONENT_FILES.slice(-1)) : COMPONENT_FILES;
     for (const file of files) {
-      const res = await fetch(file + '?cv=12f3e12ca3');
+      const res = await fetch(file + '?cv=7ef28e4ad4');
       if (!res.ok) throw new Error(`Failed to load ${file}: ${res.status}`);
       const code = await res.text();
       // eslint-disable-next-line no-eval
@@ -247,7 +257,7 @@
     }
     if (!guideNow) {
       const late = async () => {
-        const res = await fetch(GUIDE + '?cv=12f3e12ca3');
+        const res = await fetch(GUIDE + '?cv=7ef28e4ad4');
         if (!res.ok) throw new Error('No cargó ' + GUIDE);
         eval(await res.text());
         window.dispatchEvent(new Event('hestia:guide-ready'));

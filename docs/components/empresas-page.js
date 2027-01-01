@@ -34,7 +34,7 @@ const EMP_COPY = {
       d: 'Hablas directamente con Alex y Fran, de la reserva a la salida: coordinamos llegadas, servicios y necesidades especiales, con respuesta enseguida.'
     }, {
       icon: '🏠',
-      t: 'Tres apartamentos a 2 km',
+      t: 'Tres apartamentos a menos de 2 km',
       d: 'Hasta tres equipos o familias alojados cerca, en la misma zona de Vera Playa.'
     }, {
       icon: '📶',
@@ -43,7 +43,7 @@ const EMP_COPY = {
     }],
     servicesTitle: 'Servicios locales a medida',
     servicesSub: 'No solo damos las llaves. Damos algunos servicios extra y te facilitamos el resto, para que la estancia salga rodada:',
-    services: ['Limpieza, plancha y lavandería extra', 'Cambio de toallas y sábanas adicional', 'Necesidades especiales: cuna, parking, llegada autónoma fuera de horario', 'Os facilitamos los traslados del aeropuerto y cómo moveros por la zona', 'Guía local con restaurantes, golf, actividades y coworking, para que lo organices a tu aire', 'Siempre intentamos echar una mano en lo que surja'],
+    services: ['Limpieza, plancha y lavandería extra', 'Cambio de toallas y sábanas adicional', 'Necesidades especiales: cuna, parking, llegada autónoma fuera de horario', 'Te facilitamos los traslados del aeropuerto y cómo moverte por la zona', 'Guía local con restaurantes, golf, actividades y coworking, para que lo organices a tu aire', 'Siempre intentamos echar una mano en lo que surja'],
     servicesFoot: 'Dinos qué necesitas y nos ponemos manos a la obra.',
     packagesTitle: 'Tres formas de trabajar con nosotros',
     packages: [{
@@ -54,7 +54,7 @@ const EMP_COPY = {
       d: 'Para quien llega a la zona de forma individual (nueva incorporación, paciente, comprador de vivienda, deportista): alojamiento listo para entrar y guía local para ubicarse desde el primer día.'
     }, {
       t: 'Team building y jornadas de equipo',
-      d: 'Para empresas que quieren desplazar a parte de su plantilla unos días, para un team building o para trabajar juntos: tres apartamentos de dos dormitorios cerca entre sí, hasta 6 personas en cada uno, con cocina equipada, fibra de 300 a 600 Mbps y mesa de trabajo bajo petición. No tenemos sala de reuniones; en la guía local te indicamos coworkings y actividades de la zona.'
+      d: 'Para empresas que quieren desplazar a parte de su plantilla unos días, para un team building o para trabajar juntos: tres apartamentos de dos dormitorios cerca entre sí, hasta 6 personas en cada uno, con cocina equipada, fibra de 300 a 600 Mbps y mesa de trabajo bajo petición. No tenemos sala de reuniones; en la guía local te indicamos dónde trabajar cerca (biblioteca y cafeterías) y los coworkings de Almería capital, a unos 45 min, además de actividades de la zona.'
     }],
     stepsTitle: 'Cómo trabajamos',
     steps: [{
@@ -71,7 +71,7 @@ const EMP_COPY = {
       d: 'Una señal para reservar y el resto a la llegada. Te lo dejamos todo por escrito y sin comisiones.'
     }, {
       n: '4',
-      t: 'Os acompañamos durante la estancia',
+      t: 'Te acompañamos durante la estancia',
       d: 'Llegada autónoma, servicios locales y lo que surja. Estamos a un mensaje.'
     }],
     availBtn: 'Comprobar disponibilidad',
@@ -140,7 +140,7 @@ const EMP_COPY = {
     }, {
       icon: '⏱️',
       t: 'Direct with the owners',
-      d: 'You deal directly with Alex and Fran, from booking to checkout: we coordinate arrivals, services and special requests, with a reply in under an hour.'
+      d: 'You deal directly with Alex and Fran, from booking to checkout: we coordinate arrivals, services and special requests, with a prompt reply.'
     }, {
       icon: '🏠',
       t: 'Three apartments within 2 km',
@@ -163,7 +163,7 @@ const EMP_COPY = {
       d: 'For individual arrivals (new hire, patient, home buyer, athlete): a ready-to-move-in apartment and a local guide to settle in from day one.'
     }, {
       t: 'Team building and team days',
-      d: 'For companies that want to move part of their staff for a few days, for team building or to work together: three two-bedroom apartments close to each other, up to 6 people in each, with a fully equipped kitchen, fibre from 300 to 600 Mbps and a work table on request. We have no meeting room; our local guide points you to coworking spaces and activities nearby.'
+      d: 'For companies that want to move part of their staff for a few days, for team building or to work together: three two-bedroom apartments close to each other, up to 6 people in each, with a fully equipped kitchen, fibre from 300 to 600 Mbps and a work table on request. We have no meeting room; our local guide lists the library and cafés nearby where you can work, and the coworking spaces in the city of Almería, about 45 min away, plus activities in the area.'
     }],
     stepsTitle: 'How we work',
     steps: [{
@@ -630,7 +630,6 @@ const EmpresasPageApp = () => {
   React.useEffect(() => {
     localStorage.setItem('hestia-lang', lang);
     document.documentElement.lang = lang;
-    document.title = lang === 'es' ? 'Hestía para empresas y equipos · Vera Playa, Almería' : 'Hestía for companies and teams · Vera Playa, Almería';
   }, [lang]);
   const t = EMP_COPY[lang];
   return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Topbar, {

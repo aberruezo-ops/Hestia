@@ -561,8 +561,8 @@ const APT_COVER_FIT = {
 };
 const APT_HIGHLIGHTS = {
   vm: {
-    es: [['wave', 'Playa a 300 m'], ['bed', '6 + bebé · 2 hab.'], ['pool', 'Piscina y jacuzzi'], ['baby', 'Parque infantil']],
-    en: [['wave', 'Beach 300 m'], ['bed', '6 + baby · 2 bed.'], ['pool', 'Pool & jacuzzi'], ['baby', 'Playground']]
+    es: [['wave', 'Playa a 300–400 m'], ['bed', '6 + bebé · 2 hab.'], ['pool', 'Piscina y jacuzzi'], ['baby', 'Parque infantil']],
+    en: [['wave', 'Beach 300–400 m'], ['bed', '6 + baby · 2 bed.'], ['pool', 'Pool & jacuzzi'], ['baby', 'Playground']]
   },
   vt: {
     es: [['sun', 'Ático con vistas'], ['bed', '6 + bebé · 2 hab.'], ['sauna', 'SPA comunitario'], ['tennis', 'Pádel y tenis']],
@@ -906,7 +906,7 @@ const Compare = ({
     vs: 'Grandes jardines con riachuelos · Parque Natural Salinas'
   }, {
     label: 'Playa',
-    vm: '300 m',
+    vm: '300–400 m',
     vt: '1,5 km',
     vs: '900 m'
   }, {
@@ -975,10 +975,10 @@ const Compare = ({
     label: 'Extra',
     vm: 'Playground',
     vt: 'Shared spa · sauna · gym · padel and tennis',
-    vs: 'Large gardens with streams · salt-flat nature park'
+    vs: 'Large gardens with streams · salt-flat bird reserve'
   }, {
     label: 'Beach',
-    vm: '300 m',
+    vm: '300–400 m',
     vt: '1.5 km',
     vs: '900 m'
   }, {

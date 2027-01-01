@@ -47,6 +47,7 @@ const route = p => p.route('**/*', r => {
         await p.waitForTimeout(2500);
         const kids = await p.evaluate(() => document.getElementById('root')?.children.length ?? document.body.children.length);
         if (!kids) renderFails.push(`${slug}/${vp.n}`);
+        if (await p.evaluate(() => /"@type"|"@context"/.test(document.body.innerText))) renderFails.push(`${slug}/${vp.n}: código JSON-LD a la vista`);
         if (errs.length) jsErrors.push({ pg: `${slug}/${vp.n}`, errs: [...new Set(errs)] });
         if (vp.n === 'desktop') (await p.evaluate(() => [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href')))).forEach(h => links.add(h));
       } catch (e) { renderFails.push(`${slug}/${vp.n}: ${e.message.slice(0, 60)}`); }

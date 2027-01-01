@@ -22,16 +22,17 @@ if (file.endsWith('.jsx')) {
   }
 }
 
-// 2. styles.css → sube ?v=NNN en todos los HTML de docs/ para romper caché.
+// 2. styles.css → regenera styles.min.css y sube ?v=NNN en todos los HTML de docs/ para romper caché.
 if (file.endsWith('styles.css')) {
+  execFileSync('node', [join(ROOT, 'scripts/build-css.mjs')]);
   const docs = join(ROOT, 'docs');
-  const curr = (readFileSync(join(docs, 'index.html'), 'utf8').match(/styles\.css\?v=(\d+)/) || [])[1];
+  const curr = (readFileSync(join(docs, 'index.html'), 'utf8').match(/styles\.min\.css\?v=(\d+)/) || [])[1];
   if (curr) {
     const next = String(Number(curr) + 1);
     for (const f of readdirSync(docs).filter(n => n.endsWith('.html'))) {
       const p = join(docs, f);
       const s = readFileSync(p, 'utf8');
-      if (s.includes(`styles.css?v=${curr}`)) writeFileSync(p, s.split(`styles.css?v=${curr}`).join(`styles.css?v=${next}`));
+      if (s.includes(`styles.min.css?v=${curr}`)) writeFileSync(p, s.split(`styles.min.css?v=${curr}`).join(`styles.min.css?v=${next}`));
     }
     console.log(`CSS v${curr} → v${next}`);
     execFileSync('node', [join(ROOT, 'scripts/build-en-pages.mjs')]);

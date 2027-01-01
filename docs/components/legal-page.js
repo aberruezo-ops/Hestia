@@ -12,7 +12,7 @@ const LEGAL_COPY = {
       eyebrow: 'Hestía · Normas de la casa'
     },
     en: {
-      title: 'Hestía House Rules',
+      title: 'House rules',
       eyebrow: 'Hestía · House rules'
     }
   },

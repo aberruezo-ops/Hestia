@@ -311,9 +311,6 @@ const NosotrosPageApp = () => {
   React.useEffect(() => {
     localStorage.setItem('hestia-lang', lang);
     document.documentElement.lang = lang;
-    document.title = lang === 'es'
-      ? 'Hestía y nosotros · Quiénes somos y por qué Hestía · Vera Playa'
-      : 'Hestía and us · Who we are and why Hestía · Vera Playa';
   }, [lang]);
 
   return (

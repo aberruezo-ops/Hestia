@@ -13,3 +13,7 @@ Detalle de los procesos automáticos. `CLAUDE.md` guarda el resumen y las reglas
 - **Subagente `revisor-marca`** (`.claude/agents/`): revisa voz, color por apartamento, iconografía "Sello" y contraste antes de publicar cambios visibles.
 - **MCP** (`.mcp.json`): Playwright para verificar en el navegador; Cloudflare (observabilidad y bindings) para logs y KV de los Workers, con login de Cloudflare.
 - **GateGuard** (plugin ECC): exime `/tmp/**` y no frena el Bash rutinario; el control de comandos destructivos sigue activo.
+
+## Blog: qué artículos siguen en Google
+
+`build-noticias-static.mjs` deja indexables los artículos de la edición vigente y de la anterior. Los más antiguos pasan solos a `noindex, follow` y salen del sitemap (siguen publicados y enlazados). Para que un artículo que vale cualquier año (una playa, una ruta, un restaurante) se quede, ponle `"perenne": true` en el JSON del mes; los anteriores a 2027 están en la lista `PERENNES` del script. Las páginas de cada edición siempre se indexan.

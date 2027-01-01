@@ -6,7 +6,7 @@
 const LEGAL_COPY = {
   normas: {
     es: { title: 'Normas de Hestía', eyebrow: 'Hestía · Normas de la casa' },
-    en: { title: 'Hestía House Rules', eyebrow: 'Hestía · House rules' },
+    en: { title: 'House rules', eyebrow: 'Hestía · House rules' },
   },
   letrero: {
     es: { title: 'Letrero de bienvenida', eyebrow: 'Hestía · Letrero de bienvenida' },

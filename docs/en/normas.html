@@ -37,7 +37,7 @@
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" as="style"/>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="/assets/color-scroll.js"></script>
-<link rel="stylesheet" href="assets/styles.css?v=1331"/>          <!-- GA4: cuando tengas el Measurement ID, descomenta y reemplaza G-XXXXXXXXXX
+<link rel="stylesheet" href="assets/styles.min.css?v=1332"/>          <!-- GA4: cuando tengas el Measurement ID, descomenta y reemplaza G-XXXXXXXXXX
        Google Analytics → Admin → Propiedad → Flujos de datos → tu dominio → Measurement ID
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
   <script>
@@ -47,12 +47,30 @@
     gtag("config", "G-XXXXXXXXXX");
   </script>
   -->
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.hestiayourhome.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "House rules",
+      "item": "https://www.hestiayourhome.com/en/normas.html"
+    }
+  ]
+}</script>
 </head><body>
 <a href="/en/normas.html#main-content" class="skip-link">Skip to main content</a>
 <div id="root"><div class="container seo-fallback">
   <h1>House rules · Hestía Your Home</h1>
   <p>The rules for using the three Hestía apartments in Vera Playa, published before you book so there are no surprises. They come from the contract you sign and exist so that you, the next guests and the neighbours can all enjoy the place.</p>
-  <p>Check-in from 15:00 and check-out before 11:00. We need that margin to get the apartment ready for the next arrival. Early check-in and late check-out are subject to availability. Arrival is self check-in by default; in-person arrival is free between 15:00 and 19:00 and, outside those hours, carries a cost and is subject to availability.</p>
+  <p>Check-in from 15:00 and check-out before 11:00. We need that margin to get the apartment ready for the next arrival. Early check-in and late check-out are subject to availability. Arrival is self check-in by default, also after 19:00. In-person arrival is free, only possible between 15:00 and 19:00 and arranged in advance with Fran.</p>
   <p>Hestía is only for the people on the booking, never for third parties. All overnight guests go on the contract and on the traveller register, as Spanish regulations require.</p>
   <p>No smoking inside the apartment, in any room. Towels stay inside Hestía: for the pool and the beach, everyone brings their own. Laundry is hung only on the clothes rack, never on railings or on the terrace.</p>
   <p>Rest is respected, yours and the neighbours', avoiding noise, music or commotion at unsociable hours. When you go out, tidy the terrace (cushions, awning and plants), especially if it is windy or bad weather is forecast.</p>
@@ -61,7 +79,7 @@
   <p>Pets are welcome in all three apartments, always on prior request and with a moderate supplement per night, with a cap per stay.</p>
   <p>Look after the equipment and furniture: we do an inventory after the stay. And look after the surroundings, without wasting electricity or water and without leaving the air conditioning on with the windows open or when you go out.</p>
   <p>Anything can break or fail. What we guarantee is that we will be on hand and do everything we can to solve it as soon as possible.</p>
-  <nav aria-label="Hestía"><a href="/en/">Home</a> · <a href="/en/mar.html">Hestía Mar</a> · <a href="/en/thalassa.html">Hestía Thalassa</a> · <a href="/en/salinas.html">Hestía Salinas</a> · <a href="/en/reservas.html">Book</a> · <a href="/en/estancias-largas.html">Long stays</a> · <a href="/en/opiniones.html">Reviews</a> · <a href="/en/nosotros.html">About us</a> · <a href="/en/contacto.html">Contact</a> · <a href="/guia-vera/en/">Guide extract</a></nav>
+  <nav aria-label="Hestía"><a href="/en/">Home</a> · <a href="/en/mar.html">Hestía Mar</a> · <a href="/en/thalassa.html">Hestía Thalassa</a> · <a href="/en/salinas.html">Hestía Salinas</a> · <a href="/en/reservas.html">Book</a> · <a href="/en/estancias-largas.html">Long stays</a> · <a href="/en/opiniones.html">Reviews</a> · <a href="/en/nosotros.html">About us</a> · <a href="/en/empresas.html">For companies</a> · <a href="/en/normas.html">House rules</a> · <a href="/en/contacto.html">Contact</a> · <a href="/guia-vera/en/">Guide extract</a></nav>
 </div></div>
 
 <script src="/assets/react.production.min.js?v=18.3.1"></script>
@@ -102,7 +120,7 @@
     } catch (e) { console.warn('prices.json fetch failed; using fallback', e); }
 
     for (const file of COMPONENT_FILES) {
-      const res = await fetch(file + '?cv=12f3e12ca3');
+      const res = await fetch(file + '?cv=7ef28e4ad4');
       if (!res.ok) throw new Error(`Failed to load ${file}: ${res.status}`);
       const code = await res.text();
       // eslint-disable-next-line no-eval
