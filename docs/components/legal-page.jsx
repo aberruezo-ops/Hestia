@@ -294,7 +294,7 @@ const NormasContent = ({ lang }) => {
               y pie, para que ambos impresos se vean de la misma familia. */}
           <div className="normas-print-sheet hprint-sheet">
             <div className="hprint-head">
-              <h1 className="hprint-title">Normas de Hestía <span>· House Rules</span></h1>
+              <div className="hprint-title">Normas de Hestía <span>· House Rules</span></div>
               <img className="hprint-logo" src="assets/logo-teal-transparent.png" alt=""/>
             </div>
             <ul className="hprint-grid">
@@ -338,7 +338,7 @@ const LetreroContent = ({ lang }) => (
         <div className="letrero-print-sheet hprint-sheet">
           <div className="hprint-head hprint-head-center">
             <img className="hprint-logo" src="assets/logo-teal-transparent.png" alt=""/>
-            <h1 className="hprint-title">Bienvenido a tu hogar lejos de casa <span>· Welcome to your home away from home</span></h1>
+            <div className="hprint-title">Bienvenido a tu hogar lejos de casa <span>· Welcome to your home away from home</span></div>
           </div>
           <ul className="hprint-list">
             <li className="hprint-item">
