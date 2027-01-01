@@ -1470,7 +1470,13 @@ const ReservasForm = ({ lang }) => {
             )}
 
             {step === 2 && (
-              <div className="rf-step-actions">
+              <div className="rf-step-actions rf-step-actions--sticky">
+                {recapTotal > 0 && (
+                  <div className="rf-sticky-total">
+                    <span>{lang === 'es' ? 'Total estimado' : 'Estimated total'}</span>
+                    <strong>{fmt(recapTotal)}</strong>
+                  </div>
+                )}
                 <button type="button" className={`btn btn-primary rf-next${!step1Complete ? ' req-btn-dis' : ''}`} onClick={goToStep3}>
                   {t.continue_to_send}
                 </button>
