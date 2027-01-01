@@ -292,7 +292,7 @@ const NormasContent = ({
     className: "normas-print-sheet hprint-sheet"
   }, /*#__PURE__*/React.createElement("div", {
     className: "hprint-head"
-  }, /*#__PURE__*/React.createElement("h1", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: "hprint-title"
   }, "Normas de Hestía ", /*#__PURE__*/React.createElement("span", null, "· House Rules")), /*#__PURE__*/React.createElement("img", {
     className: "hprint-logo",
@@ -345,7 +345,7 @@ const LetreroContent = ({
   className: "hprint-logo",
   src: "assets/logo-teal-transparent.png",
   alt: ""
-}), /*#__PURE__*/React.createElement("h1", {
+}), /*#__PURE__*/React.createElement("div", {
   className: "hprint-title"
 }, "Bienvenido a tu hogar lejos de casa ", /*#__PURE__*/React.createElement("span", null, "· Welcome to your home away from home"))), /*#__PURE__*/React.createElement("ul", {
   className: "hprint-list"

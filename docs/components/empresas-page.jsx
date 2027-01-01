@@ -446,8 +446,8 @@ const EmpresasPageApp = () => {
     localStorage.setItem('hestia-lang', lang);
     document.documentElement.lang = lang;
     document.title = lang === 'es'
-      ? 'Hestía para empresas · Apartamentos en Vera Playa para equipos y profesionales'
-      : 'Hestía for business · Apartments in Vera Playa for teams and professionals';
+      ? 'Hestía para empresas y equipos · Vera Playa, Almería'
+      : 'Hestía for companies and teams · Vera Playa, Almería';
   }, [lang]);
 
   const t = EMP_COPY[lang];

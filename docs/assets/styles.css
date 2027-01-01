@@ -26620,3 +26620,12 @@ padding-left: 8px;
   .rf-step-actions--sticky .btn { white-space: nowrap; padding-left: 14px; padding-right: 14px; letter-spacing: .08em; font-size: 12px; }
   .rf-extra-chip-btn { padding-top: 8px; padding-bottom: 8px; min-height: 48px; }
 }
+
+/* ===== Móvil v2 · objetivos táctiles de al menos 44px en botones y enlaces de acción ===== */
+@media (max-width: 768px) {
+  .testimonial-expand-btn, .amr-expand-btn, .cta-perks-link, .dv-link, .platform-link, .casa-proof-link {
+    display: inline-flex; align-items: center; min-height: 44px;
+  }
+  .float-chat .contact-person .cp-btn { min-height: 44px; }
+  .asb-close { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+}
