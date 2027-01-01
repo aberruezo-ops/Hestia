@@ -26440,3 +26440,47 @@ padding-left: 8px;
   .ag-shortcuts-back:active { transform: scale(.97); }
   .ag-shortcuts-back:focus-visible { outline: 2px solid var(--sol-lt); outline-offset: 2px; }
 }
+
+/* ===== Móvil v2 · barra inferior (solo home, hasta 768px) ===== */
+.mtab { display: none; }
+@media (max-width: 768px) {
+  :root { --mtab-h: 78px; }
+  body.has-mtab { padding-bottom: calc(var(--mtab-h) + env(safe-area-inset-bottom, 0px)); }
+  .mtab {
+    display: flex; align-items: flex-end; justify-content: space-around;
+    position: fixed; left: 10px; right: 10px;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    z-index: 905; height: 62px; padding: 0 6px 6px;
+    background: rgba(246, 245, 244, .92);
+    -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+    border-radius: 18px 0 18px 0;
+    box-shadow: 0 14px 34px -12px rgba(42, 15, 46, .5), 0 0 0 1px rgba(42, 15, 46, .08);
+    transition: transform .3s cubic-bezier(.23, 1, .32, 1), opacity .25s ease;
+  }
+  .mtab--hidden,
+  body:has(.mobile-menu.open) .mtab { transform: translateY(120%); opacity: 0; pointer-events: none; }
+  .mtab a, .mtab button {
+    flex: 1; min-width: 0; min-height: 48px; padding: 6px 0 0; border: 0; background: none;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    font: 600 10.5px var(--sans); letter-spacing: .04em; color: var(--ber-dk, #2A0F2E);
+    text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .mtab a.on { color: var(--sol-text, #176E80); }
+  .mtab a:focus-visible, .mtab button:focus-visible { outline: 2px solid var(--sol-text, #176E80); outline-offset: -2px; border-radius: 10px 0 10px 0; }
+  .mtab .mid { position: relative; }
+  .mtab .mid span {
+    width: 52px; height: 52px; margin-top: -26px;
+    display: grid; place-items: center;
+    background: var(--sol, #3AAABB); color: var(--ber-dk, #2A0F2E);
+    border-radius: 16px 0 16px 0; --hi-tint: var(--crema, #F6F5F4);
+    box-shadow: 0 10px 22px -8px rgba(58, 170, 187, .8), 0 0 0 4px rgba(246, 245, 244, .92);
+  }
+  .mtab .mid.on { color: var(--sol-text, #176E80); }
+  /* La barra asume el "Reservar" flotante y deja sitio a los demás flotantes. */
+  body.has-mtab .mob-book-btn { display: none; }
+  body.has-mtab .float-chat,
+  body.has-mtab .sound-toggle,
+  body.has-mtab .wthr-fab-wrap,
+  body.has-mtab .cookies { translate: 0 calc(-1 * (var(--mtab-h) - 4px)); }
+}
+@media (prefers-reduced-motion: reduce) { .mtab { transition: none; } }
