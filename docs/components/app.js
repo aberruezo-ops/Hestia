@@ -192,6 +192,12 @@ const App = () => {
       audio.pause();
     };
   }, []);
+  const toggleSoundRef = React.useRef(null);
+  React.useEffect(() => {
+    const h = () => toggleSoundRef.current && toggleSoundRef.current();
+    window.addEventListener('hestia-toggle-sound', h);
+    return () => window.removeEventListener('hestia-toggle-sound', h);
+  }, []);
   const toggleSound = () => {
     setSoundOn(prev => {
       const next = !prev;
@@ -216,6 +222,7 @@ const App = () => {
       return next;
     });
   };
+  toggleSoundRef.current = toggleSound;
   return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Topbar, {
     lang: lang,
     setLang: setLang
