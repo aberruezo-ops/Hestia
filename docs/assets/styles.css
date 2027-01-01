@@ -26539,3 +26539,25 @@ padding-left: 8px;
     border-radius: 10px 0 10px 0;
   }
 }
+
+/* ===== Móvil v2 · orden de la home: reservar y confiar antes que conocernos ===== */
+@media (max-width: 768px) {
+  body.has-mtab main#main-content { display: flex; flex-direction: column; }
+  body.has-mtab main#main-content > * { order: 50; }
+  body.has-mtab main#main-content > .hero { order: 0; }
+  body.has-mtab main#main-content > .ratings-marquee { order: 1; }
+  body.has-mtab main#main-content > .apt-showcase { order: 2; }
+  body.has-mtab main#main-content > .dbt-band { order: 3; }
+  body.has-mtab main#main-content > .home-search { order: 4; }
+  body.has-mtab main#main-content > .compare { order: 5; }
+  body.has-mtab main#main-content > .ratings { order: 6; }
+  body.has-mtab main#main-content > .casa-proof { order: 7; }
+  body.has-mtab main#main-content > .lss-strip { order: 8; }
+  body.has-mtab main#main-content > .team { order: 9; }
+  body.has-mtab main#main-content > .counters { order: 10; }
+  body.has-mtab main#main-content > .manifest { order: 11; }
+  body.has-mtab main#main-content > .frase-hogar { order: 12; }
+  body.has-mtab main#main-content > .apt-guide-gate { order: 13; }
+  body.has-mtab main#main-content > .quick-faq { order: 14; }
+  body.has-mtab main#main-content > .contact-cta { order: 15; }
+}
