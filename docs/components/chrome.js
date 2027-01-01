@@ -652,17 +652,27 @@ const Header = ({
 };
 
 // Barra inferior solo en móvil (CSS la oculta desde 768px). "Más" abre el menú del Header por evento.
+// Páginas con barra inferior: la home y las de contenido. Las fichas y reservas llevan
+// su propia barra fija de reserva, y pago, registro y 3D son flujos aparte.
+const MTAB_PAGES = ['about', 'nosotros', 'porque-hestia', 'opiniones', 'estancias-largas', 'empresas', 'contacto', 'contact', 'normas', 'noticias', 'escribir-opinion'];
 const MobileTabBar = ({
   lang
 }) => {
   const es = lang === 'es';
+  const path = window.location.pathname;
+  const isHome = /^\/(en\/)?(index\.html)?$/.test(path);
+  const slug = (path.split('/').pop() || '').replace(/\.html$/, '');
+  const show = isHome || MTAB_PAGES.includes(slug);
+  const href = u => (window.__hestiaHref || String)(u);
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [active, setActive] = React.useState('top');
   React.useEffect(() => {
+    if (!show) return;
     document.body.classList.add('has-mtab');
     return () => document.body.classList.remove('has-mtab');
-  }, []);
+  }, [show]);
   React.useEffect(() => {
+    if (!show) return;
     const mo = new MutationObserver(() => setMenuOpen(!!document.querySelector('.mobile-menu.open')));
     const m = document.querySelector('.mobile-menu');
     if (m) mo.observe(m, {
@@ -672,6 +682,7 @@ const MobileTabBar = ({
     return () => mo.disconnect();
   }, []);
   React.useEffect(() => {
+    if (!show || !isHome) return;
     const ids = ['apartamentos', 'buscar'];
     const els = ids.map(id => document.getElementById(id)).filter(Boolean);
     if (!els.length || !('IntersectionObserver' in window)) return;
@@ -706,21 +717,22 @@ const MobileTabBar = ({
     });
   };
   const tab = (id, label, icon) => /*#__PURE__*/React.createElement("a", {
-    href: id === 'top' ? '#main-content' : '#' + id,
-    className: active === id ? 'on' : '',
-    onClick: go(id),
-    "aria-current": active === id ? 'true' : undefined
+    href: isHome ? id === 'top' ? '#main-content' : '#' + id : href(id === 'top' ? 'index.html' : 'index.html#' + id),
+    className: isHome && active === id ? 'on' : '',
+    onClick: isHome ? go(id) : undefined,
+    "aria-current": isHome && active === id ? 'true' : undefined
   }, /*#__PURE__*/React.createElement(HiIcon, {
     name: icon,
     size: 22
   }), label);
+  if (!show) return null;
   return /*#__PURE__*/React.createElement("nav", {
     className: `mtab${menuOpen ? ' mtab--hidden' : ''}`,
     "aria-label": es ? 'Navegación principal' : 'Main navigation'
   }, tab('top', es ? 'Inicio' : 'Home', 'home'), tab('apartamentos', es ? 'Hestías' : 'Places', 'bed'), /*#__PURE__*/React.createElement("a", {
-    href: "#buscar",
-    className: `mid${active === 'buscar' ? ' on' : ''}`,
-    onClick: go('buscar')
+    href: isHome ? '#buscar' : href('reservas.html'),
+    className: `mid${isHome && active === 'buscar' ? ' on' : ''}`,
+    onClick: isHome ? go('buscar') : undefined
   }, /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement(HiIcon, {
     name: "cal",
     size: 24
@@ -804,7 +816,9 @@ const FloatingChat = ({
     telHref: 'tel:+34654138251',
     waHref: `https://wa.me/34654138251?text=${waText}`
   }];
-  return /*#__PURE__*/React.createElement("div", {
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(MobileTabBar, {
+    lang: lang
+  }), /*#__PURE__*/React.createElement("div", {
     className: `float-chat ${open ? 'open' : ''}${giftOpen ? ' gift-open' : ''}`
   }, /*#__PURE__*/React.createElement("div", {
     className: "gift-panel",
@@ -949,7 +963,7 @@ const FloatingChat = ({
     className: "bubble-btn",
     onClick: () => setOpen(!open),
     "aria-label": open ? lang === 'es' ? 'Cerrar chat' : 'Close chat' : lang === 'es' ? 'Abrir chat' : 'Open chat'
-  }, open ? /*#__PURE__*/React.createElement(IconClose, null) : /*#__PURE__*/React.createElement(IconChat, null)));
+  }, open ? /*#__PURE__*/React.createElement(IconClose, null) : /*#__PURE__*/React.createElement(IconChat, null))));
 };
 const Cookies = ({
   lang
