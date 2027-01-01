@@ -26497,3 +26497,11 @@ padding-left: 8px;
   .brand-lockup .your-home { font-size: 9.5px; margin-top: 0; }
   .header-sol .sol-chip-wrap.is-compact .sol-chip { padding: 5px 10px 5px 8px; }
 }
+
+/* ===== Móvil v2 · un solo menú en la home ===== */
+@media (max-width: 768px) {
+  /* "Más" de la barra inferior abre el menú; la hamburguesa solo reaparece como cierre. */
+  body.has-mtab .hamburger-btn:not(.open) { display: none; }
+  /* El chip de hora y tiempo de la cabecera ya da esa información. */
+  body.has-mtab .wthr-fab-wrap { display: none; }
+}
