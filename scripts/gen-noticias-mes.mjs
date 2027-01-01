@@ -6,7 +6,7 @@
 // disparo manual alternativo. Prepara la edición indicada:
 //
 //   1. Archiva la edición vigente (constante NOTICIAS de noticias-page.jsx)
-//      en docs/data/noticias-historico.json, si no está ya (idempotente).
+//      en docs/data/noticias-historico.json (sustituye cualquier copia anterior).
 //   2. Obtiene la edición nueva, por este orden:
 //        a) docs/data/noticias/<YYYY-MM>.json si existe (escrita a mano o
 //           por una ejecución anterior);
@@ -90,12 +90,11 @@ if (!currentKey) die(`No reconozco la edición vigente: "${current.edition?.es}"
 if (currentKey === month) die(`La edición ${month} ya es la vigente en ${JSX_PATH}; nada que hacer`, 0);
 
 const hist = JSON.parse(readFileSync(HIST_PATH, 'utf8'));
-const alreadyArchived = hist.editions.some(e => e.key === currentKey);
-if (!alreadyArchived) {
-  const { updated, ...rest } = current;
-  hist.editions.unshift({ key: currentKey, ...rest });
-  hist.editions.sort((a, b) => b.key.localeCompare(a.key));
-}
+// La publicada manda: el histórico puede guardar una versión anterior a los últimos cambios del mes.
+const { updated: _updated, ...rest } = current;
+hist.editions = hist.editions.filter(e => e.key !== currentKey);
+hist.editions.unshift({ key: currentKey, ...rest });
+hist.editions.sort((a, b) => b.key.localeCompare(a.key));
 
 // ── 2. edición nueva ──────────────────────────────────────────────────────
 const editionPath = `${EDITIONS_DIR}/${month}.json`;
@@ -125,11 +124,9 @@ if (dryRun) { console.log('dry-run: no se escribe nada'); process.exit(exitCode)
 // ── 4. escritura ──────────────────────────────────────────────────────────
 if (!existsSync(EDITIONS_DIR)) mkdirSync(EDITIONS_DIR, { recursive: true });
 writeFileSync(editionPath, JSON.stringify(edition, null, 2) + '\n');
-if (!alreadyArchived) {
-  hist.updatedAt = new Date().toISOString();
-  writeFileSync(HIST_PATH, JSON.stringify(hist, null, 2) + '\n');
-  console.log(`Archivada ${currentKey} en ${HIST_PATH}`);
-}
+hist.updatedAt = new Date().toISOString();
+writeFileSync(HIST_PATH, JSON.stringify(hist, null, 2) + '\n');
+console.log(`Archivada ${currentKey} en ${HIST_PATH}`);
 if (exitCode === 0) {
   const { key, ...live } = edition;
   live.updated = current.updated || { es: 'Actualizado cada mes por Hestía', en: 'Updated monthly by Hestía' };
