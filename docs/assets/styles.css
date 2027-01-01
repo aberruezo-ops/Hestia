@@ -26561,3 +26561,40 @@ padding-left: 8px;
   body.has-mtab main#main-content > .quick-faq { order: 14; }
   body.has-mtab main#main-content > .contact-cta { order: 15; }
 }
+
+/* ===== Móvil v2 · ficha: orden, foto más baja y equipamiento plegado ===== */
+.apt-equip-more { display: none; }
+@media (max-width: 768px) {
+  .ah-cover { aspect-ratio: 4 / 2.9; }
+  body.has-apt-sticky main#main-content { display: flex; flex-direction: column; }
+  body.has-apt-sticky main#main-content > * { order: 50; }
+  body.has-apt-sticky main#main-content > .ah { order: 0; }
+  body.has-apt-sticky main#main-content > .apt-trust-strip { order: 1; }
+  body.has-apt-sticky main#main-content > .apt-floorplan { order: 2; }
+  body.has-apt-sticky main#main-content > .apt-video-desc { order: 3; }
+  body.has-apt-sticky main#main-content > .apt-mini-reviews { order: 4; }
+  body.has-apt-sticky main#main-content > .apt-price-teaser { order: 5; }
+  body.has-apt-sticky main#main-content > .apt-avail { order: 6; }
+  body.has-apt-sticky main#main-content > .apt-reveal { order: 7; }
+  body.has-apt-sticky main#main-content > .apt-dn { order: 8; }
+  body.has-apt-sticky main#main-content > .apt-equip { order: 9; }
+  body.has-apt-sticky main#main-content > .dbt-band { order: 10; }
+  body.has-apt-sticky main#main-content > .quick-faq { order: 11; }
+  body.has-apt-sticky main#main-content > .apt-guide-gate { order: 12; }
+  body.has-apt-sticky main#main-content > .apt-page-others { order: 13; }
+  body.has-apt-sticky main#main-content > .contact-cta { order: 14; }
+
+  .apt-equip:not(.eq-open) .apt-equip-categories {
+    max-height: 330px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 70%, transparent);
+    mask-image: linear-gradient(#000 70%, transparent);
+  }
+  .apt-equip-more {
+    display: block; width: 100%; margin-top: 14px; min-height: 46px; padding: 0 18px;
+    font: 600 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ber, #3D1A35); background: transparent;
+    border: 1.5px solid var(--apt-accent-dk, var(--ber, #3D1A35));
+    border-radius: 10px 0 10px 0; cursor: pointer;
+  }
+  .apt-equip-more:active { background: rgba(42,15,46,.06); }
+}

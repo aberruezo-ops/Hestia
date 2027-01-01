@@ -458,6 +458,7 @@ const APT_EQUIP = {
 };
 
 const AptEquipamiento = ({ apt, lang }) => {
+  const [eqOpen, setEqOpen] = React.useState(false);
   const equip = APT_EQUIP[apt.id];
   if (!equip) return null;
   const d = equip[lang];
@@ -488,7 +489,7 @@ const AptEquipamiento = ({ apt, lang }) => {
   const daily = equip[`daily_${lang}`];
 
   return (
-    <section className="apt-equip">
+    <section className={`apt-equip${eqOpen ? ' eq-open' : ''}`}>
       <div className="container">
         {daily && (
           <div className="apt-day" style={{ '--apt-accent': accent }}>
@@ -551,6 +552,9 @@ const AptEquipamiento = ({ apt, lang }) => {
             </div>
           ))}
         </div>
+        <button type="button" className="apt-equip-more" aria-expanded={eqOpen} onClick={() => setEqOpen(o => !o)}>
+          {eqOpen ? (lang === 'es' ? 'Ver menos' : 'Show less') : (lang === 'es' ? 'Ver todo el equipamiento' : 'Show all amenities')}
+        </button>
       </div>
     </section>
   );
