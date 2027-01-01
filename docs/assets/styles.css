@@ -26484,3 +26484,16 @@ padding-left: 8px;
   body.has-mtab .cookies { translate: 0 calc(-1 * (var(--mtab-h) - 4px)); }
 }
 @media (prefers-reduced-motion: reduce) { .mtab { transition: none; } }
+
+/* ===== Móvil v2 · cabecera compacta (hasta 768px, todas las páginas) ===== */
+@media (max-width: 768px) {
+  .topbar { padding: 3px var(--page-pad); font-size: 11.5px; gap: 12px; }
+  .topbar .lang { font-size: 11px; }
+  .header { padding: 8px var(--page-pad); gap: 10px; }
+  .header.scrolled { padding: 6px var(--page-pad); }
+  .brand-lockup { gap: 2px; }
+  .brand-lockup .hestia-logo { height: 26px; }
+  .brand-lockup .wordmark { font-size: 12px; margin-top: 1px; }
+  .brand-lockup .your-home { font-size: 9.5px; margin-top: 0; }
+  .header-sol .sol-chip-wrap.is-compact .sol-chip { padding: 5px 10px 5px 8px; }
+}
