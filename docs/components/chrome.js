@@ -172,6 +172,11 @@ const Header = ({
   React.useEffect(() => {
     close();
   }, [lang]);
+  React.useEffect(() => {
+    const open = () => setMobileOpen(true);
+    window.addEventListener('hestia-open-menu', open);
+    return () => window.removeEventListener('hestia-open-menu', open);
+  }, []);
 
   // Enlace directo desde fuera de la app React (el extracto estático de la
   // guía en /guia-vera/) con ?acceso=huesped: abre el modal solo, sin tener
@@ -624,6 +629,90 @@ const Header = ({
     lang: lang,
     onClose: () => setAccessOpen(false)
   }), document.body));
+};
+
+// Barra inferior solo en móvil (CSS la oculta desde 768px). "Más" abre el menú del Header por evento.
+const MobileTabBar = ({
+  lang
+}) => {
+  const es = lang === 'es';
+  const [menuOpen, setMenuOpen] = React.useState(false);
+  const [active, setActive] = React.useState('top');
+  React.useEffect(() => {
+    document.body.classList.add('has-mtab');
+    return () => document.body.classList.remove('has-mtab');
+  }, []);
+  React.useEffect(() => {
+    const mo = new MutationObserver(() => setMenuOpen(!!document.querySelector('.mobile-menu.open')));
+    const m = document.querySelector('.mobile-menu');
+    if (m) mo.observe(m, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
+    return () => mo.disconnect();
+  }, []);
+  React.useEffect(() => {
+    const ids = ['apartamentos', 'buscar'];
+    const els = ids.map(id => document.getElementById(id)).filter(Boolean);
+    if (!els.length || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) setActive(e.target.id);
+      });
+    }, {
+      rootMargin: '-40% 0px -50% 0px'
+    });
+    els.forEach(el => io.observe(el));
+    const onScroll = () => {
+      if (window.scrollY < 200) setActive('top');
+    };
+    window.addEventListener('scroll', onScroll, {
+      passive: true
+    });
+    return () => {
+      io.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+  const go = id => e => {
+    e.preventDefault();
+    const el = id === 'top' ? null : document.getElementById(id);
+    if (el) el.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });else window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  };
+  const tab = (id, label, icon) => /*#__PURE__*/React.createElement("a", {
+    href: id === 'top' ? '#main-content' : '#' + id,
+    className: active === id ? 'on' : '',
+    onClick: go(id),
+    "aria-current": active === id ? 'true' : undefined
+  }, /*#__PURE__*/React.createElement(HiIcon, {
+    name: icon,
+    size: 22
+  }), label);
+  return /*#__PURE__*/React.createElement("nav", {
+    className: `mtab${menuOpen ? ' mtab--hidden' : ''}`,
+    "aria-label": es ? 'Navegación principal' : 'Main navigation'
+  }, tab('top', es ? 'Inicio' : 'Home', 'home'), tab('apartamentos', es ? 'Hestías' : 'Places', 'bed'), /*#__PURE__*/React.createElement("a", {
+    href: "#buscar",
+    className: `mid${active === 'buscar' ? ' on' : ''}`,
+    onClick: go('buscar')
+  }, /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement(HiIcon, {
+    name: "cal",
+    size: 24
+  })), es ? 'Fechas' : 'Dates'), /*#__PURE__*/React.createElement("a", {
+    href: es ? '/guia-vera/' : '/guia-vera/en/'
+  }, /*#__PURE__*/React.createElement(HiIcon, {
+    name: "book",
+    size: 22
+  }), es ? 'Guía' : 'Guide'), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => window.dispatchEvent(new Event('hestia-open-menu'))
+  }, /*#__PURE__*/React.createElement(IconHamburger, null), es ? 'Más' : 'More'));
 };
 const FloatingChat = ({
   lang
@@ -1760,5 +1849,6 @@ Object.assign(window, {
   Header,
   FloatingChat,
   Cookies,
-  Footer
+  Footer,
+  MobileTabBar
 });
