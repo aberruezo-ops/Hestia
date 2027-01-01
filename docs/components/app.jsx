@@ -201,7 +201,6 @@ const App = () => {
         )}
       </button>
       <WidgetStack lang={lang} extra={<WidgetSound lang={lang} soundOn={soundOn} onToggle={toggleSound} />} />
-      <MobileTabBar lang={lang} />
       <FloatingChat lang={lang} />
       <Cookies lang={lang} />
       {tweaksOpen && <TweaksPanel tweaks={tweaks} update={updateTweak} lang={lang} setLang={setLang} />}

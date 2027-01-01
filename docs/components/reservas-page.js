@@ -1552,8 +1552,10 @@ const ReservasForm = ({
       "aria-label": lang === 'es' ? 'Añadir uno' : 'Add one'
     }, "+")));
   }))), step === 2 && /*#__PURE__*/React.createElement("div", {
-    className: "rf-step-actions"
-  }, /*#__PURE__*/React.createElement("button", {
+    className: "rf-step-actions rf-step-actions--sticky"
+  }, recapTotal > 0 && /*#__PURE__*/React.createElement("div", {
+    className: "rf-sticky-total"
+  }, /*#__PURE__*/React.createElement("span", null, lang === 'es' ? 'Total estimado' : 'Estimated total'), /*#__PURE__*/React.createElement("strong", null, fmt(recapTotal))), /*#__PURE__*/React.createElement("button", {
     type: "button",
     className: `btn btn-primary rf-next${!step1Complete ? ' req-btn-dis' : ''}`,
     onClick: goToStep3

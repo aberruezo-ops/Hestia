@@ -26598,3 +26598,25 @@ padding-left: 8px;
   }
   .apt-equip-more:active { background: rgba(42,15,46,.06); }
 }
+
+/* ===== Móvil v2 · reservas: total y Continuar siempre a mano ===== */
+.rf-sticky-total { display: none; }
+@media (max-width: 768px) {
+  .rf-step-actions--sticky {
+    position: sticky; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 40;
+    flex-wrap: nowrap; align-items: center; gap: 12px;
+    padding: 10px 12px; margin-top: 16px;
+    background: rgba(246,245,244,.94);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border: 1px solid rgba(42,15,46,.14); border-radius: 14px 0 14px 0;
+    box-shadow: 0 10px 30px rgba(42,15,46,.22);
+  }
+  .rf-step-actions--sticky .btn { flex: 1 1 auto; min-width: 0; }
+  .rf-sticky-total { display: flex; flex-direction: column; flex: 0 0 auto; line-height: 1.15; color: var(--ber, #3D1A35); }
+  .rf-sticky-total span { font: 600 10.5px/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; opacity: .72; }
+  .rf-sticky-total strong { font: 500 22px/1.1 var(--serif); }
+  .rf-step-actions--sticky .rf-btn-hint { display: none; }
+  body:has(.rf-step-actions--sticky) .float-chat { translate: 0 -92px; }
+  .rf-step-actions--sticky .btn { white-space: nowrap; padding-left: 14px; padding-right: 14px; letter-spacing: .08em; font-size: 12px; }
+  .rf-extra-chip-btn { padding-top: 8px; padding-bottom: 8px; min-height: 48px; }
+}

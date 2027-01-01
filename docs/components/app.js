@@ -309,8 +309,6 @@ const App = () => {
       soundOn: soundOn,
       onToggle: toggleSound
     })
-  }), /*#__PURE__*/React.createElement(MobileTabBar, {
-    lang: lang
   }), /*#__PURE__*/React.createElement(FloatingChat, {
     lang: lang
   }), /*#__PURE__*/React.createElement(Cookies, {

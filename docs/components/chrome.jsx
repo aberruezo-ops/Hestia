@@ -443,21 +443,32 @@ const Header = ({ mode, scrolled, lang }) => {
 
 
 // Barra inferior solo en móvil (CSS la oculta desde 768px). "Más" abre el menú del Header por evento.
+// Páginas con barra inferior: la home y las de contenido. Las fichas y reservas llevan
+// su propia barra fija de reserva, y pago, registro y 3D son flujos aparte.
+const MTAB_PAGES = ['about', 'nosotros', 'porque-hestia', 'opiniones', 'estancias-largas', 'empresas', 'contacto', 'contact', 'normas', 'noticias', 'escribir-opinion'];
 const MobileTabBar = ({ lang }) => {
   const es = lang === 'es';
+  const path = window.location.pathname;
+  const isHome = /^\/(en\/)?(index\.html)?$/.test(path);
+  const slug = (path.split('/').pop() || '').replace(/\.html$/, '');
+  const show = isHome || MTAB_PAGES.includes(slug);
+  const href = (u) => (window.__hestiaHref || String)(u);
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [active, setActive] = React.useState('top');
   React.useEffect(() => {
+    if (!show) return;
     document.body.classList.add('has-mtab');
     return () => document.body.classList.remove('has-mtab');
-  }, []);
+  }, [show]);
   React.useEffect(() => {
+    if (!show) return;
     const mo = new MutationObserver(() => setMenuOpen(!!document.querySelector('.mobile-menu.open')));
     const m = document.querySelector('.mobile-menu');
     if (m) mo.observe(m, { attributes: true, attributeFilter: ['class'] });
     return () => mo.disconnect();
   }, []);
   React.useEffect(() => {
+    if (!show || !isHome) return;
     const ids = ['apartamentos', 'buscar'];
     const els = ids.map(id => document.getElementById(id)).filter(Boolean);
     if (!els.length || !('IntersectionObserver' in window)) return;
@@ -476,16 +487,18 @@ const MobileTabBar = ({ lang }) => {
     else window.scrollTo({ top: 0, behavior: 'smooth' });
   };
   const tab = (id, label, icon) => (
-    <a href={id === 'top' ? '#main-content' : '#' + id} className={active === id ? 'on' : ''} onClick={go(id)}
-       aria-current={active === id ? 'true' : undefined}>
+    <a href={isHome ? (id === 'top' ? '#main-content' : '#' + id) : href(id === 'top' ? 'index.html' : 'index.html#' + id)}
+       className={isHome && active === id ? 'on' : ''} onClick={isHome ? go(id) : undefined}
+       aria-current={isHome && active === id ? 'true' : undefined}>
       <HiIcon name={icon} size={22} />{label}
     </a>
   );
+  if (!show) return null;
   return (
     <nav className={`mtab${menuOpen ? ' mtab--hidden' : ''}`} aria-label={es ? 'Navegación principal' : 'Main navigation'}>
       {tab('top', es ? 'Inicio' : 'Home', 'home')}
       {tab('apartamentos', es ? 'Hestías' : 'Places', 'bed')}
-      <a href="#buscar" className={`mid${active === 'buscar' ? ' on' : ''}`} onClick={go('buscar')}>
+      <a href={isHome ? '#buscar' : href('reservas.html')} className={`mid${isHome && active === 'buscar' ? ' on' : ''}`} onClick={isHome ? go('buscar') : undefined}>
         <span><HiIcon name="cal" size={24} /></span>{es ? 'Fechas' : 'Dates'}
       </a>
       <a href={es ? '/guia-vera/' : '/guia-vera/en/'}><HiIcon name="book" size={22} />{es ? 'Guía' : 'Guide'}</a>
@@ -565,6 +578,8 @@ const FloatingChat = ({ lang }) => {
     },
   ];
   return (
+    <>
+    <MobileTabBar lang={lang} />
     <div className={`float-chat ${open ? 'open' : ''}${giftOpen ? ' gift-open' : ''}`}>
       <div className="gift-panel" role="dialog" aria-hidden={!giftOpen} aria-labelledby="gift-panel-title">
         <h4 id="gift-panel-title">{lang === 'es' ? 'Regala Hestía' : 'Gift Hestía'}</h4>
@@ -655,6 +670,7 @@ const FloatingChat = ({ lang }) => {
         {open ? <IconClose /> : <IconChat />}
       </button>
     </div>
+    </>
   );
 };
 
