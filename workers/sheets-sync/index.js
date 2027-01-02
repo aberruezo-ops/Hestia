@@ -3,6 +3,7 @@
 //
 // Secretos requeridos (wrangler secret put):
 //   GCP_SA_KEY  — contenido completo del JSON del service account de GCP
+//   SYNC_KEY    — clave que pide /p-edit (openssl rand -hex 24)
 // KV namespace requerido:
 //   RATE_KV     — para rate limiting por IP
 
@@ -92,6 +93,12 @@ export default {
       });
     }
 
+    if (!env.SYNC_KEY || !safeEqual(String(body?.key || ''), env.SYNC_KEY)) {
+      return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+        status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
     // Validación básica del payload
     const contentLength = req.headers.get('Content-Length');
     if (contentLength && parseInt(contentLength) > 512 * 1024) {
@@ -144,12 +151,19 @@ export default {
       });
     } catch (e) {
       console.error('Sheets sync error:', e.message);
-      return new Response(JSON.stringify({ error: e.message }), {
+      return new Response(JSON.stringify({ error: 'Sheets sync failed' }), {
         status: 502, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
   },
 };
+
+function safeEqual(a, b) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
 
 async function writeToSheet(token, reservas) {
   // Ordenar por año y luego por fecha de entrada

@@ -14,3 +14,4 @@ id      = "PLACEHOLDER_SUSTITUIR_CON_ID_REAL"
 # Secreto GCP_SA_KEY — NO se pone aquí, se añade con:
 #   wrangler secret put GCP_SA_KEY
 # y pegas el contenido completo del JSON del service account de GCP.
+# Secreto SYNC_KEY (wrangler secret put SYNC_KEY): sin él, el Worker rechaza todo.

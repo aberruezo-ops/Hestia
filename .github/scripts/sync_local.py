@@ -12,6 +12,7 @@ Then commit the updated docs/assets/availability.json and push.
 """
 
 import json
+import os
 import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -23,19 +24,19 @@ except ImportError:
     print("Missing deps — run: pip install requests icalendar")
     sys.exit(1)
 
-# ── iCal URLs — add Airbnb URLs when available ───────────────────────────────
+# Enlaces privados de calendario: por variables de entorno, nunca en el repo.
 ICAL_URLS = {
     "vm": {
-        "booking": "https://ical.booking.com/v1/export?t=782a0141-0657-48ea-81fc-2b45e4a5ac12",
-        "airbnb":  "",
+        "booking": os.environ.get("ICAL_VM_BOOKING", ""),
+        "airbnb":  os.environ.get("ICAL_VM_AIRBNB", ""),
     },
     "vt": {
-        "booking": "https://ical.booking.com/v1/export?t=b7ee28cf-3302-435e-ab0e-4f9e64f3f6a7",
-        "airbnb":  "",
+        "booking": os.environ.get("ICAL_VT_BOOKING", ""),
+        "airbnb":  os.environ.get("ICAL_VT_AIRBNB", ""),
     },
     "vs": {
-        "booking": "https://ical.booking.com/v1/export?t=237c401e-dc78-4a18-a06d-00868f58c58c",
-        "airbnb":  "",
+        "booking": os.environ.get("ICAL_VS_BOOKING", ""),
+        "airbnb":  os.environ.get("ICAL_VS_AIRBNB", ""),
     },
 }
 

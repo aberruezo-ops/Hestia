@@ -71,7 +71,6 @@ jobs:
           git add docs/assets/availability.json
           git add docs/data/prices.json
           git add docs/ical/
-          git add docs/assets/ical-debug/ 2>/dev/null || true
           if ! git diff --staged --quiet; then
             git commit -m "chore: sync availability + recalcular ofertas de hueco [skip ci]"
             # rebase por si el admin tocó el repo entre checkout y push

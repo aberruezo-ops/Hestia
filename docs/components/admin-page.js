@@ -77,6 +77,28 @@ const PAGO_PAGE_URL = 'https://www.hestiayourhome.com/pago.html';
 // claves de Worker de este panel (READ_SECRET, PUBLISH_SECRET): solo en
 // memoria, nunca en el repo. No es el PAT de GitHub ni viaja a GitHub.
 let _pagoAdminKey = '';
+let _sheetsKey = '';
+
+// Devuelve la respuesta del Worker de Sheets; la clave se pide una vez por sesión y solo vive en memoria.
+async function postToSheets(data) {
+  if (!_sheetsKey) _sheetsKey = (window.prompt('Clave del Worker de Sheets (SYNC_KEY):') || '').trim();
+  if (!_sheetsKey) throw new Error('falta la clave');
+  const res = await fetch(SHEETS_WORKER_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      ...data,
+      key: _sheetsKey
+    })
+  });
+  if (res.status === 401) {
+    _sheetsKey = '';
+    throw new Error('clave incorrecta');
+  }
+  return res;
+}
 
 // URL del Worker que publica en Facebook/Instagram (workers/social-publish/).
 // Sustituir tras wrangler deploy.
@@ -6524,13 +6546,7 @@ const LeilaTab = ({
     setSyncing(true);
     setSyncMsg(null);
     try {
-      const res = await fetch(SHEETS_WORKER_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(currentData)
-      });
+      const res = await postToSheets(currentData);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setSyncMsg('Datos copiados al Excel correctamente.');
     } catch (e) {
@@ -8055,13 +8071,7 @@ const ReservasTab = ({
     setSyncing(true);
     setSyncMsg(null);
     try {
-      const res = await fetch(SHEETS_WORKER_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(currentData)
-      });
+      const res = await postToSheets(currentData);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setSyncMsg('Datos copiados al Excel correctamente.');
     } catch (e) {
