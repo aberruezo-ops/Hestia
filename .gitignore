@@ -42,3 +42,6 @@ videos/*/.hyperframes/
 # Permisos personales de Claude Code (no se comparten)
 .claude/settings.local.json
 remotion-video/public/voz/*.wav
+
+# iCal en bruto (datos de huéspedes)
+ical-debug/

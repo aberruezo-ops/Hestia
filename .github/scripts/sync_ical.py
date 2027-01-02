@@ -53,7 +53,8 @@ def fetch_ical(url: str, debug_path: Path | None = None) -> tuple[list[dict], st
         raw_text = resp.text
 
         if DEBUG:
-            debug_dir = Path(__file__).parents[2] / "docs" / "assets" / "ical-debug"
+            # Fuera de docs/: el iCal en bruto lleva datos de huéspedes.
+            debug_dir = Path(__file__).parents[2] / "ical-debug"
             dp = debug_dir / f"{debug_path.name}" if debug_path else None
             if dp:
                 dp.parent.mkdir(parents=True, exist_ok=True)

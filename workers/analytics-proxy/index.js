@@ -145,6 +145,8 @@ function safeEqual(a, b) {
   return diff === 0;
 }
 
+const ERR_EMAILS_PER_DAY = 20;
+
 const todayKey = () => new Date().toISOString().slice(0, 10);
 
 export default {
@@ -170,10 +172,15 @@ export default {
       console.log('[hestia-err]', JSON.stringify({ msg, page: d.page, src: d.src, line: d.line, ua: d.ua }));
 
       if (env && env.ERR_KV) {
+        // Sin tope, cambiando el mensaje en cada petición se inunda el correo.
+        const capKey = `errcap:${todayKey()}`;
+        const sent = parseInt(await env.ERR_KV.get(capKey) || '0', 10);
+        if (sent >= ERR_EMAILS_PER_DAY) return new Response(null, { status: 204, headers: CORS });
         const sig = 'erremail:' + msg.slice(0, 80);
         const seen = await env.ERR_KV.get(sig);
         if (!seen) {
           await env.ERR_KV.put(sig, '1', { expirationTtl: 1800 });
+          await env.ERR_KV.put(capKey, String(sent + 1), { expirationTtl: 2 * 86400 });
           const key = env.W3F_KEY || '95a86784-6d6a-496f-9830-15759c0a3cff';
           try {
             const fd = new URLSearchParams({

@@ -40,6 +40,7 @@ const RETENTION_DAYS = 3 * 365 + 30;   // ~3 años (RD 933/2021) + margen; luego
 // Rate limiting por IP.
 const RATE_LIMIT  = 20;          // envíos máx por IP
 const RATE_WINDOW = 15 * 60;     // ventana en segundos
+const AUTH_FAIL_LIMIT = 10;      // claves de admin erróneas por IP y ventana
 
 function corsHeaders(origin) {
   const allow = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
@@ -152,10 +153,23 @@ export default {
       return json({ ok: true }, 200, cors);
     }
 
+    // Límite de intentos fallidos de clave: solo cuentan los que no aciertan.
+    const adminRoute = url.pathname === '/list' || url.pathname === '/reg' || url.pathname === '/delete'
+      || (url.pathname === '/prefill' && req.method === 'POST');
+    const failKey = `rlk:${req.headers.get('CF-Connecting-IP') || 'unknown'}`;
+    const fails = adminRoute ? parseInt(await env.REG_KV.get(failKey) || '0', 10) : 0;
+    if (fails >= AUTH_FAIL_LIMIT) {
+      return json({ error: 'rate_limited' }, 429, { ...cors, 'Retry-After': String(RATE_WINDOW) });
+    }
+    const unauthorized = async () => {
+      await env.REG_KV.put(failKey, String(fails + 1), { expirationTtl: RATE_WINDOW });
+      return json({ error: 'unauthorized' }, 401, cors);
+    };
+
     // ── GET /list?key=SECRET  (admin) ───────────────────────────
     if (req.method === 'GET' && url.pathname === '/list') {
       if (!env.READ_SECRET || !safeEqual(url.searchParams.get('key') || '', env.READ_SECRET)) {
-        return json({ error: 'unauthorized' }, 401, cors);
+        return unauthorized();
       }
       const out = [];
       let cursor;
@@ -175,7 +189,7 @@ export default {
     // ── GET /reg?key=SECRET&token=…  (admin, una ficha) ─────────
     if (req.method === 'GET' && url.pathname === '/reg') {
       if (!env.READ_SECRET || !safeEqual(url.searchParams.get('key') || '', env.READ_SECRET)) {
-        return json({ error: 'unauthorized' }, 401, cors);
+        return unauthorized();
       }
       const token = String(url.searchParams.get('token') || '').replace(/[^A-Za-z0-9_-]/g, '');
       const raw = await env.REG_KV.get(`${KEY_PREFIX}${token}`, 'json');
@@ -193,7 +207,7 @@ export default {
       try { body = await req.json(); } catch (_) { return json({ error: 'bad_json' }, 400, cors); }
       if (!body || typeof body !== 'object') return json({ error: 'bad_json' }, 400, cors);
       if (!env.READ_SECRET || !safeEqual(String(body.key || ''), env.READ_SECRET)) {
-        return json({ error: 'unauthorized' }, 401, cors);
+        return unauthorized();
       }
       if (body.all === true) {
         let deleted = 0;
@@ -225,7 +239,7 @@ export default {
       try { body = await req.json(); } catch (_) { return json({ error: 'bad_json' }, 400, cors); }
       if (!body || typeof body !== 'object') return json({ error: 'bad_json' }, 400, cors);
       if (!env.READ_SECRET || !safeEqual(String(body.key || ''), env.READ_SECRET)) {
-        return json({ error: 'unauthorized' }, 401, cors);
+        return unauthorized();
       }
       const token = String(body.token || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 80);
       if (token.length < 16) return json({ error: 'weak_token' }, 400, cors);  // exige token de alta entropía
