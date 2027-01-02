@@ -1896,7 +1896,7 @@ function renderEventsCalendar(PLACES, lang) {
 function renderWifi(shared, aptData, aptGuide, lang) {
   const w = { ...shared.wifi, ...((aptGuide && aptGuide[lang] && aptGuide[lang].wifi) || {}) };
   return `
-  <section class="compact">
+  <section class="compact" style="break-inside: avoid">
     ${sectionMark(aptData, lang)}
     <div class="section-hd">
       <div class="eyebrow">${esc(w.title.toUpperCase())}</div>
