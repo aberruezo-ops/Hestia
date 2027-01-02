@@ -511,6 +511,7 @@ section.no-break {
 /* Versión print-friendly: sin fondo de color, solo borde fino con
    acento de la Hestía. Marca visible sin gastar tinta de fondo. */
 .wifi-card {
+  break-inside: avoid;
   margin: 8mm 0 0;
   padding: 12mm 14mm;
   background: transparent;
