@@ -45,7 +45,7 @@ Hestía es un sitio estático (GitHub Pages, sirviendo desde `docs/`) con:
 
 ### Datos de cada Hestía (fuente: propietario, oct 2026)
 - **Mar** (desde 2016, 10 años): piscina, jacuzzi y parque infantil comunitarios. El más cercano a la playa.
-- **Thalassa** (8 años): ático. Dos piscinas exteriores (norte y sur), jardines, parques, pistas de pádel y tenis y **SPA comunitario** (nunca "privado"): piscina climatizada, jacuzzi, sauna, pediluvio, gimnasio y zona de relax.
+- **Thalassa** (8 años): ático. Dos piscinas exteriores (norte y sur), jardines, parques, pistas de pádel y tenis y **SPA comunitario** (nunca "privado"): piscina climatizada, jacuzzi, sauna, pediluvio, gimnasio y zona de relax. El gimnasio abre todo el año. Dos baños: el de la suite con bañera, el otro con ducha (propietario, ene 2027).
 - **Salinas** (6 años): **el más grande, 87 m²** (`apartment-page.jsx` `area`). Piscina, pistas de pádel y tenis y grandes jardines con riachuelos. Sin gimnasio, sin sauna, sin "tres piscinas".
 - **Bañera en los tres.** Ninguno es "el único con bañera".
 - **Pádel y tenis** en Thalassa y Salinas (siempre juntos: "pistas de pádel y tenis"). Mar no tiene pistas.
