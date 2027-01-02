@@ -1866,12 +1866,10 @@ const GUIDE_SHARED = {
     },
     wifi: {
       title: 'Tu WiFi',
-      intro: 'Conéctate sin pedir permiso, el WiFi de Hestía está abierto a sus huéspedes.',
-      ssidLabel: 'Red',
-      ssidValue: 'Hestía',
+      intro: 'El WiFi de Hestía está a tu disposición durante toda la estancia.',
       passLabel: 'Contraseña',
-      passValue: 'Hestiavera',
-      note: 'Si la contraseña no funciona, la actualizada está en una pegatina pegada al router. El router suele estar cerca del sofá, escondido en algún hueco o al lado de la tele. Avísanos si no lo encuentras y te lo decimos.',
+      passValue: 'Pídela a Fran o búscala en el router',
+      note: 'El router lleva una pegatina con la red y la contraseña. Suele estar cerca del sofá, escondido en algún hueco o al lado de la tele. Si no lo encuentras, avísanos y te decimos dónde.',
     },
     phones: {
       title: 'Teléfonos y datos de utilidad',
@@ -2128,12 +2126,10 @@ const GUIDE_SHARED = {
     },
     wifi: {
       title: 'Your WiFi',
-      intro: 'Connect without asking, Hestía\'s WiFi is open to its guests.',
-      ssidLabel: 'Network',
-      ssidValue: 'Hestía',
+      intro: 'Hestía\'s WiFi is yours for your whole stay.',
       passLabel: 'Password',
-      passValue: 'Hestiavera',
-      note: 'If the password does not work, the current one is on a sticker attached to the router. The router is usually near the sofa, tucked into a nook, or next to the TV. Let us know if you cannot find it and we will tell you where.',
+      passValue: 'Ask Fran or check the router',
+      note: 'The router has a sticker with the network and password. It is usually near the sofa, tucked into a nook, or next to the TV. If you cannot find it, let us know and we will tell you where.',
     },
     phones: {
       title: 'Useful data and phone numbers',
@@ -2215,7 +2211,6 @@ const GUIDE_BY_APT = {
           'No utilices en la piscina las toallas de casa.',
         ]},
       ],
-      wifi: { ssidValue: 'Acaciopohone_1DAC', passValue: 'pEF7jRCE' },
       checkin: { garageIntro: 'Tu plaza de garaje en Hestía Mar es:' },
     },
     en: {
@@ -2257,7 +2252,6 @@ const GUIDE_BY_APT = {
           'Do not take house towels to the pool.',
         ]},
       ],
-      wifi: { ssidValue: 'Acaciopohone_1DAC', passValue: 'pEF7jRCE' },
       checkin: { garageIntro: 'Your garage spot at Hestía Mar is:' },
     },
   },
@@ -6297,12 +6291,8 @@ const AptGuideView = ({ apt, lang, onClose }) => {
             <p className="ag-para ag-para-lead">{s.wifi.intro}</p>
             <div className="ag-wifi-card">
               <div className="ag-wifi-row">
-                <span className="ag-wifi-row-label">{s.wifi.ssidLabel}</span>
-                <code className="ag-wifi-row-value">{s.wifi.ssidValue}</code>
-              </div>
-              <div className="ag-wifi-row">
                 <span className="ag-wifi-row-label">{s.wifi.passLabel}</span>
-                <code className="ag-wifi-row-value ag-wifi-row-pass">{s.wifi.passValue}</code>
+                <span className="ag-wifi-row-value">{s.wifi.passValue}</span>
               </div>
               <p className="ag-wifi-note">{s.wifi.note}</p>
             </div>

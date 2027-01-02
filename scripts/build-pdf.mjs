@@ -540,11 +540,10 @@ section.no-break {
   min-width: 32mm;
 }
 .wifi-val {
-  font-family: 'JetBrains Mono', 'Courier New', monospace;
-  font-size: 16pt;
+  font-family: 'Inter', sans-serif;
+  font-size: 12pt;
   font-weight: 600;
   color: var(--ber-dk);
-  letter-spacing: 0.02em;
 }
 .wifi-note {
   margin-top: 8mm;
@@ -1904,10 +1903,6 @@ function renderWifi(shared, aptData, aptGuide, lang) {
     </div>
     <p>${esc(w.intro)}</p>
     <div class="wifi-card">
-      <div class="wifi-row">
-        <span class="wifi-lbl">${esc(w.ssidLabel)}</span>
-        <span class="wifi-val">${esc(w.ssidValue)}</span>
-      </div>
       <div class="wifi-row">
         <span class="wifi-lbl">${esc(w.passLabel)}</span>
         <span class="wifi-val">${esc(w.passValue)}</span>
