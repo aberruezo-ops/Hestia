@@ -2286,7 +2286,7 @@ const GUIDE_BY_APT = {
           'Cuidado con el aire acondicionado por la noche y las corrientes de aire.',
           'Si tienes la suerte de ver un amanecer despejado desde la terraza, te recordará por qué viniste.',
         ]},
-        { id: 'banos', title: 'Tus baños', body: 'Tus dos baños, con bañera, aromaterapia y duchas de hidromasaje. Productos básicos para tus primeros días: secador, botiquín y más.', recs: [
+        { id: 'banos', title: 'Tus baños', body: 'Tus dos baños, uno con bañera y otro con ducha, los dos con hidromasaje y aromaterapia. Productos básicos para tus primeros días: secador, botiquín y más.', recs: [
           'Haz un uso prudente y responsable del agua. El agua es vida.',
           'Las toallas del baño no son para la playa ni para la piscina.',
           'Cuidado con las cremas y maquillaje. Estropean los textiles del hogar.',
@@ -2332,7 +2332,7 @@ const GUIDE_BY_APT = {
           'Watch out for night-time A/C and drafts.',
           'If you catch a clear sunrise from the terrace, it\'ll remind you why you came.',
         ]},
-        { id: 'banos', title: 'Your bathrooms', body: 'Your two bathrooms, with a bathtub, aromatherapy and hydromassage showers. Basic products for your first days: hairdryer, first-aid kit and more.', recs: [
+        { id: 'banos', title: 'Your bathrooms', body: 'Your two bathrooms, one with a bathtub and one with a shower, both with hydromassage and aromatherapy. Basic products for your first days: hairdryer, first-aid kit and more.', recs: [
           'Use water responsibly. Water is life.',
           'Bathroom towels are not for the beach or the pool.',
           'Be careful with creams and make-up, they damage textiles.',
